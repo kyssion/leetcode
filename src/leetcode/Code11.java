@@ -1,75 +1,82 @@
 package leetcode;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
+import java.util.HashMap;
 
+/**
+ * 转化罗马数字
+ * 罗马数字包含以下七种字符： I， V， X， L，C，D 和 M。
+ * <p>
+ * 字符          数值
+ * I             1
+ * V             5
+ * X             10
+ * L             50
+ * C             100
+ * D             500
+ * M             1000
+ * 例如， 罗马数字 2 写做 II ，即为两个并列的 1。12 写做 XII ，即为 X + II 。 27 写做  XXVII, 即为 XX + V + II 。
+ * <p>
+ * 通常情况下，罗马数字中小的数字在大的数字的右边。但也存在特例，例如 4 不写做 IIII，而是 IV。数字 1 在数字 5 的左边，所表示的数等于大数 5 减小数 1 得到的数值 4 。同样地，数字 9 表示为 IX。这个特殊的规则只适用于以下六种情况：
+ * <p>
+ * I 可以放在 V (5) 和 X (10) 的左边，来表示 4 和 9。
+ * X 可以放在 L (50) 和 C (100) 的左边，来表示 40 和 90。
+ * C 可以放在 D (500) 和 M (1000) 的左边，来表示 400 和 900。
+ * 给定一个整数，将其转为罗马数字。输入确保在 1 到 3999 的范围内。
+ * <p>
+ * 示例 1:
+ * <p>
+ * 输入: 3
+ * 输出: "III"
+ * 示例 2:
+ * <p>
+ * 输入: 4
+ * 输出: "IV"
+ * 示例 3:
+ * <p>
+ * 输入: 9
+ * 输出: "IX"
+ * 示例 4:
+ * <p>
+ * 输入: 58
+ * 输出: "LVIII"
+ * 解释: C = 100, L = 50, XXX = 30, III = 3.
+ * 示例 5:
+ * <p>
+ * 输入: 1994
+ * 输出: "MCMXCIV"
+ * 解释: M = 1000, CM = 900, XC = 90, IV = 4.
+ */
 public class Code11 {
     public static void main(String[] args) {
-        System.out.println(new Code11().maxArea2(new int[]{
-                2, 1,4,0,0,0,4
-        }));
+        System.out.println(new Code11().intToRoman(3999));
     }
 
-    public int maxArea(int[] height) {
-        Item[] items = new Item[height.length];
-        for (int a = 0; a < height.length; a++) {
-            Item item = new Item();
-            item.value = height[a];
-            item.index = a;
-            items[a] = item;
-        }
-        Arrays.sort(items, new Comparator<Item>() {
-            @Override
-            public int compare(Item o1, Item o2) {
-                return o1.value - o2.value;
-            }
-        });
-        int[] needMax = new int[height.length];
-        Arrays.fill(needMax, -1);
-        int maxIndex = Integer.MIN_VALUE;
-        int minIndex = Integer.MAX_VALUE;
-        int maxM = Integer.MIN_VALUE;
-        for (int a = items.length - 1; a >= 0; a--) {
-            minIndex = Math.min(items[a].index, minIndex);
-            maxIndex = Math.max(items[a].index, maxIndex);
-            int way = Math.max(Math.abs(items[a].index - minIndex), Math.abs(items[a].index - maxIndex));
-            maxM =Math.max(items[a].value * way,maxM);
-        }
-        return maxM;
-    }
-
-    class Item {
-        int value;
-        int index;
-    }
-
-    /**
-     * 更换贪心策略进行优化
-     * @param x
-     * @return
-     */
-    public int maxArea2(int[] x){
-        int left = 0;
-        int right = x.length-1;
-        int now=x[left];int max=Integer.MIN_VALUE;
-        while(left<=right){
-            while(left<=right){
-                if (x[right]>=now){
-                    max=Math.max((right-left)*now,max);
+    public String intToRoman(int num) {
+        HashMap<Integer, String> luoma = new HashMap<>();
+        luoma.put(1, "I");
+        luoma.put(4, "IV");
+        luoma.put(5, "V");
+        luoma.put(9, "IX");
+        luoma.put(10, "X");
+        luoma.put(40, "XL");
+        luoma.put(50, "L");
+        luoma.put(90, "XC");
+        luoma.put(100, "C");
+        luoma.put(400, "CD");
+        luoma.put(500, "D");
+        luoma.put(900, "CM");
+        luoma.put(1000, "M");
+        String result = "";
+        int[] item = new int[]{1, 4, 5, 9, 10, 40, 50, 90, 100, 400, 500, 900, 1000};
+        while (num > 0) {
+            for (int a = item.length-1; a >= 0; a--) {
+                if (num / item[a] > 0) {
+                    result += luoma.get(item[a]);
+                    num = num - item[a];
                     break;
                 }
-                max=Math.max((right-left)*x[right],max);
-                right--;
-            }
-            while(left<=right){
-                if (x[left]>now){
-                    now=x[left];break;
-                }
-                left++;
             }
         }
-        return max;
+        return result;
     }
 }
