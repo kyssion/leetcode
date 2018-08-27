@@ -1,5 +1,8 @@
 package leetcode;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ListNode {
     public static void main(String[] args) {
         String s ="123123";
@@ -10,5 +13,28 @@ public class ListNode {
 
     ListNode(int x) {
         val = x;
+    }
+
+    public static ListNode createListNode(int[] arr){
+        if(arr.length==0){
+            return null;
+        }
+        ListNode head = new ListNode(arr[0]);
+        ListNode befor=head;
+        for (int a=1;a<arr.length;a++){
+            ListNode node = new ListNode(arr[a]);
+            head.next=node;
+            head=node;
+        }
+        return befor;
+    }
+
+    public static List<Integer> createArr(ListNode head){
+        ArrayList<Integer> arrayList= new ArrayList<>();
+        while(head!=null){
+            arrayList.add(head.val);
+            head=head.next;
+        }
+        return arrayList;
     }
 }
