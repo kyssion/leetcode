@@ -46,8 +46,8 @@ public class ListNode {
     }
 
     public static int[] createArray(int length){
-        int[] a = new int[length];
-        for (int b=0;b<length;b++){
+        int[] a = new int[length+1];
+        for (int b=0;b<=length;b++){
             a[b]=b;
         }
         return a;

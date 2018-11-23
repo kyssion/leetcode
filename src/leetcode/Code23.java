@@ -2,7 +2,7 @@ package leetcode;
 
 public class Code23 {
     public static void main(String[] args) {
-        int num= 10;
+        int num= 0;
         ListNode[] listNodes = new ListNode[num];
         for (int a=0;a<num;a++){
             listNodes[a]=ListNode.createListNode(ListNode.createArray(a));
