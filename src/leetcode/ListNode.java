@@ -37,4 +37,19 @@ public class ListNode {
         }
         return arrayList;
     }
+
+    public static void showListNode(ListNode head){
+        while(head!=null){
+            System.out.println(head.val+" ");
+            head=head.next;
+        }
+    }
+
+    public static int[] createArray(int length){
+        int[] a = new int[length];
+        for (int b=0;b<length;b++){
+            a[b]=b;
+        }
+        return a;
+    }
 }
