@@ -6,19 +6,14 @@ public class Code36 {
     }
 
     public boolean line(char[][] board){
-        
-        for (int a=0;a<9;a++){
-            for (int b=0;b<9;b++){
-
-            }
-        }
+        return true;
     }
 
     public boolean winer(char[][] board){
-
+        return true;
     }
 
     public boolean block(char[][] board){
-
+        return true;
     }
 }
