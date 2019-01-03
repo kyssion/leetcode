@@ -1,6 +1,5 @@
 package leetcode;
 
-import java.util.Arrays;
 
 public class Code04_1 {
     public static void main(String[] args) {
