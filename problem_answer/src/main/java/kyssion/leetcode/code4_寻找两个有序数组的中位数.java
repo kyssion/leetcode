@@ -1,5 +1,7 @@
 package kyssion.leetcode;
 
+import java.beans.SimpleBeanInfo;
+
 /**
  * 给定两个大小为 m 和 n 的有序数组 nums1 和 nums2。
  * <p>
@@ -46,32 +48,37 @@ public class code4_寻找两个有序数组的中位数 {
      * @return
      */
     public double findMedianSortedArrays(int[] nums1, int[] nums2) {
-        if (nums2.length > nums1.length) {
-            int[] i = nums1;
+        //保证中位数之前的值会在nums1中存在
+        if (nums1.length < nums2.length || (nums1.length == nums2.length && nums1[0] < nums2[0])) {
+            int[] item = nums1;
             nums1 = nums2;
-            nums2 = i;
+            nums2 = item;
         }
-        int needIndex = (nums1.length + nums2.length) / 2;
-        int start = 0;
-        int end = needIndex;
-        int index1 = needIndex;
-        int index2 = 0;
-        while (true) {
-            if (isOk(nums1, nums2, index1, index2)) {
-                break;
-            } else {
-                if (nums1[index1] > nums2[index2 + 1]) {
-                    end = (start + end) / 2;
-                }else if (nums1[index1] < nums2[index2]) {
-                    start = (start + end) / 2;
-                }
-            }
-            needIndex = 123;
-        }
-        return 123;
-    }
 
-    public boolean isOk(int[] nums1, int[] nums2, int index1, int index2) {
-        return true;
+        int index = nums1.length + nums2.length;
+        int lBefore = index / 2;
+        int sBefore = index - lBefore;
+
+        while (true) {
+            int nowL = lBefore < nums1.length ? nums1[lBefore] : Integer.MIN_VALUE;
+            int nowS = sBefore < nums2.length ? nums2[sBefore] : Integer.MIN_VALUE;
+            int beforel = lBefore - 1 < 0 ? Integer.MIN_VALUE : nums1[lBefore + 1];
+            int befores = sBefore - 1 < 0 ? Integer.MIN_VALUE : nums2[sBefore + 1];
+            if (beforel > befores && beforel > nowS) {
+                if(index%2==0){
+                    return beforel;
+                }else{
+
+                }
+            } else if (befores > beforel && befores > nowL) {
+
+            } else if (beforel == befores && beforel > nowS) {
+
+            } else if (beforel == befores && befores > nowL) {
+
+            } else {
+
+            }
+        }
     }
 }
