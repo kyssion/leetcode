@@ -2,6 +2,7 @@ package leetcode;
 
 
 public class Code04_1 {
+
     public static void main(String[] args) {
         System.out.println(new Code04_1().findMedianSortedArrays(
                 new int[]{3},
