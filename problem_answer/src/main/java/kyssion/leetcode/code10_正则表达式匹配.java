@@ -1,6 +1,7 @@
 package kyssion.leetcode;
 
 import javax.swing.plaf.SliderUI;
+import java.util.Scanner;
 
 /**
  * 给定一个字符串 (s) 和一个字符模式 (p)。实现支持 '.' 和 '*' 的正则表达式匹配。
@@ -51,52 +52,125 @@ import javax.swing.plaf.SliderUI;
 public class code10_正则表达式匹配 {
 
     public static void main(String[] args) {
-        System.out.println(new code10_正则表达式匹配().isMatch("aabaaaaaassd", "a*s*d"));
+//        test2();
+        test1();
     }
 
+    public static void test2() {
+        System.out.println(new code10_正则表达式匹配().isMatch2("aab", "c*a*b"));
+    }
+
+    public static void test1() {
+        System.out.println(new code10_正则表达式匹配().isMatch("", "."));
+        System.out.println(new code10_正则表达式匹配().isMatch("", ".*"));
+        System.out.println(new code10_正则表达式匹配().isMatch("ab", ".*c"));
+        System.out.println(new code10_正则表达式匹配().isMatch("abc", ".*"));
+        System.out.println(new code10_正则表达式匹配().isMatch("f", ".*x*"));
+        System.out.println(new code10_正则表达式匹配().isMatch("aab", "c*a*b"));
+        System.out.println(new code10_正则表达式匹配().isMatch("bbbba", ".*a*a"));
+        System.out.println(new code10_正则表达式匹配().isMatch("aabcbcbcaccbcaabc", ".*a*aa*.*b*.c*.*a*"));
+        System.out.println(new code10_正则表达式匹配().isMatch("aabcbcbcaccbcaabc", ".*a*"));
+        System.out.println(new code10_正则表达式匹配().isMatch("abcaaaaaaabaabcabac", ".*ab.a.*a*a*.*b*b*"));
+        System.out.println(new code10_正则表达式匹配().isMatch("mississippi", "mis*is*ip*."));
+        System.out.println(new code10_正则表达式匹配().isMatch("abbbcbbb", "ab*"));
+
+        System.out.println("---------------------------");
+        System.out.println();
+        System.out.println(new code10_正则表达式匹配().isMatch2("", "."));
+        System.out.println(new code10_正则表达式匹配().isMatch2("", ".*"));
+        System.out.println(new code10_正则表达式匹配().isMatch2("ab", ".*c"));
+        System.out.println(new code10_正则表达式匹配().isMatch2("abc", ".*"));
+        System.out.println(new code10_正则表达式匹配().isMatch2("f", ".*x*"));
+        System.out.println(new code10_正则表达式匹配().isMatch2("aab", "c*a*b"));
+        System.out.println(new code10_正则表达式匹配().isMatch2("bbbba", ".*a*a"));
+        System.out.println(new code10_正则表达式匹配().isMatch2("aabcbcbcaccbcaabc", ".*a*aa*.*b*.c*.*a*"));
+        System.out.println(new code10_正则表达式匹配().isMatch2("aabcbcbcaccbcaabc", ".*a*"));
+        System.out.println(new code10_正则表达式匹配().isMatch2("abcaaaaaaabaabcabac", ".*ab.a.*a*a*.*b*b*"));
+        System.out.println(new code10_正则表达式匹配().isMatch2("mississippi", "mis*is*ip*."));
+        System.out.println(new code10_正则表达式匹配().isMatch2("abbbcbbb", "ab*"));
+    }
 
     /**
-     * 模式串匹配算法 1. 玄学递归法
+     * 动态规划的写法 后面的一个匹配其实是依赖之前的匹配信息
+     * @param s
+     * @param p
+     * @return
+     */
+    public boolean isMatch2(String s, String p) {
+        boolean[] canMatch = new boolean[s.length() + 1];
+        canMatch[0] = true;
+        char[] pchars = p.toCharArray();
+        char[] schars = s.toCharArray();
+        for (int pIndex = 0; pIndex < pchars.length; pIndex++) {
+            if (pIndex + 1 < pchars.length && pchars[pIndex + 1] == '*') {
+                for (int sIndex = 0; sIndex < schars.length; sIndex++) {
+                    canMatch[sIndex + 1] = canMatch[sIndex + 1] ||
+                            (canMatch[sIndex] && (pchars[pIndex] == '.' || pchars[pIndex] == schars[sIndex]));
+                }
+                pIndex++;
+            } else {
+                for (int sIndex = schars.length-1; sIndex >=0; sIndex--) {
+                    canMatch[sIndex+1]=(canMatch[sIndex] && (pchars[pIndex] == '.' || pchars[pIndex] == schars[sIndex]));
+                }
+                canMatch[0]=false;
+            }
+        }
+        return canMatch[s.length()];
+    }
+
+    /**
+     * 模式串匹配算法 1. 递归法, 这个就是练手的递归方法其实很好懂的
      *
      * @param s
      * @param p
      * @return
      */
     public boolean isMatch(String s, String p) {
-        char[] schars = (s + "?").toCharArray();//增加一个数组位置处理结尾a*这种情况
-        char[] pchars = (p + "?").toCharArray();
-        return canPans(schars, pchars, 0, 0);
+        char[] schars = (s).toCharArray();//增加一个数组位置处理结尾a*这种情况
+        char[] pchars = (p).toCharArray();
+        return canPans(schars, 0, pchars, 0);
     }
 
-    private boolean canPans(char[] schars, char[] pchars, int sIndex, int pIndex) {
-        if (schars[sIndex] == '?' && pchars[pIndex] == '?') {
+    /**
+     * a* 表示匹配a拥有n个, . 匹配任意的字符串
+     *
+     * @param schars
+     * @param sIndex
+     * @param pchars
+     * @param pIndex
+     * @return
+     */
+    public boolean canPans(char[] schars, int sIndex, char[] pchars, int pIndex) {
+        //表示模式串和匹配串已经一一匹配了
+        if (sIndex >= schars.length && pIndex >= pchars.length) {
             return true;
         }
-        if (pchars[pIndex] == '?' && schars[sIndex] != '?') {
+        if (pIndex >= pchars.length && sIndex < schars.length) {
             return false;
         }
-        char pNowChar = pchars[pIndex];
-        char pNextChar = pchars[pIndex + 1];
-        if (pNextChar == '*') {
-            int index = 0;
-            while (true) {
-                boolean can = canPans(schars, pchars, sIndex + index, pIndex + 2);
-                if (can) {
-                    return true;
+        if (pIndex + 1 < pchars.length && pchars[pIndex + 1] == '*') {
+            //表示a* 的时候是0个参数
+            if (canPans(schars, sIndex, pchars, pIndex + 2)) {
+                return true;
+            } else {
+                //a* 的时候穷举 a有多少个
+                while (sIndex < schars.length && (schars[sIndex] == pchars[pIndex] || pchars[pIndex] == '.')) {
+                    if (canPans(schars, sIndex + 1, pchars, pIndex + 2)) {
+                        return true;
+                    }
+                    sIndex++;
                 }
-                if ((pNowChar == '.' && schars[sIndex + index] != '?')
-                        || (schars[sIndex + index] != '?' && schars[sIndex + index] == pNowChar)) {
-                    index++;
-                } else {
-                    return canPans(schars, pchars, sIndex + index, pIndex + 2);
-                }
+                return false;
             }
         } else {
-            if (schars[sIndex] != '?' && (pNowChar == '.' || pNowChar == schars[sIndex])) {
-                return canPans(schars, pchars, sIndex + 1, pIndex + 1);
+            //pIndex一定保证小于pchar.length 但是 sIndex 不保证小于schar
+            //a*的问题是可以匹配null 应为逻辑中首先计算的就是null
+            if (sIndex < schars.length && (schars[sIndex] == pchars[pIndex] || pchars[pIndex] == '.')) {
+                return canPans(schars, sIndex + 1, pchars, pIndex + 1);
             } else {
                 return false;
             }
         }
     }
+
 }
