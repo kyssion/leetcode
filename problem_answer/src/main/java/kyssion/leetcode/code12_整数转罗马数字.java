@@ -1,5 +1,6 @@
 package kyssion.leetcode;
 
+
 import java.util.HashMap;
 
 /**
@@ -23,6 +24,10 @@ import java.util.HashMap;
  * 给定一个整数，将其转为罗马数字。输入确保在 1 到 3999 的范围内。
  */
 public class code12_整数转罗马数字 {
+
+    public static void main(String[] args) {
+        System.out.println(new code12_整数转罗马数字().intToRoman(1994));
+    }
 
     public static HashMap<Integer, String> luoma = new HashMap<>();
 
@@ -48,7 +53,12 @@ public class code12_整数转罗马数字 {
         int itemIndex = item.length - 1;
         StringBuilder stringBuilder = new StringBuilder();
         while (num > 0) {
-
+            if(num<item[itemIndex]){
+                itemIndex--;
+                continue;
+            }
+            stringBuilder.append(luoma.get(item[itemIndex]));
+            num-=item[itemIndex];
         }
         return stringBuilder.toString();
     }
