@@ -66,8 +66,8 @@ public class Code11 {
         luoma.put(500, "D");
         luoma.put(900, "CM");
         luoma.put(1000, "M");
-        String result = "";
         int[] item = new int[]{1, 4, 5, 9, 10, 40, 50, 90, 100, 400, 500, 900, 1000};
+        String result = "";
         while (num > 0) {
             for (int a = item.length-1; a >= 0; a--) {
                 if (num / item[a] > 0) {
