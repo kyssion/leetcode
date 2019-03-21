@@ -1,9 +1,6 @@
 package kyssion.leetcode;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 /**
  * 给定一个包含 n 个整数的数组 nums，判断 nums 中是否存在三个元素 a，b，c ，使得 a + b + c = 0 ？找出所有满足条件且不重复的三元组。
@@ -18,9 +15,25 @@ import java.util.List;
  * [-1, -1, 2]
  * ]
  */
+
+/**
+ * 这里对数组这种问题做一下总结把,其实对数组的操作无非几种情况,
+ * 1. 排序
+ * 2. 栈队列
+ * 3. 双指针
+ * 4. 缓存
+ * 5. 下标
+ * 6. 二分
+ */
 public class code15_三数之和 {
+    public static void main(String[] args) {
+        System.out.println(new code15_三数之和().threeSum(new int[]{
+                0, 0, 0, 0, 0, 0
+        }));
+    }
+
     /**
-     * 简单暴力方法
+     * 简单暴力方法,超时三层循环会超时
      *
      * @param nums
      * @return
@@ -33,7 +46,13 @@ public class code15_三数之和 {
                 continue;
             }
             for (int b = a + 1; b < nums.length; b++) {
+                if (b > a + 1 && nums[b - 1] == nums[b]) {
+                    continue;
+                }
                 for (int c = b + 1; c < nums.length; c++) {
+                    if (c > b + 1 && nums[c - 1] == nums[c]) {
+                        continue;
+                    }
                     if (nums[a] + nums[b] + nums[c] == 0) {
                         List<Integer> item = new ArrayList<>();
                         item.add(nums[a]);
@@ -46,4 +65,85 @@ public class code15_三数之和 {
         }
         return lists;
     }
+
+    /**
+     * 通过这种方法优化到了n^2 复杂度
+     *
+     * @param nums
+     * @return
+     */
+    public List<List<Integer>> threeSum2(int[] nums) {
+        List<List<Integer>> lists = new ArrayList<>();
+        Arrays.sort(nums);
+
+        HashMap<Integer, Integer> number =
+                new HashMap<>();
+        for (int a = 0; a < nums.length; a++) {
+            number.put(nums[a], a);
+        }
+
+        for (int a = 0; a < nums.length; a++) {
+            if (a > 0 && nums[a - 1] == nums[a]) {
+                continue;
+            }
+            for (int b = a + 1; b < nums.length; b++) {
+                if (b > a + 1 && nums[b - 1] == nums[b]) {
+                    continue;
+                }
+                if (number.containsKey(-(nums[a] + nums[b])) && number.get(-(nums[a] + nums[b])) > b) {
+                    List<Integer> item = new ArrayList<>();
+                    item.add(nums[a]);
+                    item.add(nums[b]);
+                    item.add(0 - nums[a] - nums[b]);
+                    lists.add(item);
+                }
+            }
+        }
+        return lists;
+    }
+
+
+    /**
+     *  hashmap计数法
+     *
+     * @param nums
+     * @return
+     */
+    public List<List<Integer>> threeSum3(int[] nums) {
+        if(nums == null){
+            return null;
+        }
+        if(nums.length < 3){
+            return new ArrayList<>();
+        }
+        Arrays.sort(nums);
+        HashSet<List<Integer>> set = new HashSet<>();
+        for (int i = 0; i < nums.length; i++) {
+            int j = i + 1;
+            int k = nums.length - 1;
+            while(j < k){
+                if(nums[i] + nums[j] + nums[k] == 0){
+                    List<Integer> list = new ArrayList<>();
+                    list.add(nums[i]);
+                    list.add(nums[j]);
+                    list.add(nums[k]);
+                    set.add(list);
+                    while(j < k && nums[j] == nums[j + 1]){
+                        j++;
+                    }
+                    while(j < k && nums[k] == nums[k - 1]){
+                        k--;
+                    }
+                    j++;
+                    k--;
+                }else if(nums[i] + nums[j] + nums[k] < 0){
+                    j++;
+                }else{
+                    k--;
+                }
+            }
+        }
+        return new ArrayList<>(set);
+    }
+
 }
