@@ -146,4 +146,18 @@ public class code15_三数之和 {
         return new ArrayList<>(set);
     }
 
+    /**
+     * 进行 0 值优化
+     * 这里就不写代码了,说一下思路
+     * 将数组拆分成比0大的和比0 小的
+     * 接下来使用上面的逻辑,负数是1个的情况下和两个情况下分别套路
+     * 原始的负载度是n^2
+     * 这种优化可以将复杂度降低一半,并且在匹配的时候还可以充分的利用有序的状态,进行更加牛逼的优化
+     * 比如如果负数是100 如果两个值相加之后导致最小的值已经变化了,这个值就很难受了
+     * @param nums
+     * @return
+     */
+    public List<List<Integer>> threeSum4(int[] nums) {
+        return new ArrayList<>();
+    }
 }
