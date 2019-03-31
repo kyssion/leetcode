@@ -4,13 +4,7 @@ import java.util.Date;
 
 public class Code2 {
     public static void main(String[] args) {
-        Code2 main2 = new Code2();
-        long nowTime = new Date().getTime();
-        for (int i = 10000; i < 99999; i++) {
-            main2.digitCounts3(2,i);
-        }
-        long endTime = new Date().getTime();
-        System.out.println(endTime - nowTime);
+        System.out.println("士大夫士大夫");
     }
     /**
      * 复杂做法，使用计算法
