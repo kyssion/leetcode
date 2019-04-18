@@ -83,6 +83,7 @@ public class code18_四数之和 {
 
     /**
      * 更加深入的利用了排序的思想,看注释吧
+     *
      * @param nums
      * @param target
      * @return
@@ -92,34 +93,33 @@ public class code18_四数之和 {
         List<List<Integer>> result = new ArrayList<List<Integer>>();
         Arrays.sort(nums);
 
-        for(int i=0;i<nums.length-3;i++) {
-            if(i>0 && nums[i]==nums[i-1]) continue;
-            if(nums[i]+3*nums[nums.length-1]<target)continue;//nums[i]+3*最大的数<target
-            if(nums[i]>target/4) break;//mum[i]为四数最小，若4mum[i]>target,则往后的都大于target，不满足
+        for (int i = 0; i < nums.length - 3; i++) {
+            if (i > 0 && nums[i] == nums[i - 1]) continue;
+            if (nums[i] + 3 * nums[nums.length - 1] < target) continue;//nums[i]+3*最大的数<target
+            if (nums[i] * 3 > target) break;//mum[i]为四数最小，若4mum[i]>target,则往后的都大于target，不满足
 
-            for(int j=i+1;j<nums.length-2;j++) {
-                if(j>i+1 && nums[j]==nums[j-1]) continue;
-                if(nums[j]>(target-nums[i])/3) break;
+            for (int j = i + 1; j < nums.length - 2; j++) {
+                if (j > i + 1 && nums[j] == nums[j - 1]) continue;
+                if (nums[j] * 3 > (target - nums[i])) break;
 
-                int low=j+1;
-                int high=nums.length-1;
-                while(low<high) {
-                    int sum=nums[i]+nums[low]+nums[high]+nums[j];
-                    if(sum==target) {
-                        List<Integer> list=new ArrayList<>();
+                int low = j + 1;
+                int high = nums.length - 1;
+                while (low < high) {
+                    int sum = nums[i] + nums[low] + nums[high] + nums[j];
+                    if (sum == target) {
+                        List<Integer> list = new ArrayList<>();
                         list.add(nums[i]);
                         list.add(nums[low]);
                         list.add(nums[high]);
                         list.add(nums[j]);
                         result.add(list);
                         low++;
-                        while (low < high && nums[low] == nums[low-1]) low++;//int[] nums={-2,0,0,2,2}
+                        while (low < high && nums[low] == nums[low - 1]) low++;//int[] nums={-2,0,0,2,2}
                         high--;
-                        while (high > low && nums[high] == nums[high+1]) high--;
-                    }
-                    else if(sum>target)
+                        while (high > low && nums[high] == nums[high + 1]) high--;
+                    } else if (sum > target)
                         high--;
-                    else if(sum<target)
+                    else if (sum < target)
                         low++;
                 }
             }
