@@ -16,7 +16,6 @@ public class code21_合并两个有序列表 {
 
     /**
      * 通过新的ListNode实现
-     *
      * @param l1
      * @param l2
      * @return
