@@ -18,11 +18,17 @@ import leetcode.Code23;
  */
 public class code23_N个链表合并 {
     public static void main(String[] args) {
-        int num = 2;
+        int[] i = new int[]{
+                1, 2, 3
+        };
+        int num = 4;
         ListNode[] listNodes = new ListNode[num];
         for (int a = 0; a < num; a++) {
             listNodes[a] = ListNode.createListNode(ListNode.createArray(a));
         }
+        listNodes = new ListNode[1];
+        listNodes[0] = null;
+//        listNodes[1]=null;
         ListNode listNode = new code23_N个链表合并().mergeKLists2(listNodes);
         ListNode.showListNode(listNode);
     }
@@ -70,80 +76,67 @@ public class code23_N个链表合并 {
     public ListNode mergeKLists2(ListNode[] lists) {
         ListNode head = new ListNode(-1);
         ListNode nowNode = head;
-        lists = buildMixState(lists);
-        int lastIndex = lists.length;
-        while (lists[0] != null) {
+        int nowlength = lists.length;
+        lists = buildMixState(lists, nowlength);
+        while (lists[0] != null && nowlength > 0) {
             nowNode.next = lists[0];
             nowNode = nowNode.next;
-            if (lists[0] == null) {
-                lists[0] = lists[lastIndex - 1];
-                lastIndex--;
-                rebuild2(lists, lastIndex);
+            if (lists[0].next != null) {
+                lists[0] = lists[0].next;
+            } else {
+                lists[0] = lists[nowlength - 1];
+                nowlength--;
             }
+            rebuild(lists, 0, nowlength);
         }
         return head.next;
     }
 
-    private void rebuild2(ListNode[] lists, int length) {
-        int a = 0;
-        ListNode item = lists[a];
-        while (a < length) {
-
-            if (lists[a].val < Math.min(lists[(a + 1) * 2 - 1].val, lists[(a + 1) * 2].val)) {
-                return;
-            }
-
-            if (lists[a].val > lists[(a + 1) * 2 - 1].val) {
-                lists[a] = lists[(a + 1) * 2 - 1];
-                a = (a + 1) * 2 - 1;
-            }
-
-            if (lists[a].val > lists[(a + 1) * 2].val) {
-                lists[a] = lists[(a + 1) * 2];
-                a = (a + 1) * 2;
-            }
-            lists[a] = item;
-        }
-    }
-
-    /**
-     * 正向构建小顶堆
-     *
-     * @param lists
-     * @return
-     */
-    private ListNode[] buildMixState(ListNode[] lists) {
-        ListNode node = null;
-        int changeIndex = 0;
-        for (int a = 0; a < lists.length; a++) {
-            changeIndex = a;
-            if (lists[a].val > lists[(a + 1) * 2 - 1].val) {
-                changeIndex = (a + 1) * 2 - 1;
-            }
-            if (lists[a].val > lists[(a + 1) * 2].val) {
-                changeIndex = (a + 1) * 2;
-            }
-            if (changeIndex != a) {
-                node = lists[changeIndex];
-                lists[changeIndex] = lists[a];
-                lists[a] = node;
-                rebuild(lists, a);
-            }
+    private ListNode[] buildMixState(ListNode[] lists, int length) {
+        for (int a = length - 1; a >= 0; a--) {
+            rebuild(lists, a, length);
         }
         return lists;
     }
 
-    private void rebuild(ListNode[] lists, int a) {
-        ListNode node = null;
-        while (a >= 0) {
-            int parentIndex = a % 2 == 0 ? a / 2 : a / 2 + 1;
-            if (lists[parentIndex].val > lists[a].val) {
-                node = lists[parentIndex];
-                lists[parentIndex] = lists[a];
-                lists[a] = node;
-                a = parentIndex;
+    private void rebuild(ListNode[] lists, int i, int length) {
+        ListNode before = lists[i];
+        while (true) {
+            int left = (i + 1) * 2 - 1;
+            int right = (i + 1) * 2;
+            int minIndex = getMinIndex(lists, left, right, length);
+            if (minIndex != -1 && (before == null || (lists[minIndex] != null && lists[minIndex].val < before.val))) {
+                lists[i] = lists[minIndex];
+                i = minIndex;
             } else {
+                lists[i] = before;
                 return;
+            }
+        }
+    }
+
+    private int getMinIndex(ListNode[] lists, int left, int right, int length) {
+        if (left >= length) {
+            return right >= length ? -1 : lists[right] == null ? -1 : right;
+        } else {
+            if(right>=length){
+                if(lists[left]==null){
+                    return -1;
+                }
+                return left;
+            }else{
+                if(lists[right]==null){
+                    if(lists[left]==null){
+                        return -1;
+                    }
+                    return left;
+                }else{
+                    if(lists[left]==null) {
+                        return right;
+                    }else{
+                        return lists[left].val>lists[right].val?right:left;
+                    }
+                }
             }
         }
     }
@@ -177,5 +170,64 @@ public class code23_N个链表合并 {
 
     public ListNode merge(ListNode l1, ListNode l2) {
         return mergeKLists(new ListNode[]{l1, l2});
+    }
+
+
+    /**
+     * 分治升级版 ,
+     *
+     * @param lists
+     * @return
+     */
+    public ListNode mergeKLists4(ListNode[] lists) {
+        int n = lists.length;
+        if (n == 0) return null;
+        int m = n;
+        int t = 0;
+        while(m>1){
+            // System.out.println(m);
+            int i = 0;
+            if ((m&1) != 0){
+                t++;
+                i = 1;
+            }
+            for (;i<m-1;i+=2){
+                //    System.out.println(t);
+                ListNode a = merge2(lists[i],lists[i+1]);
+                lists[t] = a;
+                t++;
+
+            }
+            m = t;
+            t = 0;
+        }
+        return lists[0];
+    }
+    public static ListNode merge2(ListNode a,ListNode b){
+        if ((a==null)&&(b==null)){
+            return a;
+        }
+        ListNode c = new ListNode(0);
+        ListNode h = c;
+        while((a!=null)&&(b!=null)){
+            if (a.val<b.val){
+                c.next = a;
+                c = c.next;
+                a = a.next;
+            }else{
+                c.next = b;
+                c = c.next;
+                b = b.next;
+            }
+
+
+        }
+        if (a != null){
+            c.next = a;
+        }
+        if (b != null){
+            c.next = b;
+        }
+        return h.next;
     }
 }
