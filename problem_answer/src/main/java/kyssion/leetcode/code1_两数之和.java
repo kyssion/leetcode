@@ -20,7 +20,7 @@ import java.util.Set;
 public class code1_两数之和 {
 
     public static void main(String[] args) {
-        int[] sss = new code1_两数之和().twoSum3(new int[]{1, 2046, 4094}, 4095);
+        int[] sss = new code1_两数之和().twoSum3(new int[]{1, 4, 1,4}, 5);
         System.out.println(sss);
     }
 

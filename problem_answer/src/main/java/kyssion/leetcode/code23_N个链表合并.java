@@ -23,7 +23,7 @@ public class code23_N个链表合并 {
         for (int a = 0; a < num; a++) {
             listNodes[a] = ListNode.createListNode(ListNode.createArray(a));
         }
-        ListNode listNode = new code23_N个链表合并().mergeKLists(listNodes);
+        ListNode listNode = new code23_N个链表合并().mergeKLists2(listNodes);
         ListNode.showListNode(listNode);
     }
 
@@ -71,21 +71,38 @@ public class code23_N个链表合并 {
         ListNode head = new ListNode(-1);
         ListNode nowNode = head;
         lists = buildMixState(lists);
-        int lastIndex = lists.length - 1;
-        while (lists[0].val != Integer.MAX_VALUE) {
+        int lastIndex = lists.length;
+        while (lists[0] != null) {
             nowNode.next = lists[0];
             nowNode = nowNode.next;
+            if (lists[0] == null) {
+                lists[0] = lists[lastIndex - 1];
+                lastIndex--;
+                rebuild2(lists, lastIndex);
+            }
         }
         return head.next;
     }
 
-    private void rebuild2(ListNode[] lists,int length){
+    private void rebuild2(ListNode[] lists, int length) {
         int a = 0;
-        while(a < length){
-            if(lists[a].val>Math.max(lists[a*2-1].val,lists[a*2].val)){
-            }else{
+        ListNode item = lists[a];
+        while (a < length) {
+
+            if (lists[a].val < Math.min(lists[(a + 1) * 2 - 1].val, lists[(a + 1) * 2].val)) {
                 return;
             }
+
+            if (lists[a].val > lists[(a + 1) * 2 - 1].val) {
+                lists[a] = lists[(a + 1) * 2 - 1];
+                a = (a + 1) * 2 - 1;
+            }
+
+            if (lists[a].val > lists[(a + 1) * 2].val) {
+                lists[a] = lists[(a + 1) * 2];
+                a = (a + 1) * 2;
+            }
+            lists[a] = item;
         }
     }
 
@@ -100,13 +117,13 @@ public class code23_N个链表合并 {
         int changeIndex = 0;
         for (int a = 0; a < lists.length; a++) {
             changeIndex = a;
-            if (lists[a].val > lists[a * 2 - 1].val) {
-                changeIndex=a*2-1;
+            if (lists[a].val > lists[(a + 1) * 2 - 1].val) {
+                changeIndex = (a + 1) * 2 - 1;
             }
-            if (lists[a].val > lists[a * 2].val) {
-                changeIndex=a*2;
+            if (lists[a].val > lists[(a + 1) * 2].val) {
+                changeIndex = (a + 1) * 2;
             }
-            if(changeIndex!=a) {
+            if (changeIndex != a) {
                 node = lists[changeIndex];
                 lists[changeIndex] = lists[a];
                 lists[a] = node;
@@ -159,6 +176,6 @@ public class code23_N个链表合并 {
     }
 
     public ListNode merge(ListNode l1, ListNode l2) {
-        return mergeKLists2(new ListNode[]{l1, l2});
+        return mergeKLists(new ListNode[]{l1, l2});
     }
 }
