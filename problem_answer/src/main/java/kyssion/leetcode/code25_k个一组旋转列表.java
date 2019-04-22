@@ -26,7 +26,7 @@ public class code25_k个一组旋转列表 {
     public static void main(String[] args) {
         ListNode listNode = new code25_k个一组旋转列表().reverseKGroup2(
                 ListNode.createListNode(new int[]{
-                        1, 2,3,4,5,6,7,8,9,10
+                        1, 2, 3, 4, 5, 6, 7, 8, 9, 10
                 }), 3
         );
         ListNode.showListNode(listNode);
@@ -78,25 +78,25 @@ public class code25_k个一组旋转列表 {
     }
 
     /**
-     * 2. 方法2 使用插入的方法实现倒序
+     * 2. 方法2 使用插入的方法实现倒序 , 其实也没有什么本质上的优化这里就省略一下吧
+     * 1 2 3 4
      */
     public ListNode reverseKGroup2(ListNode i, int k) {
         ListNode head = new ListNode(-1);
         head.next = i;
         ListNode nowNode = head;
-        while (nowNode.next != null) {
-            ListNode tentacleNode = nowNode.next;
-            ListNode itemNode = nowNode.next.next;
-            int index = 1;
-            while (itemNode != null && index < k) {
-                ListNode nextItemNode = itemNode.next;
-                itemNode.next = nowNode.next;
-                nowNode.next.next = nextItemNode;
-                nowNode.next = itemNode;
-                itemNode = nextItemNode;
-                index++;
+        ListNode titleNode = nowNode.next;
+        int index = 1;
+        while (nowNode.next != null && index < k) {
+            ListNode insertNode = titleNode.next;
+            if (insertNode == null) {
+                break;
             }
-            nowNode = tentacleNode;
+            ListNode nextInsertNode = insertNode.next;
+            insertNode.next = nowNode.next;
+            nowNode.next = insertNode;
+            titleNode.next = nextInsertNode;
+            index++;
         }
         return head.next;
     }
