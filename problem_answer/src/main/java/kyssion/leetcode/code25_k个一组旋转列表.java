@@ -24,15 +24,22 @@ import java.util.List;
  */
 public class code25_k个一组旋转列表 {
     public static void main(String[] args) {
-        ListNode listNode = new code25_k个一组旋转列表().reverseKGroup(
+        ListNode listNode = new code25_k个一组旋转列表().reverseKGroup2(
                 ListNode.createListNode(new int[]{
-
-                }),9
+                        1, 2,3,4,5,6,7,8,9,10
+                }), 3
         );
         ListNode.showListNode(listNode);
 
     }
 
+    /**
+     * 方法1 正向思维,先筛选出开始位置和结束位置,然后将中间的节点进行转至即可
+     *
+     * @param i
+     * @param k
+     * @return
+     */
     public ListNode reverseKGroup(ListNode i, int k) {
         ListNode head = new ListNode(-1);
         head.next = i;
@@ -49,7 +56,7 @@ public class code25_k个一组旋转列表 {
                 break;
             }
             ListNode next = nowNode.next;
-            before.next= reverse(start, k);
+            before.next = reverse(start, k);
             start.next = next;
             nowNode = start;
         }
@@ -68,5 +75,29 @@ public class code25_k个一组旋转列表 {
             time++;
         }
         return before;
+    }
+
+    /**
+     * 2. 方法2 使用插入的方法实现倒序
+     */
+    public ListNode reverseKGroup2(ListNode i, int k) {
+        ListNode head = new ListNode(-1);
+        head.next = i;
+        ListNode nowNode = head;
+        while (nowNode.next != null) {
+            ListNode tentacleNode = nowNode.next;
+            ListNode itemNode = nowNode.next.next;
+            int index = 1;
+            while (itemNode != null && index < k) {
+                ListNode nextItemNode = itemNode.next;
+                itemNode.next = nowNode.next;
+                nowNode.next.next = nextItemNode;
+                nowNode.next = itemNode;
+                itemNode = nextItemNode;
+                index++;
+            }
+            nowNode = tentacleNode;
+        }
+        return head.next;
     }
 }
