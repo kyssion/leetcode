@@ -19,7 +19,7 @@ package kyssion.leetcode;
  * 除数不为 0。
  * 假设我们的环境只能存储 32 位有符号整数，其数值范围是 [−231,  231 − 1]。本题中，如果除法结果溢出，则返回 231 − 1。
  */
-public class code28_两数相除 {
+public class code29_两数相除 {
 
     public int divide(int dividend, int divisor) {
         long a = (long) dividend / (long) divisor;
