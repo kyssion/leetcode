@@ -52,7 +52,6 @@ public class code28_实现strStr {
                 }
             }
         }
-        "".indexOf("2");
         return -1;
     }
 
