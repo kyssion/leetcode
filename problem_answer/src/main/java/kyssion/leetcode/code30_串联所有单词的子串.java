@@ -98,7 +98,7 @@ public class code30_串联所有单词的子串 {
                 if (wordsCount.containsKey(sub)) {
                     num++;
                     usedWords.put(sub, usedWords.getOrDefault(sub, 0) + 1);
-                    //假如出现了不符合要求的数据,就手动的执行一下跳跃的逻辑,后跳跃一步
+                    //假如出现了不符合要求的数据,就手动的执行一下跳跃的逻辑,后跳跃一步,这个地方设计非常巧妙,通过只想后校验一位的操作,可以解决hash重用的问题
                     while (usedWords.get(sub) > wordsCount.get(sub)) {
                         String rem = s.substring(j - (num - 1) * wlen, j - (num - 2) * wlen);
                         usedWords.put(rem, usedWords.get(rem) - 1);
