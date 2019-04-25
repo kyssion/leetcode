@@ -22,13 +22,14 @@ public class code34_在排序数组中查找元素的第一个和最后一个位
     public static void main(String[] args) {
         ShowUtil.showArr(new code34_在排序数组中查找元素的第一个和最后一个位置().searchRange(
                 new int[]{
-                        0,0,1,1,1,2,2,3,3,3,4,4,4,4,5,5,6,6,6,8,10,10
+                        0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6, 6, 8, 10, 10
                 }, 4
         ));
     }
 
     /**
      * 这题也没什么好说的正常思路
+     *
      * @param nums
      * @param target
      * @return
@@ -92,5 +93,47 @@ public class code34_在排序数组中查找元素的第一个和最后一个位
             }
         }
         return -1;
+    }
+
+    /**
+     * 记一个好一点的吧,通过不是查找1/2 位置而是缩进前端的位置来收敛 数字
+     */
+    public int[] searchRange2(int[] nums, int target) {
+        int n = nums.length, i = 0, j = n - 1;
+        int ans[] = new int[]{-1, -1};
+        while (i <= j) {
+            if (nums[i] == target) {
+                ans[0] = i;
+                break;
+            }
+            int mid = (i + j) / 2;
+            if (target == nums[mid]) {
+                j = mid;
+            } else if (target > nums[mid]) {
+                i = mid + 1;
+            } else {
+                j = mid - 1;
+            }
+        }
+
+        if (ans[0] == -1) return ans;
+        i = 0;
+        j = n - 1;
+        while (i <= j) {
+            if (nums[j] == target) {
+                ans[1] = j;
+                break;
+            }
+            int mid = (i + j + 1) / 2;
+            if (target == nums[mid]) {
+                i = mid;
+            } else if (target > nums[mid]) {
+                i = mid + 1;
+            } else {
+                j = mid - 1;
+            }
+        }
+        return ans;
+
     }
 }
