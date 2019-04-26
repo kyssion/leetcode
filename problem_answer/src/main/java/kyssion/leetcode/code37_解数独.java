@@ -29,34 +29,77 @@ public class code37_解数独 {
     boolean[][] col = new boolean[9][9];
     boolean[][] block = new boolean[9][9];
 
+    public static void main(String[] args) {
+        char[][] item = new char[][]{
+                {'5', '3', '.', '.', '7', '.', '.', '.', '.'},
+                {'6', '.', '.', '1', '9', '5', '.', '.', '.'},
+                {'.', '9', '8', '.', '.', '.', '.', '6', '.'},
+                {'8', '.', '.', '.', '6', '.', '.', '.', '3'},
+                {'4', '.', '.', '8', '.', '3', '.', '.', '1'},
+                {'7', '.', '.', '.', '2', '.', '.', '.', '6'},
+                {'.', '6', '.', '.', '.', '.', '2', '8', '.'},
+                {'.', '.', '.', '4', '1', '9', '.', '.', '5'},
+                {'.', '.', '.', '.', '8', '.', '.', '7', '9'}};
+
+        for (int a = 0; a < 9; a++) {
+            for (int b = 0; b < 9; b++) {
+                System.out.print(" " + item[a][b]);
+            }
+            System.out.println();
+        }
+
+        System.out.println();
+
+        new code37_解数独().solveSudoku(item);
+        for (int a = 0; a < 9; a++) {
+            for (int b = 0; b < 9; b++) {
+                System.out.print(" " + item[a][b]);
+            }
+            System.out.println();
+        }
+        System.out.println();
+    }
+
+    /**
+     * 这里就一个点处理的很好,二维数组一维化
+     * @param board
+     */
     public void solveSudoku(char[][] board) {
         for (int a = 0; a < 9; a++) {
             int num = -1;
             for (int b = 0; b < 9; b++) {
-                num = board[a][b] - '1';
-                row[a][num] = col[b][num] = block[a / 3 + b / 3][num] = true;
-            }
-        }
-        ans(board, 0, 0);
-    }
-
-    public boolean ans(char[][] board, int rowIndex, int colIndex) {
-        if (rowIndex >= 9) {
-            return true;
-        }
-        int blockIndex = rowIndex / 3 + colIndex / 3;
-        for (int a = 0; a < 9; a++) {
-            for (int b = 0; b < 9; b++) {
-                if (board[a][b] == '.') {
-                    for (int c = 0; c < 9; c++) {
-                        if (!(row[a][c] && col[b][c] && block[a / 3 + b / 3][c])) {
-                            row[a][c] = col[b][c] = block[a / 3 + b / 3][c]=true;
-                            board[a][b]= (char) ('0'+ c);
-
-                        }
-                    }
+                if (board[a][b] != '.') {
+                    num = board[a][b] - '0';
+                    row[a][num - 1] = col[b][num - 1] = block[a / 3 * 3 + b / 3][num - 1] = true;
                 }
             }
+        }
+        ans(board, 0);
+    }
+
+    public boolean ans(char[][] board, int index) {
+        if (index >= 81) {
+            return true;
+        }
+        while (index < 81) {
+            int i = index / 9;
+            int j = index - i * 9;
+            if (board[i][j] == '.') {
+                for (int k = 1; k <= 9; k++) {
+                    if (!(row[i][k - 1] || col[j][k - 1] || block[i / 3 * 3 + j / 3][k - 1])) {
+                        row[i][k - 1] = col[j][k - 1] = block[i / 3 * 3 + j / 3][k - 1] = true;
+                        char iii = (char) ('0' + k);
+                        board[i][j] = (char) ('0' + k);
+                        if (ans(board, index + 1)) {
+                            return true;
+                        }
+                        row[i][k - 1] = col[j][k - 1] = block[i / 3 * 3 + j / 3][k - 1] = false;
+                        board[i][j] = '.';
+                    }
+                }
+                return false;
+            }
+            index++;
         }
         return true;
     }
