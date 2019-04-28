@@ -51,4 +51,27 @@ public class code41_缺失的第一个正数 {
         }
         return nums.length + 1;
     }
+
+    /**
+     * 这个使用了一个额外的数组,来优化变量重新赋值的过程
+     * @param nums
+     * @return
+     */
+    public int firstMissingPositive2(int[] nums) {
+        boolean []b = new boolean[nums.length];
+        if(nums.length == 0){
+            return 1;
+        }
+        for(int j = 0; j < nums.length; j++){
+            //以为nums.leng+1为界，找到大于0的正整数元素
+            if(nums[j] > 0 && nums[j] < nums.length+1){
+                b[nums[j]-1] = true;
+            }
+        }
+        int i = 0;
+        while(i < nums.length && b[i] == true){
+            i++;//i++还原回nums[j]
+        }
+        return i+1;
+    }
 }
