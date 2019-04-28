@@ -29,9 +29,9 @@ import java.util.*;
  * [3,5]
  * ]
  */
-public class code39_组合综合 {
+public class code39_组合总和 {
     public static void main(String[] args) {
-        new code39_组合综合().combinationSum(
+        new code39_组合总和().combinationSum(
                 new int[]{
                         2, 3, 5,6,7,8,9,10
                 }, 1000
