@@ -5,40 +5,8 @@ import java.util.Stack;
 public class Code42 {
 
     public static void main(String[] args) {
-        System.out.println(new Code42().trap(new int[]{
-                3, 2, 1, 0, 1, 2, 3
-        }));
-    }
 
-    public int trap(int[] height) {
-        int maxIndex = 0;
-        int max = 0;
-        for (int a = 0; a < height.length; a++) {
-            if (height[a] > max) {
-                max = height[a];
-                maxIndex = a;
-            }
-        }
-        int sum = 0;
-        int before = 0;
-        for (int a = 0; a < maxIndex; a++) {
-            if (height[a] > before) {
-                before = height[a];
-            } else {
-                sum += before - height[a];
-            }
-        }
-        before = 0;
-        for (int a = height.length - 1; a > maxIndex; a--) {
-            if (height[a] > before) {
-                before = height[a];
-            } else {
-                sum += before - height[a];
-            }
-        }
-        return sum;
     }
-
     public int trap2(int[] height) {
         if (height.length == 0) {
             return 0;
