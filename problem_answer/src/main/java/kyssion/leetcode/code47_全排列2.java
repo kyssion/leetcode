@@ -27,7 +27,6 @@ public class code47_全排列2 {
     private void generatePermuteUnique(int[] nums, int index, List<Integer> p) {
         if (index == nums.length) {
             res.add(new ArrayList<>(p));
-
         }
         for (int i = 0; i < nums.length; i++) {
             if (i > 0 && (nums[i] == nums[i - 1]) && !used[i - 1]) {//避免重复值
