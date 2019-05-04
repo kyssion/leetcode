@@ -1,13 +1,12 @@
 package kyssion.leetcode;
 
-import kyssion.leetcode.util.ShowUtil;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class code51_N皇后 {
     public static void main(String[] args) {
-        List<List<String>> lists = new code51_N皇后().solveNQueens(0);
+        List<List<String>> lists = new code51_N皇后().solveNQueens(5);
         for (List<String> i : lists) {
             for(String s:i){
                 System.out.println(s);
