@@ -42,4 +42,36 @@ public class code71_简化路径 {
         String i = ret.toString();
         return i.equals("") ? "/" : i;
     }
+
+    /**
+     * 思路是一样的但是这个逼玩意为啥跑的比我快
+     * @param path
+     * @return
+     */
+    public String simplifyPath2(String path) {
+        LinkedList<String> stack = new LinkedList<String>();
+        int start = 0;
+        int end = 0;
+        while (start < path.length()) {
+            while (start < path.length() && '/' == path.charAt(start)) start++;
+            while (end < path.length() && '/' != path.charAt(end)) end++;
+            if (start >= path.length()) break;
+            String str = path.substring(start, end);
+            if (str.equals(".")) {
+                // do nothing
+            } else if (str.equals("..")) {
+                if (!stack.isEmpty()) stack.pop();
+            } else {
+                stack.push(str);
+            }
+            start = end + 1;
+        }
+        if (stack.isEmpty()) return "/";
+        StringBuilder builder = new StringBuilder();
+        while (!stack.isEmpty()) {
+            builder.append('/');
+            builder.append(stack.pollLast());
+        }
+        return builder.toString();
+    }
 }
