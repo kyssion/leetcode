@@ -10,15 +10,21 @@ public class ShowUtil {
         System.out.println();
     }
 
-    public static <T> void showArr(T[] ttt){
+    public static <T> void showArrObj(T[] ttt){
         for (T t : ttt){
             System.out.print(" "+ t);
         }
         System.out.println();
     }
-    public static <T> void showArr(int[] ttt){
-        for (int t : ttt){
-            System.out.print(" "+ t);
+    public static void showArr(int[] ttt){
+        for (int a : ttt){
+            System.out.print(a+" ");
+        }
+        System.out.println();
+    }
+    public static void showArrarr(int[][] ttt){
+        for (int[] t : ttt){
+            showArr(t);
         }
         System.out.println();
     }
