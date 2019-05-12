@@ -1,5 +1,7 @@
 package kyssion.leetcode;
 
+import kyssion.leetcode.util.ShowUtil;
+
 /**
  * 给出一个无重叠的 ，按照区间起始端点排序的区间列表。
  * <p>
@@ -17,46 +19,123 @@ package kyssion.leetcode;
  */
 public class code57_插入区间 {
     public static void main(String[] args) {
-        System.out.println(new code57_插入区间().insert(
+        int[][] iii = new code57_插入区间().insert(
                 new int[][]{
-                        {1, 2},
-                        {3, 5},
-                        {6, 7},
-                        {8, 10},
-                        {12, 16}},
+                        {1,2}
+                        },
                 new int[]{
-                        4, 9
+                        4,8
                 }
-        ));
+        );
+        ShowUtil.showArrarr(iii);
     }
 
+    /**
+     * 最快解法,使用双重二分查找,查找到对应位置的信息,然后进行比较,时间复杂度是O(n+log(n))
+     * @param intervals
+     * @param newInterval
+     * @return
+     */
     public int[][] insert(int[][] intervals, int[] newInterval) {
-        int left = find(intervals, newInterval[0]);
-        int right = find(intervals, newInterval[1]);
-        return intervals;
-    }
-
-    private int find(int[][] intervals, int item) {
-        int left = 0;
-        int right = intervals.length - 1;
-        int[] iii = null;
-        while (left <= right) {
-            int midle = (left + right) >> 1;
-            iii = intervals[midle];
-            if (iii[0] <= item && iii[1] >= item) {
-                return midle;
+        if(intervals.length==0){
+            return new int[][]{
+                    {newInterval[0],newInterval[1]}
+            };
+        }
+        if(newInterval.length==0){
+            return intervals;
+        }
+        int[] index = find(intervals, newInterval[0], newInterval[1]);
+        int[][] newRes;
+        if (index[0] == -1 && index[1] == -1) {
+            newRes = new int[intervals.length + 1][2];
+            newRes[0][0] = newInterval[0];
+            newRes[0][1] = newInterval[1];
+            for (int a = 0; a < intervals.length; a++) {
+                newRes[a + 1][0] = intervals[a][0];
+                newRes[a + 1][1] = intervals[a][1];
             }
-
-            if (iii[0] > item) {
-                right = midle - 1;
-            } else {
-                left = midle + 1;
+        } else if (index[0] == intervals.length && index[1] == intervals.length) {
+            newRes = new int[intervals.length + 1][2];
+            for (int a = 0; a < intervals.length; a++) {
+                newRes[a][0] = intervals[a][0];
+                newRes[a][1] = intervals[a][1];
+            }
+            newRes[intervals.length][0] = newInterval[0];
+            newRes[intervals.length][1] = newInterval[1];
+        } else {
+            if (newInterval[0] > intervals[index[0]][0]) {
+                newInterval[0] = intervals[index[0]][0];
+            }
+            if (newInterval[1] < intervals[index[1]][1]) {
+                newInterval[1] = intervals[index[1]][1];
+            }
+            newRes = new int[intervals.length - (index[1] - index[0])][2];
+            int i = 0;
+            while (i < index[0]) {
+                newRes[i][0] = intervals[i][0];
+                newRes[i][1] = intervals[i][1];
+                i++;
+            }
+            newRes[i][0] = newInterval[0];
+            newRes[i][1] = newInterval[1];
+            i++;
+            int j = index[1] + 1;
+            while (j < intervals.length) {
+                newRes[i][0] = intervals[j][0];
+                newRes[i][1] = intervals[j][1];
+                i++;
+                j++;
             }
         }
-        if (intervals[left][0] > item) {
-            return left;
+        return newRes;
+    }
+
+    private int[] find(int[][] intervals, int left, int right) {
+        int[] res = new int[2];
+        if (right < intervals[0][0]) {
+            res[0] = -1;
+            res[1] = -1;
+        } else if (left > intervals[intervals.length - 1][1]) {
+            res[0] = intervals.length;
+            res[1] = intervals.length;
         } else {
-            return left + 1;
+            res[0] = find(intervals, left, false);
+            res[1] = find(intervals, right, true);
+        }
+        return res;
+    }
+
+    private int find(int[][] intervals, int item, boolean isRight) {
+        int start = 0;
+        int end = intervals.length - 1;
+        int midle;
+        while (start <= end) {
+            midle = (end + start) >> 1;
+            if (intervals[midle][0] <= item && intervals[midle][1] >= item) {
+                return midle;
+            } else if (intervals[midle][0] > item) {
+                end = midle - 1;
+            } else if (intervals[midle][1] < item) {
+                start = midle + 1;
+            }
+        }
+        if (isRight) {
+            if (end >= intervals.length) {
+                return intervals.length - 1;
+            } else if (item < intervals[end][0]) {
+                return end - 1;
+            } else {
+                return end;
+            }
+        } else {
+            if (start < 0) {
+                return 0;
+            } else if (item > intervals[start][1]) {
+                return start + 1;
+            } else {
+                return start;
+            }
         }
     }
 }
