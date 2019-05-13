@@ -6,15 +6,15 @@ public class code72_编辑距离 {
                 "zoologicoarchaeologist",
                 "zoogeologist"
         ));
-//        System.out.println(new code72_编辑距离().minDistance(
-//                "sea", "eat"
-//        ));
-//        System.out.println(new code72_编辑距离().minDistance(
-//                "horse", "ros"
-//        ));
-//        System.out.println(new code72_编辑距离().minDistance(
-//                "intention", "execution"
-//        ));
+        System.out.println(new code72_编辑距离().minDistance(
+                "sea", "eat"
+        ));
+        System.out.println(new code72_编辑距离().minDistance(
+                "horse", "ros"
+        ));
+        System.out.println(new code72_编辑距离().minDistance(
+                "intention", "execution"
+        ));
     }
 
     /**
@@ -23,8 +23,8 @@ public class code72_编辑距离 {
      * 首先看见题目中有三种变量类型 删除,添加,修改
      * 这里其实想到了一个推论如果我想知道了 word2 的 第x字母在 word1 的第y个位置的最小修改数量
      * 我们只要遍历这三种情况就可以等到结论了, 1. 修改他,dp[x-1][y-1]+x==y?0:1
-     *                                  2. 删除他 dp[x-1][y]+1 (x-1 匹配到y 删除 一个)
-     *                                  3. 添加态 dp[x][y-1]+1 (我的x位置匹配到y-1 然后再增加一个y)
+     *                                   2. 删除他 dp[x-1][y]+1 (x-1 匹配到y 删除 一个)
+     *                                   3. 添加态 dp[x][y-1]+1 (我的x位置匹配到y-1 然后再增加一个y)
      * @param word1
      * @param word2
      * @return
