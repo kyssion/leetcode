@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Code78 {
     public static void main(String[] args) {
-        List<List<Integer>> arrayList=new Code78().subsets5(new int[]{1,2,3});
+        List<List<Integer>> arrayList=new Code78().subsets1(new int[]{1,2,3});
         for(List<Integer> list :arrayList){
             for (Integer i:list){
                 System.out.print(i+" ");
