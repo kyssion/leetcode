@@ -78,7 +78,7 @@ public class code84_柱状图中最大的矩形 {
     }
 
     int getMax(int[] heights, int s, int e) {
-        if (s + 1 >= e) return heights[s];
+        if (s >= e) return heights[s];
         int min = s;
         boolean sorted = true;
         for (int i = s; i < e; i++) {
