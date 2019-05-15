@@ -39,4 +39,27 @@ public class code82_删除列表中的重复元素2 {
         }
         return start.next;
     }
+
+    /**
+     * 使用向后搜索的方法进行查找
+     * @param head
+     * @return
+     */
+    public ListNode deleteDuplicates2(ListNode head) {
+        ListNode prehead=new ListNode(-1);
+        ListNode p=prehead;
+        while(head!=null){
+            if(head.next==null || head.next.val!=head.val){
+                p.next=head;
+                p=head;
+            }
+            while(head.next!=null && head.next.val==head.val){
+                head=head.next;
+            }
+
+            head=head.next;
+        }
+        p.next=null;
+        return prehead.next;
+    }
 }
