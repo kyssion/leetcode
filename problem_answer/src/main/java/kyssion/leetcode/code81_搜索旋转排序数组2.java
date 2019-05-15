@@ -2,9 +2,26 @@ package kyssion.leetcode;
 
 public class code81_搜索旋转排序数组2 {
     public static void main(String[] args) {
+//        System.out.println(new code81_搜索旋转排序数组2().search(new int[]{
+//                2, 5, 6, 0, 0, 1, 2
+//        }, 2));
+//        System.out.println(new code81_搜索旋转排序数组2().search(new int[]{
+//                1,1
+//        }, 6));
+//        System.out.println(new code81_搜索旋转排序数组2().search(new int[]{
+//                1,3
+//        }, 6));
+//        System.out.println(new code81_搜索旋转排序数组2().search(new int[]{
+//                1,3
+//        }, 3));
+//        System.out.println(new code81_搜索旋转排序数组2().search(new int[]{
+//                3,1
+//        }, 3));
+
         System.out.println(new code81_搜索旋转排序数组2().search(new int[]{
-                2,5,6,0,0,1,2
-        }, 6));
+                1,1,3,1
+        }, 3));
+
     }
 
     public boolean search(int[] nums, int target) {
@@ -18,12 +35,12 @@ public class code81_搜索旋转排序数组2 {
         if (start == end) {
             return nums[start] == target;
         }
-        if (start > end) {
+        if(start>end){
             return false;
         }
         int midle = (start + end) >> 1;
         if (nums[midle] > target) {
-            if (nums[midle] > nums[end]) {
+            if (nums[midle] >= nums[end]) {
                 return find(nums, start, midle - 1, target) ||
                         find(nums, midle + 1, end, target);
             } else {
@@ -32,10 +49,8 @@ public class code81_搜索旋转排序数组2 {
         } else if (nums[midle] < target) {
             if (nums[midle] > nums[end]) {
                 return find(nums, midle + 1, end, target);
-            } else if (nums[midle] < nums[end]) {
-                return find(nums, midle + 1, end, target)||find(nums, midle + 1, end, target);
-            } else {
-                return find(nums, start, midle - 1, target);
+            } else  {
+                return find(nums, midle + 1, end, target) || find(nums, start, midle - 1, target);
             }
         } else {
             return true;
