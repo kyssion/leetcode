@@ -6,9 +6,9 @@ public class code82_删除列表中的重复元素2 {
 
     public static void main(String[] args) {
         ListNode node = ListNode.createListNode(new int[]{
-                0,0,1, 1, 2, 2, 3, 3, 3, 4, 4, 5,5
+                0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6
         });
-        node = new code82_删除列表中的重复元素2().deleteDuplicates(node);
+        node = new code82_删除列表中的重复元素2().deleteDuplicates2(node);
         ListNode.showListNode(node);
     }
 
@@ -18,7 +18,6 @@ public class code82_删除列表中的重复元素2 {
         head = start;
         ListNode before = start;
         ListNode item = start.next;
-
         boolean needDelte = false;
         while (item != null) {
             if (before != start && before.val == item.val) {
@@ -41,25 +40,23 @@ public class code82_删除列表中的重复元素2 {
     }
 
     /**
-     * 使用向后搜索的方法进行查找
+     * 方法 2 递归写法 超级简单
+     *
      * @param head
      * @return
      */
     public ListNode deleteDuplicates2(ListNode head) {
-        ListNode prehead=new ListNode(-1);
-        ListNode p=prehead;
-        while(head!=null){
-            if(head.next==null || head.next.val!=head.val){
-                p.next=head;
-                p=head;
-            }
-            while(head.next!=null && head.next.val==head.val){
-                head=head.next;
-            }
-
-            head=head.next;
+        if (head == null || head.next == null) return head;
+        ListNode node = head;
+        boolean flag = false;
+        while (head.next != null && head.val == head.next.val) {
+            head = head.next;
+            flag = true;
         }
-        p.next=null;
-        return prehead.next;
+        if (!flag) {
+            node.next = deleteDuplicates2(head.next);
+            return node;
+        }
+        return deleteDuplicates2(head.next);
     }
 }
