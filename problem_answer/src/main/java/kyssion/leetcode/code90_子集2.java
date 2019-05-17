@@ -2,13 +2,13 @@ package kyssion.leetcode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
 
 public class code90_子集2 {
     public static void main(String[] args) {
         new code90_子集2().subsetsWithDup(
-                new int[]{1,2,2}
+                new int[]{1, 4, 4, 4, 4}
         );
     }
 
@@ -28,8 +28,9 @@ public class code90_子集2 {
         int before = 0;
         for (int a = 0; a < nums.length; a++) {
             if (a == 0 || nums[a] == nums[a - 1]) {
+                int old = listList.size();
                 addAll(listList, before, nums[a]);
-                before++;
+                before = old;
             } else {
                 before = listList.size();
                 addAll(listList, 0, nums[a]);
@@ -45,5 +46,36 @@ public class code90_子集2 {
             item.add(num);
             lists.add(item);
         }
+    }
+
+
+    /**
+     * 这种写法的思路就是将特殊的重复项单独的抽离出来,然后最后进行处理的方法
+     */
+    List<List<Integer>> res = new ArrayList<>();
+    LinkedList<Integer> path = new LinkedList<>();
+
+    public List<List<Integer>> subsetsWithDup2(int[] nums) {
+        Arrays.sort(nums);
+        dfs(nums, 0);
+        return res;
+    }
+
+    private void dfs(int[] nums, int u){
+        if (u == nums.length){
+            res.add(new ArrayList(path));
+            return ;
+        }
+
+        int k = u;
+        while (k < nums.length && nums[k] == nums[u])
+            k++;
+        dfs(nums, k);
+        for (int i = u; i < k; i ++){
+            path.add(nums[i]);
+            dfs(nums, k);
+        }
+        while(k-- > u)
+            path.removeLast();
     }
 }
