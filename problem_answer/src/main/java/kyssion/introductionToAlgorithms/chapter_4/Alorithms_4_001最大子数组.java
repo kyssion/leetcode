@@ -1,10 +1,21 @@
 package kyssion.introductionToAlgorithms.chapter_4;
 
+import kyssion.leetcode.util.ShowUtil;
+
 /**
  * 算法导论分治策略这一章节的第一个例子
  * 描述给一个数组,让你求这个数组中连续的一段最大的和和其实位置
  */
 public class Alorithms_4_001最大子数组 {
+
+    public static void main(String[] args) {
+        int[] ints =new Alorithms_4_001最大子数组().getMaxArr(
+                new int[]{
+                        13, -3, -25, 20, -3, -16, -23, 18, 20, -7, 12, -5, -22, 15, -4, 7
+                }
+        );
+        ShowUtil.showArr(ints);
+    }
 
     /**
      * 本章的解法,使用分治方法实现对应的策略
@@ -40,7 +51,7 @@ public class Alorithms_4_001最大子数组 {
         all = 0;
         max = Integer.MIN_VALUE;
         for (int a = midle + 1; a <= end; a++) {
-            all = a + arr[a];
+            all = all + arr[a];
             if (all > max) {
                 max = all;
                 mil[1] = a;
@@ -64,6 +75,7 @@ public class Alorithms_4_001最大子数组 {
 
     /**
      * 动态规划解法
+     *
      * @param arr
      * @return
      */
