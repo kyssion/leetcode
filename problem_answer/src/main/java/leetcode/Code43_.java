@@ -1,8 +1,6 @@
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+package leetcode;
 
-public class Code43 {
+public class Code43_ {
     public static void main(String[] args) {
 
     }

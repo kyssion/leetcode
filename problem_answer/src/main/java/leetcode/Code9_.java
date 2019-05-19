@@ -1,7 +1,9 @@
+package leetcode;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class Code9 {
+public class Code9_ {
     /**
      * @param n: An integer
      * @return: A list of strings.

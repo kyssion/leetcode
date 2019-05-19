@@ -1,3 +1,5 @@
+package leetcode;
+
 public class Code727 {
     public static void main(String[] args) {
         int[] start=new int[]{2, 3, 5, 7, 11, 13, 17, 19, 23};

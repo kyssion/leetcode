@@ -13,7 +13,6 @@ public class code90_子集2 {
     }
 
     /**
-     * sort + 循环遍历
      *
      * @param nums
      * @return

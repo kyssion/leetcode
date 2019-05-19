@@ -1,7 +1,10 @@
-public class Code8 {
+
+package leetcode;
+
+public class Code8_ {
     public static void main(String[] args) {
         char[] c = new String("").toCharArray();
-        new Code8().rotateString(c, 3);
+        new Code8_().rotateString(c, 3);
         System.out.println(new String(c));
     }
 

@@ -1,6 +1,10 @@
+package leetcode;
+
+import leetcode.Code7;
+
 import java.util.*;
 
-public class Code11 {
+public class Code11_ {
     public class TreeNode {
         public int val;
         public TreeNode left, right;
@@ -12,7 +16,7 @@ public class Code11 {
     }
 
     public static void main(String[] args) {
-        Code11 code11 = new Code11();
+        Code11_ code11 = new Code11_();
         Code7 code7 = new Code7();
         TreeNode treeNode = code11.deserialize("{20,1,40,#,#,35}");
         List<Integer> list = code11.searchRange(treeNode,17,35);

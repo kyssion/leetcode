@@ -1,4 +1,4 @@
-package sort;
+package leetcode.sort;
 
 public class StateSort {
     public static void main(String[] args) {
