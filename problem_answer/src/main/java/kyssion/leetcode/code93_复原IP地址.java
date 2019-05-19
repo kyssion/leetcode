@@ -8,7 +8,7 @@ import java.util.List;
 public class code93_复原IP地址 {
 
     public static void main(String[] args) {
-        List<String> list = new code93_复原IP地址().restoreIpAddresses("172162541");
+        List<String> list = new code93_复原IP地址().restoreIpAddresses("010010");
         ShowUtil.showList(list, true);
     }
 
@@ -20,14 +20,14 @@ public class code93_复原IP地址 {
         int fullNum = (s.length() - 4) / 3;
         int minNum = s.length() - fullNum * 3;
         List<String> list = new ArrayList<>();
-        ans(minNum, 0, 0, new String[4], list);
+        ans(0, 0, new String[4], list, s.toCharArray());
         return list;
     }
 
     /*
     (3-base)*speed >=other
      */
-    public void ans(int minNum, int start, int speed, String[] item, List<String> list) {
+    public void ans(int start, int speed, String[] item, List<String> list, char[] chars) {
         if (speed >= 4) {
             StringBuilder stringBuilder = new StringBuilder();
             for (int a = 0; a < 4; a++) {
@@ -36,7 +36,38 @@ public class code93_复原IP地址 {
             list.add(stringBuilder.toString());
             return;
         }
+        if(start>=chars.length){
+            return ;
+        }
+        char[] num = new char[3];
+        int index = 0;
 
+        if (chars[start] == '0') {
+            if (canCreate(start + 1, chars.length, speed + 1)) {
+                item[speed] = "0";
+                ans(start + 1, speed + 1, item, list, chars);
+            }
+        } else {
+            for (int a = 0; a < 3 && start + a < chars.length; a++) {
+                num[index] = chars[start+a];
+                index++;
+                if (canCreate(start + a + 1, chars.length, speed + 1)) {
+                    int n = getNum(num, index);
+                    if (n >= 0 && n <= 255) {
+                        item[speed] = new String(num, 0, index);
+                        ans(start + a + 1, speed + 1, item, list, chars);
+                    }
+                }
+            }
+        }
+    }
+
+    public boolean canCreate(int nowNumber, int allNumber, int speed) {
+        if (allNumber - nowNumber > (4 - speed) * 3) {
+            return false;
+        } else {
+            return true;
+        }
     }
 
     private int getNum(char[] num, int index) {
