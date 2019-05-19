@@ -9,7 +9,7 @@ import java.util.List;
 public class code89_格雷编码 {
     public static void main(String[] args) {
         List<Integer> list = new code89_格雷编码().grayCode(3);
-        ShowUtil.showList(list);
+        ShowUtil.showList(list,true);
     }
 
 

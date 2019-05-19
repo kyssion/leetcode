@@ -3,9 +3,12 @@ package kyssion.leetcode.util;
 import java.util.List;
 
 public class ShowUtil {
-    public static <T> void showList(List<T> list) {
+    public static <T> void showList(List<T> list,boolean n) {
         for (Object object : list) {
             System.out.print(object.toString() + " ");
+            if(n){
+                System.out.println();
+            }
         }
         System.out.println();
     }

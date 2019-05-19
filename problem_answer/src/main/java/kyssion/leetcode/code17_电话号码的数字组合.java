@@ -20,7 +20,7 @@ import java.util.List;
 public class code17_电话号码的数字组合 {
 
     public static void main(String[] args) {
-        ShowUtil.showList(new code17_电话号码的数字组合().letterCombinations("101010101010100213"));
+        ShowUtil.showList(new code17_电话号码的数字组合().letterCombinations("101010101010100213"),false);
     }
 
     public List<String> letterCombinations(String digits) {
