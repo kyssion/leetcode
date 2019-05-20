@@ -13,8 +13,13 @@ public class TreeNode {
         treeNodes[0] = new TreeNode(arr[0]);
 
         for (int a=0;a<arr.length;a++){
-            treeNodes[a] = new TreeNode(arr[a]);
+            if(arr[a]!=-1) {
+                treeNodes[a] = new TreeNode(arr[a]);
+            }else{
+                treeNodes[a] = null;
+            }
             if(a%2==0){
+                assert treeNodes[(a - 1) / 2] != null;
                 treeNodes[(a-1)/2].right = treeNodes[a];
             }else{
                 treeNodes[(a-1)/2].left = treeNodes[a];
