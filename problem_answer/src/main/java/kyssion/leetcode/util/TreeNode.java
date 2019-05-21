@@ -9,20 +9,21 @@ public class TreeNode {
     }
 
     public static TreeNode create(int[] arr){
+        if(arr.length<=0){
+            return null;
+        }
         TreeNode[] treeNodes = new TreeNode[arr.length];
         treeNodes[0] = new TreeNode(arr[0]);
 
         for (int a=0;a<arr.length;a++){
             if(arr[a]!=-1) {
                 treeNodes[a] = new TreeNode(arr[a]);
-            }else{
-                treeNodes[a] = null;
-            }
-            if(a%2==0){
-                assert treeNodes[(a - 1) / 2] != null;
-                treeNodes[(a-1)/2].right = treeNodes[a];
-            }else{
-                treeNodes[(a-1)/2].left = treeNodes[a];
+                if(a%2==0){
+                    assert treeNodes[(a - 1) / 2] != null;
+                    treeNodes[(a-1)/2].right = treeNodes[a];
+                }else{
+                    treeNodes[(a-1)/2].left = treeNodes[a];
+                }
             }
         }
         return treeNodes[0];
