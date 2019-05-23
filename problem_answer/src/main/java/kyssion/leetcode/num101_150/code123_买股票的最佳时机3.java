@@ -43,14 +43,15 @@ public class code123_买股票的最佳时机3 {
         for (int i = 1; i < prices.length; ++i) {
             int diff = prices[i] - prices[i - 1];
             for (int j = 1; j <= 2; ++j) {
-                l[i][j] = Math.max(g[i - 1][j - 1] + Math.max(diff, 0), l[i - 1][j] + diff);
+                l[i][j] = Math.max(g[i - 1][j - 1] +
+                        Math.max(diff, 0), l[i - 1][j] + diff);
                 g[i][j] = Math.max(l[i][j], g[i - 1][j]);
             }
         }
         return g[n - 1][2];
     }
 
-    /**
+     /**
      * 上面动态规划最简单的写法
      * @param prices
      * @return
