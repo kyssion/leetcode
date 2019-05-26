@@ -10,11 +10,23 @@ public class code130_被围绕的区域 {
                 {'O', 'X', 'O', 'O', 'O'},
                 {'X', 'X', 'O', 'X', 'O'}
         };
-        new code130_被围绕的区域().solve(chars);
+        char[][] chars1 = new char[][]{
+                {'X', 'X', 'X', 'X'},
+                {'X', 'O', 'O', 'X'},
+                {'X', 'X', 'O', 'X'},
+                {'X', 'O', 'X', 'X'}
+        };
+        //[["O","X","X","O","X"],["X","X","X","X","O"],["X","X","X","O","X"],["O","X","O","O","O"],["X","X","O","X","O"]]
+        new code130_被围绕的区域().solve(chars1);
         System.out.println();
     }
 
-    public void solve(char[][] board) {
+    /**
+     * 第一种想法先遍历横线的再遍历总向的,出现错误,无法实现途中的方法
+     *
+     * @param board
+     */
+    public void solve2(char[][] board) {
         if (board == null || board.length == 0 || board[0].length == 0) {
             return;
         }
@@ -70,5 +82,49 @@ public class code130_被围绕的区域 {
             }
             start++;
         }
+    }
+
+    /**
+     * 对边缘部分进行深度遍历
+     *
+     * @param board
+     */
+    public void solve(char[][] board) {
+        if (board == null || board.length == 0 || board[0].length == 0) {
+            return;
+        }
+        int l = board[0].length - 1;
+        for (int a = 0; a < board.length; a++) {
+            find(board, a, 0);
+            find(board, a, l);
+        }
+
+        for (int a = 0; a < l; a++) {
+            find(board, 0, a);
+            find(board, board.length-1, a);
+        }
+
+        for (int a = 0; a < board.length; a++) {
+            for (int b = 0; b < board[a].length; b++) {
+                if (board[a][b] == 'I') {
+                    board[a][b] = 'O';
+                } else if (board[a][b] == 'O') {
+                    board[a][b] = 'X';
+                }
+            }
+        }
+    }
+
+
+    public void find(char[][] board, int i, int j) {
+        if (i < 0 || i >= board.length || j < 0 || j >= board[i].length ||
+                board[i][j] != 'O') {
+            return;
+        }
+        board[i][j] = 'I';
+        find(board, i - 1, j);
+        find(board, i + 1, j);
+        find(board, i, j - 1);
+        find(board, i, j + 1);
     }
 }
