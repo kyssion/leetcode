@@ -36,6 +36,10 @@ public class Alorithms_6_001堆排序 {
         }
     }
 
+    /**
+     * 构建大顶堆
+     * @param arr
+     */
     public void buildMaxHeap(int[] arr) {
         int length = arr.length / 2;
         for (int a = length; a >= 0; a--) {
