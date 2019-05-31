@@ -4,10 +4,16 @@ import java.util.List;
 
 public class ShowUtil {
     public static <T> void showList(List<T> list,boolean n) {
-        for (Object object : list) {
-            System.out.print(object.toString() + " ");
+        for (int a=0;a<list.size();a++) {
             if(n){
+                System.out.println(list.get(a));
                 System.out.println();
+            }else{
+                if(a==0){
+                    System.out.println(list.get(a));
+                }else{
+                    System.out.println(" "+list.get(a));
+                }
             }
         }
         System.out.println();
