@@ -49,4 +49,12 @@ public class ShowUtil {
         }
         System.out.println();
     }
+
+    public static void showNode(ListNode listNode) {
+        while(listNode!=null){
+            System.out.println(listNode.val+" ");
+            listNode = listNode.next;
+        }
+        System.out.println();
+    }
 }
