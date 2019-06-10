@@ -8,6 +8,12 @@ public class code153_寻找旋转排序数组中的最小值 {
                 }
         ));
     }
+
+    /**
+     * 这种题木每次做的都有问题, 注意边界的问题
+     * @param nums
+     * @return
+     */
     public int findMin(int[] nums) {
         if(nums==null||nums.length==0){
             return 0;
