@@ -29,7 +29,13 @@ public class code201_数字范围按位与 {
         return item;
     }
 
-
+    /**
+     * 玄学
+     *
+     * @param m
+     * @param n
+     * @return
+     */
     public int rangeBitwiseAnd2(int m, int n) {
         while (m < n) {
             n = n & (n - 1);
