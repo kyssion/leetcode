@@ -9,10 +9,10 @@ public class code205_同构字符串 {
     }
 
     public boolean isIsomorphic(String s, String t) {
-        return ans(s,t)&&ans(t,s);
+        return ans(s, t);
     }
 
-    public boolean ans(String s,String t){
+    public boolean ans(String s, String t) {
         if (t == null) {
             return s == null;
         }
@@ -21,12 +21,16 @@ public class code205_同构字符串 {
         }
 
         char[] map = new char[256];
+        char[] use = new char[256];
         for (int a = 0; a < s.length(); a++) {
-            if(map[(int)(s.charAt(a))]==0){
-                map[(int)(s.charAt(a))]=t.charAt(a);
-                map[(int)(t.charAt(a))]=s.charAt(a);
+            if(map[s.charAt(a)]==0){
+                if(use[t.charAt(a)]!=0){
+                    return false;
+                }
+                map[s.charAt(a)]= t.charAt(a);
+                use[t.charAt(a)]=t.charAt(a);
             }else{
-                if(t.charAt(a)!=map[(int)(s.charAt(a))]){
+                if(map[s.charAt(a)]!=t.charAt(a)){
                     return false;
                 }
             }
