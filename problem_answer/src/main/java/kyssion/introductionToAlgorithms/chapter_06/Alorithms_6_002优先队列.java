@@ -1,4 +1,4 @@
-package kyssion.introductionToAlgorithms.chapter_6;
+package kyssion.introductionToAlgorithms.chapter_06;
 
 public class Alorithms_6_002优先队列 {
     public static void main(String[] args) {

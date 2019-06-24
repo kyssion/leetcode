@@ -1,4 +1,4 @@
-package kyssion.introductionToAlgorithms.chapter_2;
+package kyssion.introductionToAlgorithms.chapter_02;
 
 /**
  * 问题描述,在s中找到两个数字可以让和为X 要求时间是n*lgn

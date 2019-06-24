@@ -1,4 +1,4 @@
-package kyssion.introductionToAlgorithms.chapter_2;
+package kyssion.introductionToAlgorithms.chapter_02;
 
 /**
  * 逆序对值得就是在任意 i<j && s[i]>s[j] 这种情况

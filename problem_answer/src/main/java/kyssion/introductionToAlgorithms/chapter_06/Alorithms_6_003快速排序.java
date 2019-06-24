@@ -1,4 +1,4 @@
-package kyssion.introductionToAlgorithms.chapter_6;
+package kyssion.introductionToAlgorithms.chapter_06;
 
 public class Alorithms_6_003快速排序 {
     public void quickSort(int[] arr, int start, int end) {

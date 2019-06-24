@@ -1,4 +1,4 @@
-package kyssion.introductionToAlgorithms.chapter_6;
+package kyssion.introductionToAlgorithms.chapter_06;
 
 import kyssion.leetcode.util.ShowUtil;
 

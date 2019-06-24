@@ -1,4 +1,4 @@
-package kyssion.introductionToAlgorithms.chapter_2;
+package kyssion.introductionToAlgorithms.chapter_02;
 
 import kyssion.introductionToAlgorithms.utill.ShowUtil;
 

@@ -1,4 +1,4 @@
-package kyssion.introductionToAlgorithms.chapter_2;
+package kyssion.introductionToAlgorithms.chapter_02;
 
 /**
  * 霍纳规则是一种计算多项式的递归表达式
