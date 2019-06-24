@@ -11,32 +11,33 @@ public class code208_前缀树 {
      * ["Trie","insert","search","search","search","startsWith","startsWith","startsWith"]
      * [[],["hello"],["hell"],["helloa"],["hello"],["hell"],["helloa"],["hello"]]
      * [null,null,false,false,true,true,false,true]
+     *
      * @param args
      */
 
     public static void main(String[] args) {
         boolean ans;
         Trie trie = new Trie();
-//        trie.insert("hello");
+        trie.insert("jan");
 //        ans = trie.search("hell");   // 返回 false
 //        ans = trie.search("helloa");     // 返回 false
 //        ans = trie.search("hello");     // 返回 true
 //
 //        ans = trie.startsWith("hell"); // 返回 true
-        ans = trie.startsWith("helloa"); // 返回 false
+        ans = trie.startsWith("jam"); // 返回 false
         ans = trie.startsWith("hello"); // 返回 true
     }
 
     static class Trie {
 
-        List<Set<Character>> tree;
+        Map<Character, Map> tree;
         Set<String> map;
 
         /**
          * Initialize your data structure here.
          */
         public Trie() {
-            tree = new ArrayList<>();
+            tree = new HashMap<>();
             map = new HashSet<>();
         }
 
@@ -44,23 +45,20 @@ public class code208_前缀树 {
          * Inserts a word into the trie.
          */
         public void insert(String word) {
-            insert(word.toCharArray(), 0);
+            insert(word.toCharArray(), 0, tree);
             map.add(word);
         }
 
-        private void insert(char[] arr, int index) {
+        private void insert(char[] arr, int index, Map<Character, Map> map) {
             if (index >= arr.length) {
                 return;
             }
-            if (index >= tree.size()) {
-                Set<Character> map = new HashSet<>();
-                map.add(arr[index]);
-                tree.add(map);
+            if (map.containsKey(arr[index])) {
+                insert(arr, index + 1, map.get(arr[index]));
             } else {
-                Set<Character> map = tree.get(index);
-                map.add(arr[index]);
+                map.put(arr[index], new HashMap());
+                insert(arr, index + 1, map.get(arr[index]));
             }
-            insert(arr, index + 1);
         }
 
         /**
@@ -74,21 +72,17 @@ public class code208_前缀树 {
          * Returns if there is any word in the trie that starts with the given prefix.
          */
         public boolean startsWith(String prefix) {
-            return startsWith(prefix.toCharArray(), 0);
+            return startsWith(prefix.toCharArray(), 0, tree);
         }
 
-        private boolean startsWith(char[] arr, int index) {
+        private boolean startsWith(char[] arr, int index, Map<Character, Map> mapMap) {
             if (index >= arr.length) {
                 return true;
             }
-            if(index>=tree.size()){
+            if (mapMap == null || !mapMap.containsKey(arr[index])) {
                 return false;
             }
-            Set<Character> map = tree.get(index);
-            if (!map.contains(arr[index])) {
-                return false;
-            }
-            return startsWith(arr, index + 1);
+            return startsWith(arr, index + 1,mapMap.get(arr[index]));
         }
     }
 }
