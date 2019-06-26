@@ -6,31 +6,18 @@ public class code211_添加与搜索单词数据结构设计 {
         new code211_添加与搜索单词数据结构设计().test();
     }
 
-    public void test(){
+    public void test() {
         WordDictionary2 dictionary = new WordDictionary2();
         dictionary.addWord("bad");
         dictionary.addWord("bada");
-        dictionary.addWord("mad");
-        dictionary.addWord("madd");
-        dictionary.addWord("ddxx");
-        System.out.println( dictionary.search("bad"));
+        System.out.println(dictionary.search("bad"));
 
-    }
-
-    class Item {
-        boolean isEnd;
-        char info;
-        Item[] nextOne;
-
-        public Item() {
-            nextOne = new Item[26];
-        }
     }
 
     class WordDictionary2 {
         class TrieNode {
             public TrieNode[] children = new TrieNode[26];
-            public String item = "";
+            public boolean isEnd;
         }
 
         private TrieNode root = new TrieNode();
@@ -52,7 +39,7 @@ public class code211_添加与搜索单词数据结构设计 {
                 }
                 node = node.children[c - 'a'];
             }
-            node.item = word;
+            node.isEnd = true;
         }
 
         /**
@@ -63,7 +50,9 @@ public class code211_添加与搜索单词数据结构设计 {
         }
 
         private boolean match(char[] chs, int k, TrieNode node) {
-            if (k == chs.length) return !node.item.equals("");
+            if (k == chs.length) {
+                return node.isEnd;
+            }
             if (chs[k] != '.') {
                 return node.children[chs[k] - 'a'] != null && match(chs, k + 1, node.children[chs[k] - 'a']);
             } else {
@@ -76,87 +65,6 @@ public class code211_添加与搜索单词数据结构设计 {
                 }
             }
             return false;
-        }
-    }
-    class WordDictionary {
-
-        Item root;
-
-        /**
-         * Initialize your data structure here.
-         */
-        public WordDictionary() {
-            root = new Item();
-        }
-
-        /**
-         * Adds a word into the data structure.
-         */
-        public void addWord(String word) {
-            addWord(word.toCharArray());
-        }
-
-        private void addWord(char[] wordArr) {
-            if (wordArr.length == 0) {
-                return;
-            }
-            Item item = this.root;
-            char now = 0;
-            for (int a = 0; a < wordArr.length; a++) {
-                now = wordArr[a];
-                if (item.nextOne[now - 'a'] == null) {
-                    item.nextOne[now - 'a'] = new Item();
-                    item.nextOne[now - 'a'].info = now;
-                }
-                item = item.nextOne[now - 'a'];
-            }
-            item.isEnd = true;
-        }
-
-        /**
-         * Returns if the word is in the data structure. A word could contain the dot character '.' to represent any one letter.
-         */
-        public boolean search(String word) {
-            return search(word.toCharArray(), root.nextOne, 0);
-        }
-
-        public boolean search(char[] word, Item[] it, int index) {
-            if (index == word.length) {
-                return false;
-            }
-            char item = word[index];
-            if (index == word.length - 1) {
-                if (item == '.') {
-                    for (Item value : it) {
-                        if (value != null && value.isEnd) {
-                            return true;
-                        }
-                    }
-                    return false;
-                } else {
-                    for (Item value : it) {
-                        if (value != null && value.info == word[index] && value.isEnd) {
-                            return true;
-                        }
-                    }
-                    return false;
-                }
-            }else{
-                if (word[index] == '.') {
-                    for (Item value : it) {
-                        if (value != null && search(word, value.nextOne, index + 1)) {
-                            return true;
-                        }
-                    }
-                    return false;
-                } else {
-                    if (it[word[index] - 'a'] == null) {
-                        return false;
-                    } else {
-                        return search(word, it[word[index] - 'a'].nextOne, index + 1);
-                    }
-                }
-            }
         }
     }
 }
