@@ -55,11 +55,9 @@ public class code211_添加与搜索单词数据结构设计 {
         }
 
         public boolean search(char[] word, Item[] it, int index) {
-
-            if (index == word.length - 1) {
-
+            if(index==word.length){
+                return false;
             }
-
             if (word[index] == '.') {
                 for (int a = 0; a < it.length; a++) {
                     if (it[a] != null && search(word, it[a].nextOne, index + 1)) {
