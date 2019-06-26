@@ -50,6 +50,10 @@ public class code211_添加与搜索单词数据结构设计 {
         }
 
         private boolean match(char[] chs, int k, TrieNode node) {
+
+            //之前的写法会考虑这里是-1 的情况下的问题,但是实际上并不需要考虑这里
+            //因为 递归的逻辑是判断这一层是否有带确定的值,如果有将待确定的值传递到下一层,并且继续重复这个逻辑
+            //通过这个过程可以发现如果是在边界上的时候,传入的node就是最后一位所以只要对最后一位进行判断即可了
             if (k == chs.length) {
                 return node.isEnd;
             }
