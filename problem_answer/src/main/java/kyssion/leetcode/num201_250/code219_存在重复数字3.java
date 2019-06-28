@@ -33,6 +33,7 @@ public class code219_存在重复数字3 {
 
     /**
      * 这个思路非常好啊,设置一个标记变量,用来同步当前值和差值的比来判断k时候符合要求
+     *
      * @param nums
      * @param k
      * @param t
@@ -64,6 +65,14 @@ public class code219_存在重复数字3 {
         return false;
     }
 
+    /**
+     * 构建 BSF树解决问题
+     *
+     * @param nums
+     * @param k
+     * @param t
+     * @return
+     */
     public boolean containsNearbyAlmostDuplicate3(int[] nums, int k, int t) {
         // 滑动窗口结合查找表，此时滑动窗口即为查找表本身（控制查找表的大小即可控制窗口大小）
         TreeSet<Long> set = new TreeSet<>();
@@ -80,6 +89,19 @@ public class code219_存在重复数字3 {
                 set.remove((long) nums[i - k]);
             }
         }
+        return false;
+    }
+
+
+    /**
+     * 二重快速排序解决问题
+     * @param nums
+     * @param k
+     * @param t
+     * @return
+     */
+    public boolean containsNearbyAlmostDuplicate4(int[] nums, int k, int t){
+
         return false;
     }
 }
