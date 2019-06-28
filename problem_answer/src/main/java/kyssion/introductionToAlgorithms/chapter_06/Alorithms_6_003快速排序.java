@@ -1,9 +1,16 @@
 package kyssion.introductionToAlgorithms.chapter_06;
 
 public class Alorithms_6_003快速排序 {
+
+    public static void main(String[] args) {
+        new Alorithms_6_003快速排序().quickSort(new int[]{
+                1,2,3,1
+        },0,3);
+    }
+
     public void quickSort(int[] arr, int start, int end) {
         if (start < end) {
-            int midle = partition_f(arr, start, end);
+            int midle = partition_s(arr, start, end);
             quickSort(arr, start, midle - 1);
             quickSort(arr, midle + 1, end);
         }
@@ -39,6 +46,9 @@ public class Alorithms_6_003快速排序 {
      * @return
      */
     private int partition_s(int[] arr, int start, int end) {
+        if(start>=end){
+            return start;
+        }
         int beforeNum = arr[start];
         while (start <= end) {
             while (start <= end && arr[end] >= beforeNum) {
