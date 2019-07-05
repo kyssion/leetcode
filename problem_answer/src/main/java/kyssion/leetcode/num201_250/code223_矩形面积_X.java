@@ -1,8 +1,9 @@
 package kyssion.leetcode.num201_250;
 
-public class code223_矩形面积 {
+
+public class code223_矩形面积_X {
     public static void main(String[] args) {
-        System.out.println(new code223_矩形面积().computeArea(
+        System.out.println(new code223_矩形面积_X().computeArea(
                 -2,
                 -2,
                 2,
