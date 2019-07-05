@@ -14,28 +14,19 @@ public class code223_矩形面积 {
         ));
     }
 
+    /**
+     * 困扰了一辈子的题目
+     * @param A
+     * @param B
+     * @param C
+     * @param D
+     * @param E
+     * @param F
+     * @param G
+     * @param H
+     * @return
+     */
     public int computeArea(int A, int B, int C, int D, int E, int F, int G, int H) {
-        if (A > E) {
-            return computeArea(E, F, G, H, A, B, C, D);
-        }
-        int area1 = (C - A) * (D - B) + (G - E) * (H - F);
-        if (E >= A && E < C && G > A && G <= C && H > D && F >= B && F < D) {
-            return area1 - (G - E) * (D - F);//上上里
-        } else if (E >= A && E < C && G > C && H > D && F >= B && F < D) {
-            return area1 - (C - E) * (D - F);//上右
-        } else if (E >= A && E < C && G > C && F >= B && F < D && H > B && H <= D) {
-            return area1 - (C - E) * (H - F); //右右里
-        } else if (E >= A && E < C && G > C && F < B && H > B && H <= D) {
-            return area1 - (C - E) * (H - B);//右下
-        } else if (E >= A && E < C && G > A && G <= C && F < B && H > B && H <= D) {
-            return area1 - (G - E) * (D - B);//下下里
-        } else if (E <= C && G >= A && G <= C && F >= B && F <= D && H >= B && H <= D) {
-            return area1 - (G - E) * (H - F);
-        } else if (E < A && G > C && H >= D && F >= B && F < D) {
-            return area1 - (C-A)*(D-F);//上上外
-        } else if(E>=A&&E<C&&G>A&&G<=C)
-        else {
-            return area1;
-        }
+        return 123;
     }
 }
