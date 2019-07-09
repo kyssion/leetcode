@@ -1,11 +1,21 @@
 package kyssion.leetcode.num201_250;
 
 import kyssion.leetcode.util.TreeNode;
+import sun.reflect.generics.tree.Tree;
 
 import java.util.Deque;
 import java.util.LinkedList;
 
 public class code236_二叉树的最近公共祖先 {
+
+    public static void main(String[] args) {
+        TreeNode treeNode = TreeNode.create(
+                new int[]{
+                        3, 5, 1, 6, 2, 0, 8, -1, -1, 7, 4
+                }
+        );
+    }
+
     Deque<TreeNode> ps;
     Deque<TreeNode> qs;
     boolean findp;
@@ -48,5 +58,11 @@ public class code236_二叉树的最近公共祖先 {
         }
         ans(root.left, p, q);
         ans(root.right, p, q);
+        if (!findp) {
+            ps.removeLast();
+        }
+        if (!findq) {
+            qs.removeLast();
+        }
     }
 }
