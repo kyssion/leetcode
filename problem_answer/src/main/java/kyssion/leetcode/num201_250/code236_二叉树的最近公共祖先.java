@@ -39,6 +39,8 @@ public class code236_二叉树的最近公共祖先 {
         return parent;
     }
 
+
+
     private void ans(TreeNode root, TreeNode p, TreeNode q) {
         if (findp && findq || root == null) {
             return;
