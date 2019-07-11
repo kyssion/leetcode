@@ -16,19 +16,104 @@ public class code240_搜索二维矩阵 {
                 {6, 7, 8, 9, 10},
                 {11, 12, 13, 14, 15},
                 {16, 17, 18, 19, 20},
-                {21, 22, 23, 24, 25}
+                {21, 22, 23, 24, 25},
+                {23, 25, 28, 32, 33}
         };
         System.out.println(new code240_搜索二维矩阵().searchMatrix(
-                iii, 15
+                iii, 18
         ));
     }
 
+    /**
+     * 找规律,其实有的时候 矩阵的各个点都可能有特性
+     * 最坏复杂度 m+n
+     * @param matrix
+     * @param target
+     * @return
+     */
     public boolean searchMatrix(int[][] matrix, int target) {
-        return absItem(target, matrix, 0, 0, matrix[0].length - 1, 0, matrix.length - 1, 0, matrix[0].length - 1, matrix.length - 1);
+        if (matrix == null || matrix.length == 0) {
+            return false;
+        }
+        if (matrix[0] == null || matrix[0].length == 0) {
+            return false;
+        }
+        int x = matrix.length - 1;
+        int y = 0;
+        while (x >= 0 && y < matrix[0].length) {
+            if (matrix[x][y] == target) {
+                return true;
+            } else if (matrix[x][y] < target) {
+                y++;
+            } else {
+                x--;
+            }
+        }
+        return false;
     }
 
-    private boolean absItem(int target, int[][] matrix, int lt1, int lt2, int rt1, int rt2, int lb1, int lb2, int rb1, int rb2) {
-        return true;
+    /**
+     * 过了可以优化 复杂度 m+n
+     *贴一个不同的思路 , java 15ms  时间复杂度 最坏O(m+n)
+     * ps : 第一次做的时候没有发现左下角这个地方有特殊的特性
+     * 思路 利用四个指针分别表示横向最小横向最大,纵向最小纵向最大的位置,然后不停缩小区间,最后会指向一个点,判断这个点是否是target即可
+     * @param matrix
+     * @param target
+     * @return
+     */
+    public boolean searchMatrix5(int[][] matrix, int target) {
+        if (matrix.length == 0 || matrix[0].length == 0) {
+            return false;
+        }
+        return absItem(target, matrix, 0, matrix[0].length - 1, 0, matrix.length - 1);
+    }
+
+    private boolean absItem(int target, int[][] matrix, int hl, int hr, int lt, int lb) {
+
+        if (lt == lb && hl == hr) {
+            return matrix[lt][hl] == target;
+        }
+        //h1 - hr ---
+        while (hl < hr) {
+            if (matrix[lt][hr] > target) {
+                hr--;
+            } else if (matrix[lt][hr] == target) {
+                return true;
+            } else {
+                break;
+            }
+        }
+
+        while (hl < hr) {
+            if (matrix[lb][hl] < target) {
+                hl++;
+            } else if (matrix[lb][hl] == target) {
+                return true;
+            } else {
+                break;
+            }
+        }
+        while (lt < lb) {
+            if (matrix[lb][hl] > target) {
+                lb--;
+            } else if (matrix[lb][hl] == target) {
+                return true;
+            } else {
+                break;
+            }
+        }
+
+        while (lt < lb) {
+            if (matrix[lt][hr] < target) {
+                lt++;
+            } else if (matrix[lt][hr] == target) {
+                return true;
+            } else {
+                break;
+            }
+        }
+
+        return absItem(target, matrix, hl, hr, lt, lb);
     }
 
     public boolean searchMatrix4(int[][] matrix, int target) {
