@@ -5,11 +5,16 @@ public class code274_H指数 {
     public static void main(String[] args) {
         System.out.println(new code274_H指数().hIndex(
                 new int[]{
-                        3,0,6,1,5
+                        3,0,6,1,5,4,3,2,3,4,5,4,3,2,1,1,2,2,3,4,5
                 }
         ));
     }
 
+    /**
+     * 数组hash表
+     * @param citations
+     * @return
+     */
     public int hIndex(int[] citations) {
         int[] speed = new int[citations.length + 1];
         for (int a = 0; a < citations.length; a++) {
