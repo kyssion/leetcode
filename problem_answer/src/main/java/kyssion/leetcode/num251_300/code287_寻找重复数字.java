@@ -4,7 +4,7 @@ public class code287_寻找重复数字 {
     public static void main(String[] args) {
         System.out.println(new code287_寻找重复数字().findDuplicate(
                 new int[]{
-                        3, 1, 3, 4, 2
+                        1, 4, 4, 2, 4
                 }
         ));
     }
@@ -12,6 +12,7 @@ public class code287_寻找重复数字 {
     /**
      * 二分查找缩短区间就行 ,, 这儿思路很独特
      * ps 没过以后修改
+     *
      * @param nums
      * @return
      */
@@ -29,7 +30,7 @@ public class code287_寻找重复数字 {
                     num++;
                 }
             }
-            if (num == midle - start + 1) {
+            if (num >= midle - start + 1) {
                 start = midle + 1;
             } else {
                 end = midle;
