@@ -1,4 +1,4 @@
-package kyssion.leetcode.num251_300;
+package kyssion.leetcode.num300_350;
 
 import java.util.ArrayList;
 import java.util.List;

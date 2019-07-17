@@ -1,4 +1,4 @@
-package kyssion.leetcode.num251_300;
+package kyssion.leetcode.num300_350;
 
 public class code304_二维区域和检索矩阵不可变 {
 
