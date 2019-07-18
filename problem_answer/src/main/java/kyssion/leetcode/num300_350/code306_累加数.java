@@ -3,13 +3,16 @@ package kyssion.leetcode.num300_350;
 public class code306_累加数 {
 
     public static void main(String[] args) {
+        long start = System.currentTimeMillis();
         System.out.println(new code306_累加数().isAdditiveNumber(
-                "1001101102"
+                "11235813213455890144"
         ));
+        System.out.println(System.currentTimeMillis()-start);
     }
 
     /**
-     * 美国
+     * 超时
+     *
      * @param num
      * @return
      */
@@ -18,14 +21,8 @@ public class code306_累加数 {
         int start1 = 0;
         int start2;
         while (start1 < numsArr.length) {
-            while (start1 + 1 < numsArr.length && numsArr[start1 + 1] == '0') {
-                start1++;
-            }
             start2 = start1 + 1;
             while (start2 < numsArr.length) {
-                while (start2 + 1 < numsArr.length && numsArr[start2 + 1] == '0') {
-                    start2++;
-                }
                 int one = getInt(numsArr, 0, start1);
                 int two = getInt(numsArr, start1 + 1, start2);
                 int index = findNum(numsArr, one + two, start2 + 1);
@@ -34,7 +31,13 @@ public class code306_累加数 {
                         return true;
                     }
                 }
+                if (numsArr[start1 + 1] == '0') {
+                    break;
+                }
                 start2++;
+            }
+            if (numsArr[0] == '0') {
+                break;
             }
             start1++;
         }
@@ -45,15 +48,9 @@ public class code306_累加数 {
         if (start >= numArr.length) {
             return true;
         }
-        int end = start;
-        while (end < numArr.length) {
-            int index = findNum(numArr, before + next, start);
-            if (index != -1) {
-                if (isOk(numArr, next, before + next, index + 1)) {
-                    return true;
-                }
-            }
-            end++;
+        int index = findNum(numArr, before + next, start);
+        if (index != -1) {
+            return isOk(numArr, next, before + next, index + 1);
         }
         return false;
     }
@@ -71,13 +68,16 @@ public class code306_累加数 {
     }
 
     private int findNum(char[] numArr, int key, int start) {
+        if (start < numArr.length && numArr[start] == '0') {
+            if (key == 0) {
+                return start;
+            } else {
+                return -1;
+            }
+        }
         int item = 0;
         while (start < numArr.length) {
             item = item * 10 + numArr[start] - '0';
-            while (start + 1 < numArr.length && numArr[start + 1] == '0') {
-                item = item * 10 + numArr[start + 1] - '0';
-                start++;
-            }
             if (item == key) {
                 return start;
             }
