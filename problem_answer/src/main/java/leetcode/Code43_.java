@@ -5,7 +5,7 @@ public class Code43_ {
 
     }
     public int maxSubArray(int[] nums, int k) {
-        // write your code here
+        // write your code313_超级丑数 here
         int[][] singleMax = new int[k + 1][nums.length + 1];
 //        表示j个数，i个子数组的最大和，必须包含第j个数
         int[][] max = new int[k + 1][nums.length + 1];

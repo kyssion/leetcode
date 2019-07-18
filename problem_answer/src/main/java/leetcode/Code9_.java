@@ -9,7 +9,7 @@ public class Code9_ {
      * @return: A list of strings.
      */
     public List<String> fizzBuzz(int n) {
-        // write your code here
+        // write your code313_超级丑数 here
         List<String> list = new ArrayList<>();
         String ff="fizz";
         String fb = "buzz";

@@ -27,7 +27,7 @@ public class Code12 {
      * @return: nothing
      */
     public void push(int number) {
-        // write your code here
+        // write your code313_超级丑数 here
         if (min.size()==0||number<min.getLast()){
             min.addLast(number);
         }else{
@@ -40,7 +40,7 @@ public class Code12 {
      * @return: An integer
      */
     public int pop() {
-        // write your code here
+        // write your code313_超级丑数 here
         min.removeLast();
         return mq.removeLast();
     }
@@ -49,7 +49,7 @@ public class Code12 {
      * @return: An integer
      */
     public int min() {
-        // write your code here
+        // write your code313_超级丑数 here
         return min.getLast();
     }
 

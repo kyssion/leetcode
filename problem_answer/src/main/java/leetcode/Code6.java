@@ -12,7 +12,7 @@ public class Code6 {
     }
 
     public int[] mergeSortedArray(int[] A, int[] B) {
-        // write your code here
+        // write your code313_超级丑数 here
         int[] C = new int[A.length + B.length];
         int ai = 0;
         int bi = 0;
