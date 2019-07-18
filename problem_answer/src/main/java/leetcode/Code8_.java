@@ -13,7 +13,7 @@ public class Code8_ {
             return;
         }
         offset = offset % str.length;
-        // write your code here
+        // write your code313_超级丑数 here
         while (offset > 0) {
             char end = str[str.length - 1];
             for (int a = str.length - 1; a > 0; a--) {

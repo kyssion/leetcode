@@ -15,34 +15,5 @@ package leetcode;
 
  */
 public class Code313 {
-    public static void main(String[] args) {
-        System.out.println(new Code313().nthSuperUglyNumber(6,new int[]{2}));
 
-    }
-    public int nthSuperUglyNumber(int n, int[] primes) {
-        // write your code here
-        int[] ugarr = new int[n];
-        ugarr[0] = 1;
-        int[] item = new int[primes.length];//分别对应的2,3,5 的被乘数的下标
-//        int[] itemx= new int[3];//分别对应2,3,5 的乘数
-//        itemx[0]=2;
-//        itemx[1]=3;
-//        itemx[2]=5;
-        for (int a = 1; a < ugarr.length; a++) {
-            int index=0;
-            for (int b = 0; b < primes.length; b++) {
-                if (ugarr[item[b]]*primes[b]<ugarr[item[index]]*primes[index]){
-                    index=b;
-                }
-            }
-            for (int b = 0; b <  primes.length; b++) {
-                if (b!=index&&ugarr[item[b]]*primes[b]==ugarr[item[index]]*primes[index]){
-                    item[b]++;
-                }
-            }
-            ugarr[a]=ugarr[item[index]]*primes[index];
-            item[index]++;
-        }
-        return ugarr[n - 1];
-    }
 }

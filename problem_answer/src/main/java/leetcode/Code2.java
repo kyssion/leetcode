@@ -37,7 +37,7 @@ public class Code2 {
     }
 
     public int digitCounts3(int k, int n) {
-        // write your code here
+        // write your code313_超级丑数 here
         int sum=0;
         for(int i=0;i<=n;i++){
             int num=i;

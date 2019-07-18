@@ -71,7 +71,7 @@ public class Code727 {
      * @return
      */
     public int remainderTheorem2(int[] num, int[] rem) {
-        // write your code here
+        // write your code313_超级丑数 here
         if (num.length == 0 || rem.length == 0)
             return 0;
         int len = num.length;

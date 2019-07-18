@@ -31,7 +31,7 @@ public class Code7 {
      * @return
      */
     public String serialize(TreeNode root) {
-        // write your code here
+        // write your code313_超级丑数 here
         Deque<TreeNode> treeNodeDeque = new LinkedList<TreeNode>();
         treeNodeDeque.addLast(root);
         TreeNode item;
@@ -77,7 +77,7 @@ public class Code7 {
      * "serialize" method.
      */
     public TreeNode deserialize(String data) {
-        // write your code here
+        // write your code313_超级丑数 here
         String d = data.substring(1, data.length() - 1);
         data = d;
         String[] list = data.split(",");

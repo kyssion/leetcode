@@ -26,7 +26,7 @@ public class Code11_ {
     }
 
     public List<Integer> searchRange(TreeNode root, int k1, int k2) {
-        // write your code here
+        // write your code313_超级丑数 here
         ArrayList<Integer> needlist = new ArrayList<>();
 
         traverse(root,needlist,k1,k2);
@@ -46,7 +46,7 @@ public class Code11_ {
         }
     }
     public TreeNode deserialize(String data) {
-        // write your code here
+        // write your code313_超级丑数 here
         String d = data.substring(1, data.length() - 1);
         data = d;
         String[] list = data.split(",");
