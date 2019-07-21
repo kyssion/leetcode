@@ -1,9 +1,8 @@
 package kyssion.leetcode.num300_350;
 
-import javax.swing.border.EmptyBorder;
 import java.util.Arrays;
 
-public class code324_摆动排序2 {
+public class code324_摆动排序2_需要反思 {
 
     /**
      * 这题有一个三项切分的思路可以学习一下
@@ -63,7 +62,7 @@ public class code324_摆动排序2 {
      */
 
     public static void main(String[] args) {
-        new code324_摆动排序2().wiggleSort(
+        new code324_摆动排序2_需要反思().wiggleSort(
                 new int[]{
                         2, 1, 1, 2, 1, 3, 3, 3, 1, 3, 1, 3, 2
                 }

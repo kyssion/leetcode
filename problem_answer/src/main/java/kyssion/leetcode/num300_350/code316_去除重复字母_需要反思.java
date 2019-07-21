@@ -3,18 +3,18 @@ package kyssion.leetcode.num300_350;
 import java.util.Arrays;
 import java.util.Stack;
 
-public class code316_去除重复字母 {
+public class code316_去除重复字母_需要反思 {
     public static void main(String[] args) {
-//        System.out.println(new code316_去除重复字母().removeDuplicateLetters2(
+//        System.out.println(new code316_去除重复字母_需要反思().removeDuplicateLetters2(
 //                "abcacadb"
 //        ));
-//        System.out.println(new code316_去除重复字母().removeDuplicateLetters2(
+//        System.out.println(new code316_去除重复字母_需要反思().removeDuplicateLetters2(
 //                "cbacdcbc"
 //        ));
-//        System.out.println(new code316_去除重复字母().removeDuplicateLetters2(
+//        System.out.println(new code316_去除重复字母_需要反思().removeDuplicateLetters2(
 //                "abcaaacadb"
 //        ));
-        System.out.println(new code316_去除重复字母().removeDuplicateLetters2(
+        System.out.println(new code316_去除重复字母_需要反思().removeDuplicateLetters2(
                 "abacb"
         ));
     }
