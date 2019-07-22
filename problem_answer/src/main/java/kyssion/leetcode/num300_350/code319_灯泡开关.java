@@ -40,10 +40,17 @@ public class code319_灯泡开关 {
     }
 
     /**
-     * 根号 优化
+     * ... 任何一个数字都能拆分成x×y这种形式
+     * 比如 12 - 1×12 2×6 3×4
+     * 如果两个因数不同就能一定是亮的
+     * 所以只要知道从1-n有多少和数就行了
      *
      * @param num
      * @return
      */
+    public int bulbSwitch3(int num) {
+        return (int) Math.sqrt(num);
+    }
+
 
 }
