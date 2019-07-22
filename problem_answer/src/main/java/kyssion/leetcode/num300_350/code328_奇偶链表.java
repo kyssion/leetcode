@@ -3,6 +3,17 @@ package kyssion.leetcode.num300_350;
 import kyssion.leetcode.util.ListNode;
 
 public class code328_奇偶链表 {
+
+    public static void main(String[] args) {
+        ListNode listNode = ListNode.createListNode(
+                new int[]{
+                        1,2,3
+                }
+        );
+        listNode = new code328_奇偶链表().oddEvenList(listNode);
+        System.out.println();
+    }
+
     public ListNode oddEvenList(ListNode head) {
         if (head == null) {
             return null;
