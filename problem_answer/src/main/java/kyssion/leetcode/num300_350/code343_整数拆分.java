@@ -1,9 +1,11 @@
 package kyssion.leetcode.num300_350;
 
-public class code343_证书拆分 {
+public class code343_整数拆分 {
 
     /**
      * 数论解法
+     * 设n分成k份时乘积最大，则要令d (n/k)^k / dk等于零，或令d k*log(n/k) / dk等于零。求出来k=n/e，所以每份应尽量接近e=2.7，因此尽量凑3
+     *
      * @param n
      * @return
      */
