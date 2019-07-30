@@ -2,6 +2,7 @@ package kyssion.leetcode.num351_400;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedList;
 import java.util.List;
 
 public class code368_最大除整整数集合 {
@@ -58,5 +59,40 @@ public class code368_最大除整整数集合 {
             end--;
         }
         return list;
+    }
+
+    /**
+     * 用链表来进行优化
+     * @param nums
+     * @return
+     */
+    public List<Integer> largestDivisibleSubset2(int[] nums) {
+        LinkedList<Integer> result = new LinkedList<Integer>();
+        int len = nums.length;
+        if( len == 0 ) return result;
+        int[] pre = new int[len];
+        int[] count = new int[len];
+        int max = 0;
+        int maxIndex = 0;
+        Arrays.fill(pre,-1);
+        Arrays.sort(nums);
+
+        for (int i = 1; i < len; i++) {
+            for (int j = i-1; j >= 0; j--)
+                if (nums[i] % nums[j] == 0){
+                    pre[i] = count[i] <= count[j] ? j : pre[i] ;
+                    count[i] = count[i] <= count[j] ? count[j] + 1 : count[i];
+                }
+            if(max < count[i]+1){
+                max = count[i]+1;
+                maxIndex = i;
+            }
+        }
+        int index = maxIndex;
+        while(index != -1){
+            result.addFirst(nums[index]);
+            index = pre[index];
+        }
+        return result;
     }
 }
