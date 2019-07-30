@@ -1,4 +1,4 @@
-package kyssion.leetcode.code351_400;
+package kyssion.leetcode.num351_400;
 
 public class code357_计算各个数字位置不同的个数 {
     public static void main(String[] args) {

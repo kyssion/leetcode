@@ -1,4 +1,4 @@
-package kyssion.leetcode.code351_400;
+package kyssion.leetcode.num351_400;
 
 import static java.lang.Math.pow;
 
