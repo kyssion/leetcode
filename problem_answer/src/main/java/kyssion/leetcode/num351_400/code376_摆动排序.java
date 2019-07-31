@@ -6,7 +6,7 @@ public class code376_摆动排序 {
     public static void main(String[] args) {
         System.out.println(new code376_摆动排序().wiggleMaxLength(
                 new int[]{
-                        1,2,3,4,2,3,2,3,2,1,2
+                        1, 2, 3, 4, 2, 3, 2, 3, 2, 1, 2
                 }
         ));
     }
@@ -55,5 +55,35 @@ public class code376_摆动排序 {
             max = Math.max(Math.max(ints[0], ints[1]), max);
         }
         return max;
+    }
+
+    /**
+     * 一开始的直觉是这样做但是最后否定了,这里证明一下
+     * 有的时候还是思维要活跃啊
+     *
+     * @param nums
+     * @return
+     */
+    public int wiggleMaxLength2(int[] nums) {
+        if (nums.length == 0 || nums.length == 1) {
+            return nums.length;
+        }
+        int[] down = new int[nums.length];
+        int[] up = new int[nums.length];
+        down[0] = 1;
+        up[0] = 1;
+        for (int i = 1; i < nums.length; i++) {
+            if (nums[i] > nums[i - 1]) {
+                up[i] = down[i - 1] + 1;
+                down[i] = down[i - 1];
+            } else if (nums[i] < nums[i - 1]) {
+                up[i] = up[i - 1];
+                down[i] = up[i - 1] + 1;
+            } else {
+                up[i] = up[i - 1];
+                down[i] = down[i - 1];
+            }
+        }
+        return Math.max(up[nums.length - 1], down[nums.length - 1]);
     }
 }
