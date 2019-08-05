@@ -18,10 +18,10 @@ public class code386_字典排序数 {
                 break;
             }
             arr.add(a);
-            ans(a, n, arr);
-        }
+    ans(a, n, arr);
+}
         return arr;
-    }
+                }
 
     public void ans(int item, int top, List<Integer> arr) {
         if (item > top) {
