@@ -3,7 +3,7 @@ package kyssion.leetcode.num401_450;
 public class code402_移除掉K位数字 {
 
     public static void main(String[] args) {
-        System.out.println(new code402_移除掉K位数字().removeKdigits2("112",1));
+        System.out.println(new code402_移除掉K位数字().removeKdigits2("110",2));
     }
 
     /**
@@ -97,6 +97,34 @@ public class code402_移除掉K位数字 {
             }
             start++;
         }
+        if(length==0){
+            return "0";
+        }
         return String.valueOf(item,0,length);
     }
+
+    /**
+     * 思路类似就是代码超级搓
+     * @param num
+     * @param k
+     * @return
+     */
+    public String removeKdigits3(String num, int k) {
+        if(num.length() <= k)
+            return "0";
+        char[] dp = new char[num.length()];
+        int index = 0;
+        for (char c : num.toCharArray()) {
+            while(k > 0 && index > 0 && dp[index - 1] > c) {
+                index--;
+                k--;
+            }
+            if(c != '0' || index != 0)
+                dp[index++] = c;
+
+        }
+        String str = new String(dp, 0, index - k);
+        return str.equals("") ? "0" : str;
+    }
+
 }
