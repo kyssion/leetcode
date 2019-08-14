@@ -5,14 +5,14 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
-public class code406_根据身高重建队列 {
+public class code406_根据身高重建队列_P {
 
     public static void main(String[] args) {
         System.out.println(System.currentTimeMillis());
         System.out.println(Long.MAX_VALUE);
         System.out.println(Integer.MAX_VALUE);
         System.out.println(4294967296L);
-        int[][] arr = new code406_根据身高重建队列().reconstructQueue(
+        int[][] arr = new code406_根据身高重建队列_P().reconstructQueue(
                 new int[][]{{7,0},{4,4},{7,1},{5,0},{6,1},{5,2}}
         );
     }

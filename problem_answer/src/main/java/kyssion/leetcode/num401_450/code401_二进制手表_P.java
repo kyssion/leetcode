@@ -3,9 +3,9 @@ package kyssion.leetcode.num401_450;
 import java.util.ArrayList;
 import java.util.List;
 
-public class code401_二进制手表 {
+public class code401_二进制手表_P {
     public static void main(String[] args) {
-        List<String> list= new  code401_二进制手表().readBinaryWatch2(1);
+        List<String> list= new code401_二进制手表_P().readBinaryWatch2(1);
         System.out.println();
     }
 

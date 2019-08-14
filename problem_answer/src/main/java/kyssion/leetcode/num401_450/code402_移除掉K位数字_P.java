@@ -1,9 +1,9 @@
 package kyssion.leetcode.num401_450;
 
-public class code402_移除掉K位数字 {
+public class code402_移除掉K位数字_P {
 
     public static void main(String[] args) {
-        System.out.println(new code402_移除掉K位数字().removeKdigits2("110",2));
+        System.out.println(new code402_移除掉K位数字_P().removeKdigits2("110",2));
     }
 
     /**
