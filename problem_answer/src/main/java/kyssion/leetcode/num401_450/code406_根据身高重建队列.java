@@ -8,12 +8,15 @@ import java.util.List;
 public class code406_根据身高重建队列 {
 
     public static void main(String[] args) {
+        System.out.println(System.currentTimeMillis());
+        System.out.println(Long.MAX_VALUE);
+        System.out.println(Integer.MAX_VALUE);
+        System.out.println(4294967296L);
         int[][] arr = new code406_根据身高重建队列().reconstructQueue(
                 new int[][]{{7,0},{4,4},{7,1},{5,0},{6,1},{5,2}}
         );
     }
     /**
-     * 这题思路其实很简单的 , 身高降序,名次升序,遍历,升序的id就是地址
      * @param people
      * @return
      */
