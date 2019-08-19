@@ -3,12 +3,27 @@ package kyssion.leetcode.num401_450;
 public class code419_甲板上的战舰 {
 
     public static void main(String[] args) {
-        System.out.println(new code419_甲板上的战舰().countBattleships(
+        System.out.println(new code419_甲板上的战舰().countBattleships2(
                 new char[][]
                         {{'X','.','.','X'},{'.','.','.','X'},{'.','.','.','X'}}
         ));
+
+        System.out.println(new code419_甲板上的战舰().countBattleships2(
+                new char[][]
+                        {{'X','.','X'}}
+        ));
+        System.out.println(new code419_甲板上的战舰().countBattleships2(
+                new char[][]
+                        {{'X'}}
+        ));
+
     }
 
+    /**
+     * 很垃圾的写法
+     * @param board
+     * @return
+     */
     public int countBattleships(char[][] board) {
         int line = 0;
         int row = 0;
@@ -23,6 +38,8 @@ public class code419_甲板上的战舰 {
                             lineNum++;
                         }
                     }
+                }else{
+                    isB = false;
                 }
             }
             line+=lineNum;
@@ -39,6 +56,8 @@ public class code419_甲板上的战舰 {
                             rowNum++;
                         }
                     }
+                }else{
+                    isB = false;
                 }
             }
             row+=rowNum;
@@ -46,15 +65,43 @@ public class code419_甲板上的战舰 {
         int delete = 0;
         for (int a=0;a<board.length;a++){
             for (int b=0;b<board[a].length;b++){
-                boolean top = a==0||board[a-1][b]!='X';
-                boolean botton = a==board.length-1||board[a+1][b]!='X';
-                boolean left = b==0||board[a][b-1]!='X';
-                boolean right = b==board[a].length-1||board[a][b+1]!='X';
-                if(top&&botton&&left&&right){
-                    delete++;
+                if(board[a][b]=='X') {
+                    boolean top = a == 0 || board[a - 1][b] != 'X';
+                    boolean botton = a == board.length - 1 || board[a + 1][b] != 'X';
+                    boolean left = b == 0 || board[a][b - 1] != 'X';
+                    boolean right = b == board[a].length - 1 || board[a][b + 1] != 'X';
+                    if (top && botton && left && right) {
+                        delete++;
+                    }
                 }
             }
         }
         return line+row-delete;
+    }
+
+
+    /**
+     * 其实道题能使用简单的算法就可以解决了
+     *
+     * @param board
+     * @return
+     */
+    public int countBattleships2(char[][] board) {
+        int length = 0;
+        for(int a=0;a<board.length;a++){
+            for(int b=0;b<board[a].length;b++){
+                if(board[a][b]=='X') {
+                    if ((a == 0 || board[a - 1][b] != 'X') && (b == 0 || board[a][b-1] != 'X') &&
+                            (a == board.length - 1 || board[a + 1][b] != 'X')) {
+                        length++;
+                    }else if((a == 0 || board[a - 1][b] != 'X') && (b == 0 || board[a][b-1] != 'X') &&
+                             (b == board[a].length - 1 || board[a][b + 1] != 'X')){
+                        length++;
+                    }else{
+                    }
+                }
+            }
+        }
+        return length;
     }
 }
