@@ -8,6 +8,7 @@ public class code401_二进制手表_P {
         List<String> list= new code401_二进制手表_P().readBinaryWatch2(1);
         System.out.println();
         long a = 0;
+
         while(true){
             System.out.println(Math.sqrt(Math.sqrt(a++)));
         }
