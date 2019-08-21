@@ -4,9 +4,9 @@ import kyssion.leetcode.util.TreeNode;
 
 import java.util.HashMap;
 
-public class code437_路径总和3 {
+public class code437_路径总和3_P {
     public static void main(String[] args) {
-        System.out.println(new code437_路径总和3().pathSum2(
+        System.out.println(new code437_路径总和3_P().pathSum2(
                 TreeNode.create(new int[]{
                         10,5,-3,3,2,-1,11,3,-2,-1,1
                 }),3
