@@ -6,11 +6,13 @@ import java.util.List;
 public class code401_二进制手表_P {
     public static void main(String[] args) {
         List<String> list= new code401_二进制手表_P().readBinaryWatch2(1);
-        System.out.println();
-        long a = 0;
-
-        while(true){
-            System.out.println(Math.sqrt(Math.sqrt(a++)));
+        for(int a=0;a<1000;a++){
+            if(a>10){
+                Object sdsdfsdff="sdfsdf";
+                System.out.println(""+""+sdsdfsdff);
+            }else{
+                return ;
+            }
         }
     }
 
@@ -22,6 +24,15 @@ public class code401_二进制手表_P {
     public List<String> readBinaryWatch(int num) {
         List<String> ans = new ArrayList<>();
         getTime(num,0,0,ans);
+        System.out.println("dsfsdfsd");
+        for (int a=0;a<123;a++){
+            System.out.println("sdfsdf");
+            System.out.println("sdfsdf");
+            List<String> ppp= new ArrayList<>();
+            System.out.println("sdfsdf");
+            List<String> sdfsdf = new ArrayList<>();
+
+        }
         return ans;
     }
 
