@@ -1,7 +1,5 @@
 package leetcode.num451_500;
 
-import java.util.Arrays;
-
 public class code453_最小移动次数使数组元素相等 {
     /**
      * 化0为整的一种思维 所有的数字都+1 其实等价于其中给一个数字减一
