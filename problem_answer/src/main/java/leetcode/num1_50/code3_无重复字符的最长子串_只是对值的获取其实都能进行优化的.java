@@ -1,5 +1,7 @@
 package leetcode.num1_50;
 
+import java.util.Arrays;
+
 /**
  * 给定一个字符串，请你找出其中不含有重复字符的 最长子串 的长度。
  * <p>
@@ -20,9 +22,9 @@ package leetcode.num1_50;
  * 解释: 因为无重复字符的最长子串是 "wke"，所以其长度为 3。
  * 请注意，你的答案必须是 子串 的长度，"pwke" 是一个子序列，不是子串。
  */
-public class code3_无重复字符的最长子串 {
+public class code3_无重复字符的最长子串_只是对值的获取其实都能进行优化的 {
     public static void main(String[] args) {
-        System.out.println(new code3_无重复字符的最长子串().lengthOfLongestSubstring(""));
+        System.out.println(new code3_无重复字符的最长子串_只是对值的获取其实都能进行优化的().lengthOfLongestSubstring2(" "));
     }
     /**
      * 简单暴力方法----
@@ -39,7 +41,6 @@ public class code3_无重复字符的最长子串 {
         for (int a=0;a<chars.length;a++){
             initArr(map);
             for (int b=a;b<chars.length;b++){
-                System.out.println(chars[a]-'a');
                 if(map[chars[a]-'a']!=0){
                     length = Math.max(length,iLength);
                     iLength=0;
@@ -57,5 +58,26 @@ public class code3_无重复字符的最长子串 {
         for (int index : arr) {
             index = 0;
         }
+    }
+
+    /**
+     * 优化思路, 这道题目其实限制了只有一个数字,所以只需要知道之前重复数字的位置就行了
+     * @param s
+     * @return
+     */
+    public int lengthOfLongestSubstring2(String s){
+        int[] res = new int[256];
+        int max = 0;
+        int flag = -1;
+        Arrays.fill(res, -1);
+        for(int i = 0; i < s.length(); i++){
+            char c = s.charAt(i);
+            if(res[c] != -1){
+                flag = Math.max(flag, res[c]);
+            }
+            res[c] = i;
+            max = Math.max(max, i-flag);
+        }
+        return max;
     }
 }

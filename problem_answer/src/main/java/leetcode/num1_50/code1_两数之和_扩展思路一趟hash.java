@@ -15,10 +15,10 @@ import java.util.HashMap;
  * 因为 nums[0] + nums[1] = 2 + 7 = 9
  * 所以返回 [0, 1]
  */
-public class code1_两数之和 {
+public class code1_两数之和_扩展思路一趟hash {
 
     public static void main(String[] args) {
-        int[] sss = new code1_两数之和().twoSum3(new int[]{1, 4, 1,4}, 5);
+        int[] sss = new code1_两数之和_扩展思路一趟hash().twoSum3(new int[]{1, 4, 1,4}, 5);
         System.out.println(sss);
     }
 
@@ -79,6 +79,8 @@ public class code1_两数之和 {
      */
 
     public int[] twoSum3(int[] nums, int target) {
+        //其实使用set也可以实现的
+        //map的key是结果, value是当前的值
         HashMap<Integer, Integer> map = new HashMap<>();
         for (int a = 0; a < nums.length; a++) {
             if (map.containsKey(nums[a])) {
