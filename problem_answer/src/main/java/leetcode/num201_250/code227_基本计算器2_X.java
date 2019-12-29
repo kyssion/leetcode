@@ -1,78 +1,81 @@
 package leetcode.num201_250;
 
-import java.util.Stack;
-
 public class code227_基本计算器2_X {
+
     public static void main(String[] args) {
-        System.out.println(new code227_基本计算器2_X().calculate("0-2147483647"));
+        System.out.println(new code227_基本计算器2_X().calculate("43+43/5/3/2*123-44+54*3/4"));
     }
 
     public int calculate(String s) {
-        char[] item = s.toCharArray();
-        Stack<Integer> num = new Stack<>();
-        Stack<Character> word = new Stack<>();
-        for (int a = 0; a < item.length; a++) {
-            if (item[a] == ' ') {
+        char[] itemBuild = s.toCharArray();
+        int[] num = new int[s.length()];
+        char[] type = new char[s.length()];
+        int nI = 0;
+        int tI = 0;
+        for (int a = 0; a < itemBuild.length; a++) {
+            if (itemBuild[a] == ' ') {
                 continue;
             }
-            if (item[a] == '-') {
-                while (!word.isEmpty()) {
-                    int nu = run(num.pop(), num.pop(), word.pop());
-                    num.add(nu);
-                }
-                word.add(item[a]);
-            } else if (item[a] == '+') {
-                while (!word.isEmpty()) {
-                    int nu = run(num.pop(), num.pop(), word.pop());
-                    num.add(nu);
-                }
-                word.add(item[a]);
-            } else if (item[a] == '*') {
-                if (!word.isEmpty()&&(word.peek() == '*' || word.peek() == '/')) {
-                    while (!word.isEmpty()) {
-                        int nu = run(num.pop(), num.pop(), word.pop());
-                        num.add(nu);
-                    }
-                }
-                word.add(item[a]);
-            } else if (item[a] == '/') {
-                if (!word.isEmpty()&&(word.peek() == '*' || word.peek() == '/')) {
-                    while (!word.isEmpty()) {
-                        int nu = run(num.pop(), num.pop(), word.pop());
-                        num.add(nu);
-                    }
-                }
-                word.add(item[a]);
-            } else {
-                int iii = 0;
-                int b;
-                for (b = a; b < item.length; b++) {
-                    if (item[b] >= '0' && item[b] <= '9') {
-                        iii = iii * 10 + item[b] - '0';
+            if (itemBuild[a] >= '0' && itemBuild[a] <= '9') {
+                int all = 0;
+                int b = a;
+                for (int speed = 1; b < itemBuild.length; b++) {
+                    if (itemBuild[b] >= '0' && itemBuild[b] <= '9') {
+                        all = all * speed + (itemBuild[b] - '0');
+                        speed = 10;
                     } else {
                         break;
                     }
                 }
-                a = b - 1;
-                num.add(iii);
+                a = b-1;
+                num[nI++] = all;
+            } else {
+                if (tI == 0) {
+                    type[tI++] = itemBuild[a];
+                } else {
+                    int now = 0;
+                    switch (itemBuild[a]) {
+                        case '+':
+                        case '-':
+                            now = getSun(num[nI - 2], num[nI - 1], type[tI - 1]);
+                            tI--;
+                            nI--;
+                            num[nI - 1] = now;
+                            break;
+                        default:
+                            if (type[tI - 1] == '+' || type[tI - 1] == '-') {
+                                break;
+                            }
+                            now = getSun(num[nI - 2], num[nI - 1], type[tI - 1]);
+                            tI--;
+                            nI--;
+                            num[nI - 1] = now;
+                            break;
+                    }
+                    type[tI++] = itemBuild[a];
+                }
             }
         }
-        while (!word.isEmpty()) {
-            int nu = run(num.pop(), num.pop(), word.pop());
-            num.add(nu);
+        while (tI != 0 && nI != 1) {
+            int item = getSun(num[nI - 2], num[nI - 1], type[tI - 1]);
+            tI--;
+            nI--;
+            num[nI - 1] = item;
         }
-        return num.pop();
+        return num[0];
     }
 
-    private int run(Integer pop, Integer pop1, Character pop2) {
-        if (pop2 == '+') {
-            return pop + pop1;
-        } else if (pop2 == '-') {
-            return pop1 - pop;
-        } else if (pop2 == '*') {
-            return pop * pop1;
-        } else {
-            return pop1 / pop;
+    int getSun(int one, int two, char type) {
+        switch (type) {
+            case '+':
+                return one + two;
+            case '-':
+                return one - two;
+            case '*':
+                return one * two;
+            case '/':
+                return one / two;
         }
+        return 0;
     }
 }
