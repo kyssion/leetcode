@@ -1,8 +1,5 @@
 package leetcode.num151_200;
 
-import java.util.HashMap;
-import java.util.Map;
-
 public class code166_分数到小数 {
 
     /**
