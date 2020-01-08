@@ -1,5 +1,8 @@
 package leetcode.num201_250;
 
+/**
+ * 去掉第一个和最后一个分组dp
+ */
 public class code213_打家劫舍2 {
 
     public static void main(String[] args) {
