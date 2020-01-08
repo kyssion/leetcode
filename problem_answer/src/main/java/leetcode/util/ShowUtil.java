@@ -7,7 +7,6 @@ public class ShowUtil {
         for (int a=0;a<list.size();a++) {
             if(n){
                 System.out.println(list.get(a));
-                System.out.println();
             }else{
                 if(a==0){
                     System.out.println(list.get(a));
