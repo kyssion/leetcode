@@ -55,6 +55,7 @@ public class code299_猜数字游戏 {
                 map[idx]--;
             }
         }
+        //http://user:pass@www.test.com:80/dddddd?index=123#chi
         return bulls + "A" + cows + "B";
     }
 }
