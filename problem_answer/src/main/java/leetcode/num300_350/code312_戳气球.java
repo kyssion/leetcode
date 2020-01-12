@@ -1,8 +1,8 @@
 package leetcode.num300_350;
 
-public class code321_戳气球 {
+public class code312_戳气球 {
     public static void main(String[] args) {
-        System.out.println(new code321_戳气球().maxCoins(new int[]{
+        System.out.println(new code312_戳气球().maxCoins(new int[]{
                 3, 1
         }));
     }
