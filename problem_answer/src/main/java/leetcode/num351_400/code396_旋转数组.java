@@ -1,11 +1,17 @@
 package leetcode.num351_400;
 
 public class code396_旋转数组 {
+
+    public static void main(String[] args) {
+        System.out.println(new code396_旋转数组().maxRotateFunction(new int[] {
+                4, 3, 2, 6
+        }));
+    }
+
     public int maxRotateFunction(int[] A) {
-        int[] max = new int[A.length];
+        int all = 0;
         for (int a = 0, before = 0; a < A.length; a++) {
-            max[a] = before + A[a];
-            before = max[a];
+            all += A[a];
         }
         int before = 0;
         for (int a = 0; a < A.length; a++) {
@@ -13,8 +19,8 @@ public class code396_旋转数组 {
         }
         int newMax = before;
         for (int a = 1; a < A.length; a++) {
-            before = before + (max[a - 1] - max[0]) - (max[a] + max[max.length - 1]);
-            newMax = Math.max(before, newMax);
+            before = before-all+A[a-1]*A.length;
+            newMax = Math.max(before,newMax);
         }
         return newMax;
     }
