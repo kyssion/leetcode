@@ -3,6 +3,12 @@ package leetcode.num1_50;
 import java.util.Arrays;
 import java.util.Comparator;
 
+
+//TODO 这道题真的很牛逼的
+
+/**
+ * 别想多了就是贪心放弃自己的想法回归本质
+ */
 public class code11_盛最多水的容器 {
     /**
      * 普通方法 n^2
