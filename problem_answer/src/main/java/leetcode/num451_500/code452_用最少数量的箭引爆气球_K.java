@@ -24,6 +24,7 @@ public class code452_用最少数量的箭引爆气球_K {
 
     /**
      * 使用有限队列
+     *
      * @param points
      * @return
      */
@@ -38,10 +39,10 @@ public class code452_用最少数量的箭引爆气球_K {
         int maxRight = item[1];
         while (!priorityQueue.isEmpty()) {
             item = priorityQueue.poll();
-            if(item[0]>maxRight){
+            if (item[0] > maxRight) {
                 allL++;
                 maxRight = item[1];
-            }else{
+            } else {
                 if (item[1] < maxRight) {
                     maxRight = item[1];
                 }
@@ -50,11 +51,16 @@ public class code452_用最少数量的箭引爆气球_K {
         return allL;
     }
 
+    /**
+     * 从前到后思考 , 考研逻辑性
+     * @param points
+     * @return
+     */
     public int findMinArrowShots2(int[][] points) {
         if (points.length == 0) {
             return 0;
         }
-        sort(points, 0, points.length - 1);
+        Arrays.sort(points, (o1, o2) -> o1[1] - o2[1]);
         int maxRight = points[0][1];
         int allL = 1;
         for (int a = 1; a < points.length; a++) {
@@ -70,6 +76,25 @@ public class code452_用最少数量的箭引爆气球_K {
         return allL;
     }
 
+    /**
+     * 从后向前思考更加符合贪心的逻辑
+     * 有的时候更应该看清事情的本质
+     * @param points
+     * @return
+     */
+    public int findMinArrowShots3(int[][] points) {
+        if (points.length==0) {return 0;}
+        Arrays.sort(points,(o1, o2) -> o1[1]-o2[1]);
+        int count = 1;
+        int endNum = points[0][1];
+        for (int a=0;a<points.length;a++) {
+            if (points[a][0]>endNum){
+                count++;
+                endNum = points[a][1];
+            }
+        }
+        return count;
+    }
     private void sort(int[][] points, int start, int end) {
         if (start >= end) {
             return;
