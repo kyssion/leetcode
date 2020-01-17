@@ -14,7 +14,11 @@ import java.util.HashMap;
  * <p>
  * 因为 nums[0] + nums[1] = 2 + 7 = 9
  * 所以返回 [0, 1]
+ *
+ * 思路很简单 指定的值为X 一个数为a 那么 我们需要的数 肯定就是X-a 考虑到数组的遍历结构,我们只需要使用map记录是否出现过x-a就行了
  */
+
+//TODO 在数组情况下 缓存数据格式
 public class code1_两数之和_扩展思路一趟hash {
 
     public static void main(String[] args) {
