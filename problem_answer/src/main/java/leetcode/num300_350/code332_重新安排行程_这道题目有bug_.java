@@ -19,6 +19,8 @@ import java.util.PriorityQueue;
  *   |---CCC-- /
  *  输出的结构应该是JFK - BBB - DDD - JFK -(出现问题，这个就是这个题的bug) -CCC - DDD
  */
+
+//TODO
 public class code332_重新安排行程_这道题目有bug_ {
 
     public static void main(String[] args) {
