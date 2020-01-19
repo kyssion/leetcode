@@ -14,6 +14,9 @@ package leetcode.num1_50;
  * 输出: 4
  * 解释: 最长有效括号子串为 "()()"
  */
+
+
+//TODO 双重for 思路很好
 public class code32_最长有效括号 {
     public static void main(String[] args) {
         System.out.println(new code32_最长有效括号().longestValidParentheses3("(()"));
