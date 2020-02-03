@@ -2,18 +2,20 @@ package leetcode.num401_450;
 
 import java.util.*;
 
-public class code432_全O_1的数据结构 {
 
+/**
+ * 其实这道题最快的是使用基本遍历的方法来做 , 玄学,  本质上就是一个双向链表+ hashmap
+ */
+public class code432_全O_1的数据结构 {
 
     public static void main(String[] args) {
         AllOne allOne = new AllOne();
-        allOne.inc("one");
-        allOne.inc("one");
-        allOne.inc("two");
-        allOne.inc("two");
-        allOne.inc("two");
-        allOne.dec("two");
-        allOne.dec("two");
+        allOne.inc("a");
+        allOne.dec("a");
+        allOne.inc("a");
+        allOne.dec("a");
+        System.out.println(allOne.getMaxKey());
+        System.out.println(allOne.getMinKey());
     }
 
     static class AllOne {
@@ -31,74 +33,78 @@ public class code432_全O_1的数据结构 {
         public AllOne() {
             first.right = last;
             last.left = first;
-            first.names.add("");
-            last.names.add("");
         }
 
         /** Inserts a new key <Key> with value 1. Or increments an existing key by 1. */
         public void inc(String key) {
-            if(itemMap.containsKey(key)){
-                Integer value = itemMap.get(key);
-                Node node = nodeMap.get(value);
-
-                Node newNode = nodeMap.get(value+1);
-                node.names.remove(key);
-                if(node.names.isEmpty()){
-                    node.left.right = node.right;
-                    node = node.left;
-                }
-                if(newNode==null){
-                    newNode = new Node();
-                    newNode.left =node;
-                    newNode.right = node.right;
-                    node.right = newNode;
-                    newNode.right.left = newNode;
-                    newNode.num=value+1;
-                }
-                newNode.names.add(key);
-                nodeMap.put(value+1,newNode);
-                nodeMap.put(value,node);
+            Integer value = itemMap.getOrDefault(key,0);
+            Node nowNode = nodeMap.get(value);
+            Node needNode = nodeMap.get(value+1);
+            if(nowNode==null){
+                nowNode=first;
             }else{
-                Node newNode = nodeMap.get(1);
-                if(newNode==null){
-                    newNode = new Node();
-                    newNode.left =first;
-                    newNode.right = first.right;
-                    first.right = newNode;
-                    newNode.right.left = newNode;
-                    newNode.num=1;
+                nowNode.names.remove(key);
+                if (nowNode.names.isEmpty()){
+                    Node right = nowNode.right;
+                    Node left = nowNode.left;
+                    left.right = right;
+                    right.left = left;
+                    nowNode.left = null;
+                    nowNode.right=null;
+                    nowNode= left;
+                    nodeMap.remove(value);
                 }
-                newNode.names.add(key);
-                nodeMap.put(1,newNode);
-                itemMap.put(key,1);
             }
+
+            if(needNode==null){
+                needNode= new Node();
+                needNode.num= value+1;
+                needNode.left = nowNode;
+                needNode.right = nowNode.right;
+                nowNode.right.left = needNode;
+                nowNode.right = needNode;
+            }
+
+            needNode.names.add(key);
+            nodeMap.put(value+1,needNode);
+            itemMap.put(key,value+1);
+
         }
 
         /** Decrements an existing key by 1. If Key's value is 1, remove it from the data structure. */
         public void dec(String key) {
-            if(!itemMap.containsKey(key)){
+            Integer value = itemMap.getOrDefault(key,0);
+            Node nowNode = nodeMap.get(value);
+            Node needNode = nodeMap.get(value-1);
+            if(nowNode==null){
                 return;
             }
-
-            Integer value = itemMap.get(key);
-            Node nowNode = nodeMap.get(value);
             nowNode.names.remove(key);
             if(nowNode.names.isEmpty()){
-                nowNode.left.right = nowNode.right;
-                nowNode = nowNode.left;
+                Node right = nowNode.right;
+                Node left = nowNode.left;
+                left.right = right;
+                right.left = left;
+                nowNode.left = null;
+                nowNode.right=null;
+                nowNode= right;
+                nodeMap.remove(value);
             }
-            if(value==1){
-                itemMap.remove(key);
-            }else{
-                Node newNode = nodeMap.get(value-1);
-                if(newNode==null){
-                    newNode = new Node();
-                    nowNode.num = value-1;
-                    newNode.left = nowNode.left;
-                    newNode.right = nowNode;
-                    nowNode.left = newNode;
+            if(value!=1) {
+                if (needNode == null) {
+                    needNode = new Node();
+                    needNode.num = value - 1;
+                    needNode.left = nowNode.left;
+                    needNode.right = nowNode;
+                    nowNode.left.right = needNode;
+                    nowNode.left = needNode;
                 }
-                nowNode.names.add(key);
+
+                needNode.names.add(key);
+                nodeMap.put(value - 1, needNode);
+                itemMap.put(key, value - 1);
+            }else{
+                itemMap.remove(key);
             }
         }
 
