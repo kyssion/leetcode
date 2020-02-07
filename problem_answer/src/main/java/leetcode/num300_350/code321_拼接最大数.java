@@ -3,78 +3,56 @@ package leetcode.num300_350;
 import leetcode.util.ShowUtil;
 
 public class code321_拼接最大数 {
+    /**
+     * [2,5,6,4,4,0]
+     * [7,3,8,0,6,5,7,6,2]
+     * 15
+     * @param args
+     */
     public static void main(String[] args) {
         int[] ans = new code321_拼接最大数().maxNumber(
-                new int[]{
-                        9, 1, 2, 5, 8, 3
-                }, new int[]{
-                        3, 4, 6, 5, 3, 8, 9, 8, 6, 5, 4, 3, 2
-                }, 5
+                new int[] {
+                        2,5,6,4,4,0
+                }, new int[] {
+                        7,3,8,0,6,5,7,6,2
+                }, 15
         );
         ShowUtil.showArr(ans);
     }
 
+    /**
+     * 有问题
+     * @param nums1
+     * @param nums2
+     * @param k
+     * @return
+     */
     public int[] maxNumber(int[] nums1, int[] nums2, int k) {
+        int all = nums1.length + nums2.length;
         int[] ans = new int[k];
-        for (int a = 0; a <= nums1.length && a <= k; a++) {
-            if (k - a > nums2.length) {
-                continue;
-            }
-            int[] now = merge(getMaxArr(nums1, a), getMaxArr(nums2, k - a));
-            for (int index = 0; index < now.length; index++) {
-                if (now[index] > ans[index]) {
-                    ans = now;
-                    break;
-                } else if (now[index] < ans[index]) {
-                    break;
-                }
-            }
-        }
-        return ans;
-    }
-
-    private int[] merge(int[] maxArr, int[] maxArr1) {
-        int[] merge = new int[maxArr.length + maxArr1.length];
-        int a = 0;
-        int b = 0;
-        int index = 0;
-        while (a < maxArr.length && b < maxArr1.length) {
-            if (maxArr[a] >= maxArr1[b]) {
-                merge[index++] = maxArr[a++];
+        int length = 0;
+        int nums1Index = 0;
+        int nums2Index = 0;
+        while (length < k && nums1Index < nums1.length && nums2Index < nums2.length) {
+            int maxNum;
+            if (nums1[nums1Index] > nums2[nums2Index]) {
+                maxNum = nums1[nums1Index];
+                nums1Index++;
             } else {
-                merge[index++] = maxArr1[b++];
+                maxNum = nums2[nums2Index];
+                nums2Index++;
             }
+            int download = all - nums1Index - nums2Index;
+            while (length > 0 && download > k - length - 1 && ans[length - 1] < maxNum) {
+                length--;
+            }
+            ans[length++] = maxNum;
         }
-        if (a != maxArr.length) {
-            while (a < maxArr.length) {
-                merge[index++] = maxArr[a++];
-            }
+        while (length<k&&nums1Index < nums1.length) {
+            ans[length++] = nums1[nums1Index++];
         }
-        if (b != maxArr1.length) {
-            while (b < maxArr1.length) {
-                merge[index++] = maxArr1[b++];
-            }
-        }
-        return merge;
-    }
-
-    private int[] getMaxArr(int[] nums, int a) {
-        if (a == 0) {
-            return new int[0];
-        }
-        int[] ans = new int[a];
-        int index = 0;
-        for (int i = 0; i < nums.length; i++) {
-            while (index > 0 && ans[index - 1] < nums[i]) {
-                if (a - index <= nums.length - i - 1) {
-                    index--;
-                } else {
-                    break;
-                }
-            }
-            if (index < ans.length) {
-                ans[index++] = nums[i];
-            }
+        while (length<k&&nums2Index < nums2.length) {
+            ans[length++] = nums2[nums2Index++];
         }
         return ans;
     }

@@ -1,5 +1,8 @@
 package leetcode.num1_50;
 
+import java.util.Deque;
+import java.util.LinkedList;
+
 /**
  * 给定一个只包含 '(' 和 ')' 的字符串，找出最长的包含有效括号的子串的长度。
  * <p>
@@ -14,9 +17,13 @@ package leetcode.num1_50;
  * 输出: 4
  * 解释: 最长有效括号子串为 "()()"
  */
+
+
+//TODO 双重for 思路很好
 public class code32_最长有效括号 {
     public static void main(String[] args) {
-        System.out.println(new code32_最长有效括号().longestValidParentheses3("(()"));
+        System.out.println(
+                new code32_最长有效括号().longestValidParentheses("()(()"));
     }
 
     /**
@@ -62,6 +69,10 @@ public class code32_最长有效括号 {
      * 这种括号一共就只有这两种情况
      * (() 其实就是 ()) 倒过来的样子,思维要灵活啊
      *
+     * TODO 思维的过程是这样的 发现只要关注 左侧>=右侧的时候 判断)的数量就行了
+     * TODO 但是有一个特殊的数据过不去 ()(()
+     * TODO 如何处理呢 只关注完美匹配 但是((()() 这种情况下永远也不会成功 , 发现这个万一正着和泛着是一样的,所以就到这来一遍 , 还是感觉 ,  正反可以互不的
+     *
      * @param s
      * @return
      */
@@ -100,6 +111,7 @@ public class code32_最长有效括号 {
         return result;
     }
 
+
     /**
      * 最后一种动态规划 ,规划表达式
      * dp[i]=dp[i-1]+2+dp[i-dp[i-1]+2]
@@ -129,5 +141,30 @@ public class code32_最长有效括号 {
             ans = Math.max(dp[a], ans);
         }
         return ans;
+    }
+
+    /**
+     * TODO 这个思路其实也很好 , 写成这种方式是看见一个关键点 , 如果栈中存在一个(或者下标 那么就表示从这个( 到右边全部都被完美匹配到了
+     *
+     * @param s
+     * @return
+     */
+    public int longestValidParentheses4(String s){
+        Deque<Integer> dp = new LinkedList<>();
+        char[] item = s.toCharArray();
+        int max = Integer.MIN_VALUE;
+        for (int a=0;a<item.length;a++){
+            if(item[a]=='('){
+                dp.push(a);
+            }else{
+                dp.pop();
+                if(dp.isEmpty()){
+                    dp.push(a);
+                    continue;
+                }
+                max = Math.max(max,a-dp.peek());
+            }
+        }
+        return max;
     }
 }

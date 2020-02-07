@@ -16,6 +16,8 @@ import java.util.ArrayList;
  * 输入: "cbbd"
  * 输出: "bb"
  */
+
+//TODO malache算法 , 利用了回文串的性质
 public class code5_回文子串 {
 
     public static void main(String[] args) {
