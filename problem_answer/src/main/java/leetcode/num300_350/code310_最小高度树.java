@@ -28,6 +28,8 @@ public class code310_最小高度树 {
         int[] speed = new int[n];
         int[][] data = new int[n][n];
         int[] beforeLength = new int[n];
+        List<Integer> item = new ArrayList<>();
+        
         for (int a = 0; a < edges.length; a++) {
             data[edges[a][0]][beforeLength[edges[a][0]]++] = edges[a][1];
             data[edges[a][1]][beforeLength[edges[a][1]]++] = edges[a][0];
