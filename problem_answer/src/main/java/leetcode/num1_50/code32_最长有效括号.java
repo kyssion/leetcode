@@ -1,5 +1,8 @@
 package leetcode.num1_50;
 
+import java.util.Deque;
+import java.util.LinkedList;
+
 /**
  * 给定一个只包含 '(' 和 ')' 的字符串，找出最长的包含有效括号的子串的长度。
  * <p>
@@ -138,5 +141,30 @@ public class code32_最长有效括号 {
             ans = Math.max(dp[a], ans);
         }
         return ans;
+    }
+
+    /**
+     * TODO 这个思路其实也很好 , 写成这种方式是看见一个关键点 , 如果栈中存在一个(或者下标 那么就表示从这个( 到右边全部都被完美匹配到了
+     *
+     * @param s
+     * @return
+     */
+    public int longestValidParentheses4(String s){
+        Deque<Integer> dp = new LinkedList<>();
+        char[] item = s.toCharArray();
+        int max = Integer.MIN_VALUE;
+        for (int a=0;a<item.length;a++){
+            if(item[a]=='('){
+                dp.push(a);
+            }else{
+                dp.pop();
+                if(dp.isEmpty()){
+                    dp.push(a);
+                    continue;
+                }
+                max = Math.max(max,a-dp.peek());
+            }
+        }
+        return max;
     }
 }
