@@ -2,11 +2,16 @@ package leetcode.num1_50;
 
 public class code42_接雨水 {
     public static void main(String[] args) {
-        new code42_接雨水().trap(
+        System.out.println(new code42_接雨水().trap3(
                 new int[]{
-                        10,8,9,7,8,6,7,5,6,4,5
+                        10, 8, 9, 7, 8, 6, 7, 5, 6, 4, 5
                 }
-        );
+        ));
+        System.out.println(new code42_接雨水().trap2(
+                new int[]{
+                        10, 8, 9, 7, 8, 6, 7, 5, 6, 4, 5
+                }
+        ));
     }
 
     /**
@@ -16,6 +21,7 @@ public class code42_接雨水 {
      * 10,8,9,7,8,6,7,5,6,4,5
      * 所以记录一下思路就好了
      * 我的思路就是找到波峰, 通过记录所有的波峰就能知道所有的和了
+     *
      * @param height
      * @return
      */
@@ -75,5 +81,38 @@ public class code42_接雨水 {
             }
         }
         return sum;
+    }
+
+    //TODO 这个就是一个经验性的动态规划优化方法了
+    // 动态规划思路 ： 当前列需要加的水 = min（maxLeftHeigh，maxRightHeigh）-Height（now）
+    // 使用双向指针 ->原因 如果右面节点大于左边的最大值小于右侧那么最小值必定是右侧
+    // 其实还是找关键点
+    public int trap3(int[] height) {
+        if (height.length == 0) {
+            return 0;
+        }
+        int left = 0;
+        int right = height.length - 1;
+        int maxLeft = height[left];
+        int maxRight = height[right];
+        int ans = 0;
+        while (left < right) {
+            if (height[left] < height[right]) {
+                if (height[left] >= maxLeft) {
+                    maxLeft = height[left];
+                } else {
+                    ans+=maxLeft-height[left];
+                }
+                left++;
+            } else {
+                if(height[right]>=maxRight){
+                    maxRight=height[right];
+                }else{
+                    ans+=maxRight-height[right];
+                }
+                right--;
+            }
+        }
+        return ans;
     }
 }
