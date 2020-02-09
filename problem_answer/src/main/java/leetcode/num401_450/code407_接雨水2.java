@@ -22,5 +22,6 @@ public class code407_接雨水2 {
 
             }
         }
+        return 0;
     }
 }
