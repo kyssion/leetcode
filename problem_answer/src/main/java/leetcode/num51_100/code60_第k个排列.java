@@ -3,11 +3,11 @@ package leetcode.num51_100;
 //todo 关键字设计的很独特
 public class code60_第k个排列 {
     public static void main(String[] args) {
-//        System.out.println(new code60_第k个排列().getPermutation2(9, 40320));
-//        System.out.println(new code60_第k个排列().getPermutation(9, 40320));
-//        System.out.println(new code60_第k个排列().getPermutation2(8, 123));
-//        System.out.println(new code60_第k个排列().getPermutation(8, 123));
-//        System.out.println(new code60_第k个排列().getPermutation2(2, 2));
+        System.out.println(new code60_第k个排列().getPermutation2(9, 40320));
+        System.out.println(new code60_第k个排列().getPermutation(9, 40320));
+        System.out.println(new code60_第k个排列().getPermutation2(8, 123));
+        System.out.println(new code60_第k个排列().getPermutation(8, 123));
+        System.out.println(new code60_第k个排列().getPermutation2(2, 2));
         System.out.println(new code60_第k个排列().getPermutation2(3, 4));
     }
 
@@ -54,19 +54,22 @@ public class code60_第k个排列 {
         int length = n;
         boolean[] use = new boolean[10];
         while (k != 0) {
-            int next = k <= ins[n - 1] ? 1 : (k / ins[n - 1]) + 1;
+            int now = k / ins[--n];
+            int next = k - now * ins[n];
+            if (next != 0) {
+                now += 1;
+            }
             for (int a = 0, speed = 0; a < length; a++) {
                 if (!use[a]) {
                     speed++;
                 }
-                if (speed == next) {
+                if (speed == now) {
                     ans.append(a + 1);
                     use[a] = true;
                     break;
                 }
             }
-            k = k % ins[n - 1];
-            n--;
+            k = next;
         }
         while (length > 0) {
             if (!use[length - 1]) {

@@ -7,6 +7,11 @@ public class code84_柱状图中最大的矩形 {
                         2, 1, 5, 6, 2, 3
                 }
         ));
+        System.out.println(new code84_柱状图中最大的矩形().largestRectangleArea3(
+                new int[]{
+                        1
+                }
+        ));
     }
 
     /**
@@ -15,6 +20,7 @@ public class code84_柱状图中最大的矩形 {
      * 在x位置的前向矩阵就是本省
      * 如果右界大于x那就查找下一个右界, 这个右界队列还保证了 两个右界之间的数据一定是大于两个右界的
      * 通过这种方法来两次就能解决了
+     *
      * @param heights
      * @return
      */
@@ -69,6 +75,7 @@ public class code84_柱状图中最大的矩形 {
     /**
      * 扩展一下思路,其实有的时候使用递归来化简问题真的有用
      * 每次只要最小的数值就能解决问题了,复杂度 n*logn
+     *
      * @param heights
      * @return
      */
@@ -96,5 +103,35 @@ public class code84_柱状图中最大的矩形 {
         int left = (min > s) ? getMax(heights, s, min) : 0;
         int right = (min < e - 1) ? getMax(heights, min + 1, e) : 0;
         return Math.max(Math.max(left, right), (e - s) * heights[min]);
+    }
+
+
+    //使用站和队列来进行处理
+    //todo 一种剩余的思路  假如在当前状态下之前的状态如何
+    //todo 比如着一道题 ， 在当前状态下，之前的值如果比当前的大 ， 表示之前的数据的右界就是当前的数据
+    //注意一个技巧就是栈的最下面使用-1 来处理边界问题
+    public int largestRectangleArea3(int[] heights) {
+        if (heights.length == 0) {
+            return 0;
+        }
+        int[] st = new int[heights.length + 1];
+        int index = -1;
+        st[++index] = -1;
+        st[++index] = 0;
+        int maxArea = 0;
+        for (int a = 1; a < heights.length; a++) {
+            if (heights[st[index]] > heights[a]) {
+                while (index > 0 && heights[st[index]] > heights[a]) {
+                    maxArea = Math.max(maxArea, heights[st[index]] * (a - st[index - 1] - 1));
+                    index--;
+                }
+            }
+            st[++index] = a;
+        }
+        while (index > 0) {
+            maxArea = Math.max(maxArea, heights[st[index]] * (heights.length - 1 - st[index - 1]));
+            index--;
+        }
+        return maxArea;
     }
 }
