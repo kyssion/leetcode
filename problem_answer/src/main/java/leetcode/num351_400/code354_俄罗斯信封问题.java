@@ -35,7 +35,7 @@ public class code354_俄罗斯信封问题 {
      * @param nums
      * @return
      */
-    public int lengthOfLIS(int[] nums) {
+    public int lengthOfLIS(int[] nums){
         int[] dp = new int[nums.length];
         int len = 0;
         for (int num : nums) {
@@ -68,5 +68,4 @@ public class code354_俄罗斯信封问题 {
         for (int i = 0; i < envelopes.length; ++i) secondDim[i] = envelopes[i][1];
         return lengthOfLIS(secondDim);
     }
-
 }
