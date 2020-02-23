@@ -67,5 +67,4 @@ public class code354_俄罗斯信封问题 {
         for (int i = 0; i < envelopes.length; ++i) secondDim[i] = envelopes[i][1];
         return lengthOfLIS(secondDim);
     }
-
 }
