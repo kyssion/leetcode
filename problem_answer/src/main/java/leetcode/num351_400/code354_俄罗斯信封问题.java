@@ -4,14 +4,12 @@ import java.util.Arrays;
 import java.util.Comparator;
 
 public class code354_俄罗斯信封问题 {
-
     public static void main(String[] args) {
         System.out.println(new code354_俄罗斯信封问题().maxEnvelopes(
                 new int[][]{{5,4},{6,4},{6,7},{2,3}}
             )
         );
     }
-
     public int maxEnvelopes(int[][] envelopes) {
         Arrays.sort(envelopes,(o1,o2)-> o1[0]!=o2[0]?Integer.compare(o1[0],o2[0]):Integer.compare(o1[1],o2[1]));
         int[] dp = new int[envelopes.length];
@@ -68,4 +66,5 @@ public class code354_俄罗斯信封问题 {
         for (int i = 0; i < envelopes.length; ++i) secondDim[i] = envelopes[i][1];
         return lengthOfLIS(secondDim);
     }
+
 }
