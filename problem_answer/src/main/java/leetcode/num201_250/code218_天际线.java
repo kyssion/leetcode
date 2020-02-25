@@ -46,6 +46,7 @@ public class code218_天际线 {
 
     /**
      *  Merge two skylines together.
+     *  合并算法 本质上要找到对应数据的规律 ,  其实还是一个实际情况的模拟 , 画个图就明白了
      */
     public List<List<Integer>> mergeSkylines(List<List<Integer>> left, List<List<Integer>> right) {
         int nL = left.size(), nR = right.size();
