@@ -33,6 +33,8 @@ public class code312_戳气球 {
         nums2[length + 1] = 1;
         length = nums2.length;
 
+
+
         //创建dp表
         length = nums2.length;
         int[][] dp = new int[length][length];
