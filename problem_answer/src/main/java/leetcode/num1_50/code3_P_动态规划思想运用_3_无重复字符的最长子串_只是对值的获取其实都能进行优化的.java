@@ -24,9 +24,9 @@ import java.util.Arrays;
  */
 
 //TODO 考虑到关键点,重复的位置
-public class code3_无重复字符的最长子串_只是对值的获取其实都能进行优化的 {
+public class code3_P_动态规划思想运用_3_无重复字符的最长子串_只是对值的获取其实都能进行优化的 {
     public static void main(String[] args) {
-        System.out.println(new code3_无重复字符的最长子串_只是对值的获取其实都能进行优化的().lengthOfLongestSubstring2(" "));
+        System.out.println(new code3_P_动态规划思想运用_3_无重复字符的最长子串_只是对值的获取其实都能进行优化的().lengthOfLongestSubstring2(" "));
     }
     /**
      * 简单暴力方法----
@@ -81,5 +81,46 @@ public class code3_无重复字符的最长子串_只是对值的获取其实都
             max = Math.max(max, i-flag);
         }
         return max;
+    }
+
+    /**
+     * 动态规划
+     * @param s
+     * @return
+     */
+    public int lengthOfLongestSubstring3(String s) {
+        int n = s.length(), ans = 0;
+        int[] index = new int[128]; // current index of character
+        // try to extend the range [i, j]
+        for (int j = 0, i = 0; j < n; j++) {
+            i = Math.max(index[s.charAt(j)], i);
+            ans = Math.max(ans, j - i + 1);
+            index[s.charAt(j)] = j + 1;
+        }
+        return ans;
+    }
+
+    /**
+     * 双指针
+     * @param s
+     * @return
+     */
+    public int lengthOfLongestSubstring4(String s) {
+        int[] map = new int[1000];
+        int length = 0;
+        int start = 0;
+        int end = 0;
+        char[] item = s.toCharArray();
+        while(end<item.length){
+            if(map[item[end]]==0){
+                map[item[end]]++;
+                end++;
+                length = Math.max(end-start,length);
+            }else{
+                map[item[start]]--;
+                start++;
+            }
+        }
+        return Math.max(end-start,length);
     }
 }
