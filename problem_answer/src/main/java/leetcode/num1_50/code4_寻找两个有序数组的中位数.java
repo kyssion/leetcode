@@ -23,6 +23,40 @@ package leetcode.num1_50;
 
 //TODO 有空再看看
 public class code4_寻找两个有序数组的中位数 {
+
+    /**
+     * 二分还能这么玩
+     * @param nums1
+     * @param nums2
+     * @return
+     */
+    public double findMedianSortedArrays5(int[] nums1, int[] nums2) {
+        int m = nums1.length;
+        int n = nums2.length;
+        int l = (m + n + 1) / 2;//奇数偶数一次性解决
+        int r = (m + n + 2) / 2;
+        return (findKth(nums1, nums2, 0, 0, l) + findKth(nums1, nums2, 0, 0, r)) / 2.0;
+    }
+
+    /** i: nums1起始位置 j: nums2起始位置 */
+    int findKth(int[] nums1, int[] nums2, int i, int j, int k) {
+        if (i >= nums1.length) return nums2[j + k - 1];
+        if (j >= nums2.length) return nums1[i + k - 1];
+
+        if (1 == k) {
+            return Math.min(nums1[i], nums2[j]);
+        }
+
+        int num1Mid = (i + k / 2 - 1 < nums1.length) ? nums1[i + k / 2 - 1] : Integer.MAX_VALUE;
+        int num2Mid = (j + k / 2 - 1 < nums2.length) ? nums2[j + k / 2 - 1] : Integer.MAX_VALUE;
+
+        if (num1Mid < num2Mid) {
+            return findKth(nums1, nums2, i + k / 2, j, k - k / 2);
+        } else {
+            return findKth(nums1, nums2, i, j + k / 2, k - k / 2);
+        }
+    }
+
     public static void main(String[] args) {
         System.out.println(new code4_寻找两个有序数组的中位数().findMedianSortedArrays(
                 new int[]{1}, new int[]{2, 3, 4, 5, 6}
@@ -140,7 +174,7 @@ public class code4_寻找两个有序数组的中位数 {
 
     /**
      * 解法三 双向逼近,左边最大值和右边最小值
-     *
+     * 这个算法不是太好但是也提供了一种思路 ,  使用叠加的方法来优化一些不必要的解
      * @param A
      * @param B
      * @return
