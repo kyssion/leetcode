@@ -7,9 +7,13 @@ import java.util.Comparator;
 //TODO 这道题真的很牛逼的
 
 /**
+ * 关注状态
  * 别想多了就是贪心放弃自己的想法回归本质
  */
 public class code11_盛最多水的容器 {
+
+
+
     /**
      * 普通方法 n^2
      *
@@ -80,6 +84,35 @@ public class code11_盛最多水的容器 {
                 right--;
             }
             left++;
+        }
+        return max;
+    }
+
+    /**
+     * 优化思路 -> 这一道题目非常经典 , 其实本质上还是找关键的地方
+     *
+     *
+     * @param height
+     * @return
+     */
+    public int maxArea4(int[] height) {
+        int left = 0;
+        int right = height.length-1;
+        int max = 0;
+        while (left<right){
+            if(height[left]>height[right]){
+                max = Math.max(height[right]*(right-left),max);
+                int maxRight = height[right];
+                while(right>left&&height[right]<=maxRight){
+                    right--;
+                }
+            }else{
+                max = Math.max(height[left]*(right-left),max);
+                int maxLeft = height[left];
+                while(left<right&&height[left]<=maxLeft){
+                    left++;
+                }
+            }
         }
         return max;
     }

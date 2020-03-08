@@ -21,7 +21,7 @@ import java.util.ArrayList;
 public class code5_回文子串 {
 
     public static void main(String[] args) {
-        System.out.println(new code5_回文子串().longestPalindrome3(""));
+        System.out.println(new code5_回文子串().longestPalindrome3("abccbssaassbzo"));
     }
 
     /**
@@ -31,53 +31,43 @@ public class code5_回文子串 {
      * @return
      */
     public String longestPalindrome(String s) {
-        char[] at = new char[s.length() * 2 + 1];
-        int[] length = new int[s.length() * 2 + 1];
-        for (int a = 0; a < s.length(); a++) {
-            at[a * 2] = '#';
-            at[2 * a + 1] = s.charAt(a);
+        if(s.length()==0){
+            return s;
         }
-        at[at.length - 1] = '#';
-        length[0] = 1;
-        int maxRight = 0;
+        char[] item = new char[s.length()*2+1];
+        int[] dp = new int[item.length];
+        //这里必须注意  ,  一定是# 先开始 ,  因为这种情况  a#a#c#a#d 首不处理算法就有问题
+        for (int a=0;a<s.length();a++){
+            item[a * 2] = '#';
+            item[2 * a + 1] = s.charAt(a);
+        }
+        item[item.length-1] = '#';
         int center = 0;
-        int index = 0;
-        for (int a = 0; a < at.length; a++) {
-            if (a < maxRight) {
-                length[a] = Math.min(maxRight - a, length[2 * center - a]);
-            } else {
-                length[a] = 1;
-            }
-            while (a - length[a] >= 0 && a + length[a] <= at.length - 1) {
-                if (at[a - length[a]] == at[a + length[a]]) {
-                    length[a]++;
-                    continue;
-                }
-                break;
-            }
-            if (a + length[a] > maxRight) {
+        for (int a=1;a<item.length;a++){
+            int rIndex = dp[center]+center;
+            if(a<=rIndex){
+                dp[a] =Math.min(dp[center*2-a],rIndex-a);//这里关键
+            }else{
                 center = a;
-                maxRight = a + length[a];
+                dp[a] = 0;
             }
-            index = length[index] < length[a] ? a : index;
-        }
-        return getString(index, length, at);
-    }
-
-    public String getString(int index, int[] length, char[] at) {
-        ArrayList<Character> arrayList = new ArrayList<>();
-        for (int start = index - length[index] + 1, end = index + length[index] - 1; start <= end; start++) {
-            if (at[start] != '#') {
-                arrayList.add(at[start]);
+            while(dp[a]<=a&&a+dp[a]<item.length&&item[a-dp[a]]==item[a+dp[a]]){
+                dp[a]++;
+            }
+            dp[a]--;
+            if(a+dp[a]>=rIndex){
+                center=a;
             }
         }
-        char[] c = new char[arrayList.size()];
-        for (int a = 0; a < arrayList.size(); a++) {
-            c[a] = arrayList.get(a);
-        }
-        return new String(c);
-    }
 
+        int maxCenter = 0;
+        for (int a=0;a<dp.length;a++){
+            if(dp[a]>dp[maxCenter]){
+                maxCenter=a;
+            }
+        }
+        return new String(item,maxCenter-dp[maxCenter],dp[maxCenter]*2+1).replaceAll("#","");
+    }
     /**
      * 我之前的奇葩写法,不知道为啥是对的
      *
@@ -113,7 +103,7 @@ public class code5_回文子串 {
             }
             index = length[index] < length[a] ? a : index;
         }
-        return getString(index, length, at);
+        return  new String(at,index-length[index]+1,index-length[index]-1).replaceAll("#","");
     }
 
     /**
