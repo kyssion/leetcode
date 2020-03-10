@@ -26,7 +26,7 @@ import java.util.*;
  * 6. 二分
  */
 
-//TODO 重要的是方法3 很基本的On2 复杂度
+//TODO 重要的是方法3 很基本的On2 复杂度 其实本质上是使用位置来做去重
 public class code15_三数之和 {
     public static void main(String[] args) {
         System.out.println(new code15_三数之和().threeSum(new int[]{
@@ -69,6 +69,46 @@ public class code15_三数之和 {
     }
 
     /**
+     * Map 方法注意写错了 , 这里关注的是值 ,
+     * 下面哪种方法关注的是位置
+     * @param nums
+     * @return
+     */
+    public List<List<Integer>> threeSum6(int[] nums) {
+        Arrays.sort(nums);
+        Set<Integer> set= new HashSet<>();
+        for (int a=0;a<nums.length;a++){
+            set.add(nums[a]);
+        }
+        List<List<Integer>> ans = new ArrayList<>();
+        for (int a=0;a<nums.length;){
+            for (int b=a+1;b<nums.length;){
+                int need = -nums[a] - nums[b];
+                if(set.contains(need)){
+                    List<Integer> list = new ArrayList<>();
+                    list.add(nums[a]);
+                    list.add(b);
+                    list.add(need);
+                    ans.add(list);
+                }
+                set.remove(nums[b]);
+                b++;
+                while(b<nums.length&&nums[b]==nums[b-1]){
+                    b++;
+                }
+            }
+            a++;
+            while(a<nums.length&&nums[a]==nums[a-1]){
+                a++;
+            }
+            set.clear();
+            for(int b = a;b<nums.length;b++){
+                set.add(nums[b]);
+            }
+        }
+        return ans;
+    }
+    /**
      * 通过这种方法优化到了n^2 复杂度
      *
      * @param nums
@@ -96,7 +136,7 @@ public class code15_三数之和 {
                     List<Integer> item = new ArrayList<>();
                     item.add(nums[a]);
                     item.add(nums[b]);
-                    item.add(0 - nums[a] - nums[b]);
+                    item.add(-nums[a] - nums[b]);
                     lists.add(item);
                 }
             }

@@ -76,4 +76,47 @@ public class code22_括号生成 {
             getAns(ans, n, left, right + 1, item, length + 1);
         }
     }
+
+    public List<String> generateParenthesis3(int n) {
+        List<String> ans = new ArrayList<>();
+        char[] item = new char[n*2];
+        getAns2(n,n,ans,item,0);
+        return ans;
+    }
+
+    // 更好的递归写法
+    private void getAns(int left, int right,int all, List<String> ans,char[] item, int length) {
+        if(left==right&&left==all){
+            ans.add(new String(item));
+            return;
+        }
+        if(left<all){
+            item[length] = '(';
+            getAns(left+1,right,all,ans,item,length+1);
+        }
+        if(left>right){
+            item[length] = ')';
+            getAns(left,right+1,all,ans,item,length+1);
+        }
+    }
+
+    //TODO 注意余额的问题
+    private void getAns2(int left ,int right , List<String> ans,char[] item,int length){
+        if(left==right&&right==0){
+            ans.add(new String(item));
+            return;
+        }
+        //用了 余额有意思
+        if(left>right){
+            return;
+        }
+        if(left>0){
+            item[length]= '(';
+            getAns2(left-1,right,ans,item,length+1);
+        }
+        if(right>0){
+            item[length] = ')';
+            getAns2(left,right-1,ans,item,length+1);
+        }
+    }
 }
