@@ -6,7 +6,29 @@ import java.util.*;
 
 public class leetcode {
 
+    List<Integer> list = new ArrayList<>();
+
     public static void main(String[] args) {
+
+    }
+    class TestThread extends Thread{
+
+        List<Integer> list;
+
+        public TestThread(List<Integer> lits){
+            this.list = list;
+        }
+
+        @Override
+        public void run() {
+            int a = 0;
+            while(true){
+                list.add(a);
+            }
+        }
+    }
+
+    public static void main2(String[] args) {
         System.out.println(new leetcode().generateParenthesis(6));
     }
 
