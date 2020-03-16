@@ -12,9 +12,6 @@ import java.util.Comparator;
  */
 public class code11_盛最多水的容器 {
 
-
-
-
     /**
      * 普通方法 n^2
      *

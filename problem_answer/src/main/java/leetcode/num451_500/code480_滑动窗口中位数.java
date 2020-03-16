@@ -35,6 +35,7 @@ public class code480_滑动窗口中位数 {
                         right.remove((double)nums[start-1]);
                     }
                 }
+
                 left.add((double) nums[a]);
                 if(left.size()>right.size()+1){
                     right.add(left.poll());

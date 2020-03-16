@@ -8,21 +8,30 @@ import java.util.Map;
 import java.util.Set;
 
 public class leetcode {
-    public int lengthOfLongestSubstring(String s) {
-        int[] map = new int[1000];
-        int length = 0;
-        int start = 0;
-        int end = 0;
-        char[] item = s.toCharArray();
-        while(end<item.length){
-            if(map[item[end]]==0){
-                map[item[end]]++;
-                end++;
-                length = Math.max(end-start,length);
-            }else{
-                map[item[start]]--;
-                start++;
-            }
+
+    public static void main(String[] args) {
+        System.out.println(new leetcode().findMedianSortedArrays(
+                new int[]{1},new int[]{2,4,6,8,10}
+        ));
+    }
+
+    public double findMedianSortedArrays(int[] nums1, int[] nums2) {
+        int length = nums1.length+nums2.length;
+        if(length%2!=0){
+            return findItem(nums1,nums2,0,0, length/2+1);
+        }else{
+            return (findItem(nums1,nums2,0,0,length/2)+findItem(nums1,nums2,0,0,length/2+1))/2;
+        }
+    }
+    private double findItem(int[] nums1, int[] nums2, int i1, int i2, int length) {
+       if(i2>=nums2.length){
+           return nums1[i1+length-1];
+       }
+       if(i1>=nums1.length){
+           return nums2[i2+length-1];
+       }
+        if(length==1){
+            return Math.min(nums1[i1],nums2[i2]);
         }
         return Math.max(end-start,length);
     }
