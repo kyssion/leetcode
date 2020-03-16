@@ -25,36 +25,36 @@ package leetcode.num1_50;
 public class code4_P_特殊点运用_寻找两个有序数组的中位数 {
 
     /**
-     * 二分还能这么玩
+     * 二分还能这么玩 使用递归拆分方法
      * @param nums1
      * @param nums2
      * @return
      */
     public double findMedianSortedArrays5(int[] nums1, int[] nums2) {
-        int m = nums1.length;
-        int n = nums2.length;
-        int l = (m + n + 1) / 2;//奇数偶数一次性解决
-        int r = (m + n + 2) / 2;
-        return (findKth(nums1, nums2, 0, 0, l) + findKth(nums1, nums2, 0, 0, r)) / 2.0;
+        int length = nums1.length+nums2.length;
+        if(length%2!=0){
+            return findItem(nums1,nums2,0,0, length/2+1);
+        }else{
+            return (findItem(nums1,nums2,0,0,length/2)+findItem(nums1,nums2,0,0,length/2+1))/2;
+        }
     }
-
-    /** i: nums1起始位置 j: nums2起始位置 */
-    int findKth(int[] nums1, int[] nums2, int i, int j, int k) {
-        if (i >= nums1.length) return nums2[j + k - 1];
-        if (j >= nums2.length) return nums1[i + k - 1];
-
-        if (1 == k) {
-            return Math.min(nums1[i], nums2[j]);
+    private double findItem(int[] nums1, int[] nums2, int i1, int i2, int length) {
+        if(i2>=nums2.length){
+            return nums1[i1+length-1];
         }
-
-        int num1Mid = (i + k / 2 - 1 < nums1.length) ? nums1[i + k / 2 - 1] : Integer.MAX_VALUE;
-        int num2Mid = (j + k / 2 - 1 < nums2.length) ? nums2[j + k / 2 - 1] : Integer.MAX_VALUE;
-
-        if (num1Mid < num2Mid) {
-            return findKth(nums1, nums2, i + k / 2, j, k - k / 2);
-        } else {
-            return findKth(nums1, nums2, i, j + k / 2, k - k / 2);
+        if(i1>=nums1.length){
+            return nums2[i2+length-1];
         }
+        if(length==1){
+            return Math.min(nums1[i1],nums2[i2]);
+        }
+        int p = length/2;
+        int k = length-p;
+        int nums1End = i1+p-1>=nums1.length?nums1.length-1:i1+p-1;
+        int nums2End = i2+k-1>=nums2.length?nums2.length-1:i2+k-1;
+        return nums1[nums1End]>nums2[nums2End]?
+                findItem(nums1,nums2,i1,nums2End+1,length-(nums2End-i2+1)):
+                findItem(nums1,nums2,nums1End+1,i2,length-(nums1End-i1+1));
     }
 
     public static void main(String[] args) {
