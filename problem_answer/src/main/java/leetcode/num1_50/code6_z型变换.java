@@ -89,4 +89,44 @@ public class code6_z型变换 {
         }
         return new String(ca);
     }
+
+    public String convert3(String s, int numRows) {
+        if(numRows==1){
+            return s;
+        }
+        char[] item = s.toCharArray();
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append(getStartEndString(item,0,numRows));
+        for (int a=1;a<numRows-1;a++){
+            stringBuilder.append(getMiddleString(item,a,numRows));
+        }
+        stringBuilder.append(getStartEndString(item,numRows-1,numRows));
+        return stringBuilder.toString();
+    }
+
+    public String getMiddleString(char[] item,int rot,int allLength){
+        StringBuilder stringBuilder = new StringBuilder();
+        int p = 0;
+        int down = (allLength-1-rot)*2;
+        int up = (rot)*2;
+        while(rot<item.length){
+            stringBuilder.append(item[rot]);
+            if(p%2==0){
+                rot=rot+down;
+            }else{
+                rot=rot+up;
+            }
+            p++;
+        }
+        return stringBuilder.toString();
+    }
+    public String getStartEndString(char[] item,int start,int length){
+        StringBuilder stringBuilder = new StringBuilder();
+        int next = length*2-2;
+        while(start<item.length){
+            stringBuilder.append(item[start]);
+            start+=next;
+        }
+        return stringBuilder.toString();
+    }
 }
