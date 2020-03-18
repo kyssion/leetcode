@@ -6,10 +6,10 @@ import java.util.*;
  * 思路1 . -> 使用前项和配合优先队列解决 -> 优先队列出满足条件的
  * 思路2 . ->
  */
-public class code862和至少为K的最短子数组 {
+public class code862_和至少为K的最短子数组 {
 
     public static void main(String[] args) {
-        System.out.println(new code862和至少为K的最短子数组().shortestSubarray(
+        System.out.println(new code862_和至少为K的最短子数组().shortestSubarray(
                 new int[]{
                        -2,-1,2,-1,2,-1,1
                 }, 3
