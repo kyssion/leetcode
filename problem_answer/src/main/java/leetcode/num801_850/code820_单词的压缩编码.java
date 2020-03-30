@@ -15,8 +15,9 @@ public class code820_单词的压缩编码 {
             for (int i = 0; i < words.length; ++i) {
                 String word = words[i];
                 TrieNode cur = trie;
-                for (int j = word.length() - 1; j >= 0; --j)
+                for (int j = word.length() - 1; j >= 0; --j) {
                     cur = cur.get(word.charAt(j));
+                }
                 nodes.put(cur, i);
             }
 
