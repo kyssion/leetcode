@@ -4,6 +4,56 @@ package leetcode.num251_300;
  * 这道题看不懂
  */
 public class code289_生命游戏_看不懂题 {
+
+    class Solution {
+
+        int x=0;
+        int y = 0;
+
+        public void gameOfLife(int[][] board) {
+            if(x>=board.length){
+                return;
+            }
+            if(y>=board[x].length){
+                x++;
+                y=0;
+                gameOfLife(board);
+            }else{
+                boolean can = isLive(board);
+                int a = x;
+                int b = y;
+                y++;
+                gameOfLife(board);
+                board[a][b] = can?1:0;
+            }
+        }
+
+        private boolean isLive(int[][] board) {
+            int all =  isAlive(x + 1, y, board) +
+                    isAlive(x + 1, y + 1, board) +
+                    isAlive(x + 1, y - 1, board) +
+                    isAlive(x - 1, y, board) +
+                    isAlive(x - 1, y + 1, board) +
+                    isAlive(x - 1, y - 1, board) +
+                    isAlive(x, y + 1, board) +
+                    isAlive(x, y - 1, board);
+            if(board[x][y]==0&&all==3||board[x][y]==1&&(all==2||all==3)){
+                return true;
+            }else{
+                return false;
+            }
+        }
+
+        /*
+         * 返回board[y][x]是否存活，越界返回0，视为死亡
+         * */
+        private int isAlive(int x, int y, int[][] board) {
+            if (x < 0 || x >= board.length) return 0;
+            if (y < 0 || y >= board[x].length) return 0;
+            return board[y][x];
+        }
+    }
+
     int x = 0;
     int y = 0;
     private int xlength = 0;
