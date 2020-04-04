@@ -1,5 +1,7 @@
 package leetcode.num1_50;
 
+import java.util.Stack;
+
 public class code42_接雨水 {
     public static void main(String[] args) {
         System.out.println(new code42_接雨水().trap3(
@@ -83,10 +85,7 @@ public class code42_接雨水 {
         return sum;
     }
 
-    //TODO 这个就是一个经验性的动态规划优化方法了
-    // 动态规划思路 ： 当前列需要加的水 = min（maxLeftHeigh，maxRightHeigh）-Height（now）
-    // 使用双向指针 ->原因 如果右面节点大于左边的最大值小于右侧那么最小值必定是右侧
-    // 其实还是找关键点
+    //TODO 方法3 优化版
     public int trap3(int[] height) {
         if (height.length == 0) {
             return 0;
@@ -98,14 +97,14 @@ public class code42_接雨水 {
         int ans = 0;
         while (left < right) {
             if (height[left] < height[right]) {
-                if (height[left] >= maxLeft) {
+                if (height[left] > maxLeft) {
                     maxLeft = height[left];
                 } else {
                     ans+=maxLeft-height[left];
                 }
                 left++;
             } else {
-                if(height[right]>=maxRight){
+                if(height[right]>maxRight){
                     maxRight=height[right];
                 }else{
                     ans+=maxRight-height[right];
@@ -114,5 +113,31 @@ public class code42_接雨水 {
             }
         }
         return ans;
+    }
+
+    /**
+     * 栈做法
+     * @param height
+     * @return
+     */
+    public int trap4(int[] height) {
+        int ret = 0 ;
+        Stack<Integer> st = new Stack<>();
+        int n = height.length ;
+        for (int i = 0 ; i < n ; ++i) {
+            if (st.isEmpty()) {
+                st.push(i);
+            } else {
+                while (!st.isEmpty() && height[i] >= height[st.peek()]) {
+                    int bottom = height[st.pop()];
+                    if (!st.isEmpty()) {
+                        int len = i - st.peek() - 1;
+                        ret += len * (Math.min(height[st.peek()], height[i]) - bottom) ;
+                    }
+                }
+                st.push(i);
+            }
+        }
+        return ret;
     }
 }
