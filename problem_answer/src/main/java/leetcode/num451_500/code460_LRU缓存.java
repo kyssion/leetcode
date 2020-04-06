@@ -12,7 +12,7 @@ public class code460_LRU缓存 {
 
     class LFUCache {
         Map<Integer,Integer> itemMap = new HashMap<>();
-        Map<Integer,Integer> itemSpeed =
+        Map<Integer,Integer> itemSpeed = new HashMap<>();
         Map<Integer, LinkedList<Integer>> speedList = new HashMap<>();
         int nowLength = 0;
         int maxLength = 0;
@@ -30,6 +30,4 @@ public class code460_LRU缓存 {
 
         }
     }
-
-
 }
