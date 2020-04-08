@@ -5,7 +5,6 @@ public class 面试题13_机器人的运动范围 {
     public static void main(String[] args) {
         int m = 20;
         int n = 15;
-        System.out.println(new 面试题13_机器人的运动范围().movingCount(16,8,4));
         int[][] iii = new 面试题13_机器人的运动范围().test(m,n,9);
         for (int a=0;a<m;a++){
             for(int b=0;b<n;b++){
@@ -73,5 +72,9 @@ public class 面试题13_机器人的运动范围 {
             visited[i][j] = true;
             return 1 + dfs(i + 1, j, (i + 1) % 10 != 0 ? si + 1 : si - 8, sj) + dfs(i, j + 1, si, (j + 1) % 10 != 0 ? sj + 1 : sj - 8);
         }
+    }
+
+    public int getAns(int a){
+        return a>=10?a/10+a%10:a;
     }
 }
