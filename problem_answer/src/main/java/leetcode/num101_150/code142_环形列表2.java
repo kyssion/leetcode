@@ -75,4 +75,11 @@ public class code142_环形列表2 {
         }
         return null;
     }
+
+    /**
+     * 还有第三种方法 , 数学证明 - > 没有图像找规律方便
+     */
+    public ListNode detectCycle3(ListNode head){
+        return null;
+    }
 }
