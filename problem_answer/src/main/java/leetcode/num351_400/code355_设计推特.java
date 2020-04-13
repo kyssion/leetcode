@@ -1,77 +1,85 @@
 package leetcode.num351_400;
 
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class code355_设计推特 {
     class Twitter {
-
-        class Item {
-            Item before;
-            Item next;
-            int tweetId;
-            int times;
+        class Tweet{
+            int id;
+            int time=0;
+            Tweet next;
+            public Tweet(int id, int time){
+                this.id=id;
+                this.time=time;
+                next=null;
+            }
         }
-
-        int time;
-        int maxLength;
-        int nowLength;
-
-        //x用户发送了那些推文
-        private Map<Integer,Item> map = new HashMap<>();
-
-        //x用户关注了那些人
-        private Map<Integer,Integer> useLookUp = new HashMap<>();
-
-        //x用户的推文列表
-        private Map<Integer,Item> twList = new HashMap<>()
-
-        Item showList = new Item();
-
         /** Initialize your data structure here. */
+        HashMap<Integer, Tweet> map;
+        HashMap<Integer, HashSet<Integer>> followees;
+        int timeStamp;
         public Twitter() {
-            time = 0;
-            maxLength = 10;
-            nowLength = 0;
+            map=new HashMap<Integer, Tweet>();
+            followees=new HashMap<Integer, HashSet<Integer>>();
+            timeStamp=0;
         }
 
         /** Compose a new tweet. */
         public void postTweet(int userId, int tweetId) {
-            Item start = map.computeIfAbsent(userId,k->new Item());
-            Item nowItem = new Item();
-            nowItem.before = start;
-            nowItem.next = start.next;
-            if(nowItem.next!=null){
-                nowItem.next.before = nowItem;
-            }
-            nowItem.times = time++;
-            nowItem.tweetId = tweetId;
+            Tweet temp=new Tweet(tweetId, timeStamp++);
+            Tweet head=map.get(userId);
+            temp.next=head;
+            head=temp;
+            map.put(userId, head);
         }
 
         /** Retrieve the 10 most recent tweet ids in the user's news feed. Each item in the news feed must be posted by users who the user followed or by the user herself. Tweets must be ordered from most recent to least recent. */
         public List<Integer> getNewsFeed(int userId) {
-
+            List<Integer> res=new ArrayList<Integer>();
+            List<Tweet> tweets=new ArrayList<Tweet>();
+            if(map.containsKey(userId)) tweets.add(map.get(userId));
+            HashSet<Integer> followeeIds=followees.get(userId);
+            if(followeeIds!=null){
+                for(Integer followeeId: followeeIds){
+                    if(map.containsKey(followeeId))
+                        tweets.add(map.get(followeeId));
+                }
+            }
+            for(int i=0; i<10; i++){
+                int max_index=-1;
+                int max=Integer.MIN_VALUE;
+                for(int j=0; j<tweets.size(); j++){
+                    Tweet temp=tweets.get(j);
+                    if(temp==null) continue;
+                    if(temp.time>max){
+                        max=temp.time;
+                        max_index=j;
+                    }
+                }
+                if(max_index>=0){
+                    res.add(tweets.get(max_index).id);
+                    tweets.set(max_index, tweets.get(max_index).next);
+                }
+            }
+            return res;
         }
 
         /** Follower follows a followee. If the operation is invalid, it should be a no-op. */
         public void follow(int followerId, int followeeId) {
-
+            if(followerId==followeeId) return;
+            HashSet<Integer> followeeIds=followees.get(followerId);
+            if(followeeIds==null){
+                followeeIds=new HashSet<Integer>();
+                followees.put(followerId, followeeIds);
+            }
+            followeeIds.add(followeeId);
         }
 
         /** Follower unfollows a followee. If the operation is invalid, it should be a no-op. */
         public void unfollow(int followerId, int followeeId) {
-
+            HashSet<Integer> followeeIds=followees.get(followerId);
+            if(followeeIds==null) return;
+            followeeIds.remove(followeeId);
         }
     }
-
-/**
- * Your Twitter object will be instantiated and called as such:
- * Twitter obj = new Twitter();
- * obj.postTweet(userId,tweetId);
- * List<Integer> param_2 = obj.getNewsFeed(userId);
- * obj.follow(followerId,followeeId);
- * obj.unfollow(followerId,followeeId);
- */
 }
