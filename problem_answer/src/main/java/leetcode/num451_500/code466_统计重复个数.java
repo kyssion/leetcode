@@ -6,7 +6,7 @@ public class code466_统计重复个数 {
 
     public static void main(String[] args) {
         System.out.println(new code466_统计重复个数().getMaxRepetitions(
-                "abcd",4,"dcba",1
+                "aa",6,"aaa",1
         ));
     }
 
@@ -20,30 +20,43 @@ public class code466_统计重复个数 {
      * @return
      */
     public int getMaxRepetitions(String s1, int n1, String s2, int n2) {
-        int[][] cycleFind = new int[s1.length()+1][s2.length()];
-        int cycleNum = 1;
-        int index1 = 0;
+        int[][] cycleFind = new int[s2.length()+1][s2.length()];
+        int[] clun = new int[s2.length()+2];
+        int index1= 0;
         int index2 = 0;
+        int s1Cycle = 1;
+        int s2Cycle = 0;
         int cycleStart = 0;
-        int cycleEnd = 1;
-        while(cycleNum<=s1.length()){
-            while(index1<s1.length()&&index2<s2.length()){
-                if(s1.charAt(index1)==s2.charAt(index2)){
-                    if(cycleFind[cycleNum][index2]==0){
-                        cycleFind[cycleNum][index2] = cycleNum;
-                    }else{
-                        cycleStart = cycleFind[cycleNum][index2];
-                        cycleEnd = cycleNum;
-                    }
-                    index2++;
-                }
-                index1++;
-            }
-
+        int cycleEnd = 0;
+        while(true){
             if(index1>=s1.length()){
-                cycleNum++;
-                cycleEnd = cycleNum;
+                s1Cycle++;
+                index1=0;
             }
+            if(index2>=s2.length()){
+                index2 = 0;
+            }
+            clun[s1Cycle] = s2Cycle;
+            if(s1.charAt(index1)==s2.charAt(index2)){
+                if(index2==s2.length()-1){
+                    clun[s1Cycle] = ++s2Cycle;
+                }
+                if(cycleFind[index1][index2]==0){
+                    cycleFind[index1][index2] = s1Cycle;
+                }else{
+                    cycleStart = cycleFind[index1][index2];
+                    cycleEnd = s1Cycle;
+                    break;
+                }
+                index2++;
+            }
+            index1++;
         }
+        int sheng = n1-cycleStart+1;
+        int cyc = sheng/(cycleEnd-cycleStart);
+        int cycUp=clun[cycleEnd]-clun[cycleStart];
+        int hasOther = sheng%(cycleEnd-cycleStart);
+        int all = clun[cycleStart-1]+cycUp*cyc+(clun[cycleStart+hasOther-1]-clun[cycleStart]);
+        return all/n2;
     }
 }
