@@ -1,12 +1,20 @@
 package leetcode.num451_500;
 
-import leetcode.num1100_1150.code1103_分糖果2;
 
 public class code466_统计重复个数 {
 
     public static void main(String[] args) {
+//        System.out.println(new code466_统计重复个数().getMaxRepetitions(
+//                "acb",4,"ab",2
+//        ));
+//        System.out.println(new code466_统计重复个数().getMaxRepetitions(
+//                "aaa",4,"aa",2
+//        ));
+//        System.out.println(new code466_统计重复个数().getMaxRepetitions(
+//                "aa",6,"aaa",2
+//        ));
         System.out.println(new code466_统计重复个数().getMaxRepetitions(
-                "aa",6,"aaa",1
+                "abcd",4,"dcba",1
         ));
     }
 
@@ -28,6 +36,7 @@ public class code466_统计重复个数 {
         int s2Cycle = 0;
         int cycleStart = 0;
         int cycleEnd = 0;
+        boolean nextUp = false;
         while(true){
             if(index1>=s1.length()){
                 s1Cycle++;
@@ -54,9 +63,9 @@ public class code466_统计重复个数 {
         }
         int sheng = n1-cycleStart+1;
         int cyc = sheng/(cycleEnd-cycleStart);
-        int cycUp=clun[cycleEnd]-clun[cycleStart];
+        int cycUp=clun[cycleEnd-1]-clun[cycleStart-1];
         int hasOther = sheng%(cycleEnd-cycleStart);
-        int all = clun[cycleStart-1]+cycUp*cyc+(clun[cycleStart+hasOther-1]-clun[cycleStart]);
+        int all = clun[cycleStart-1]+cycUp*cyc+(clun[cycleStart+hasOther-1]-clun[cycleStart-1]);
         return all/n2;
     }
 }
