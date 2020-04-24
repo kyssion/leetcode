@@ -20,7 +20,7 @@ public class leetcode {
         find(root.right,i+1);
 
     }
-    public List<Integer> rightSideView(TreeNode root) {
+    public List<Integer> rightSideView2(TreeNode root) {
         List<Integer> ans = new ArrayList<>();
         find(root,0,ans);
         return ans;
