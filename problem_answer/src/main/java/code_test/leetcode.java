@@ -35,5 +35,28 @@ public class leetcode {
         }
         find(root.right,i+1,ans);
         find(root.left,i+1,ans);
+
+
+        String name = new String();
+    }
+
+    public void   test(int[] item, int  start,int end){
+        if(start<end){
+            return ;
+        }
+        int middle = (start+end)>>1;
+        while(start<end){
+            while(start<end){
+                start++;
+            }
+            while(start<end){
+                end--;
+            }
+            start++;
+            end--;
+        }
+        test(item,start, middle-1);
+        test(item,middle+1,end);
+        return;
     }
 }
