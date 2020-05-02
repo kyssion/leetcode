@@ -6,10 +6,24 @@ import java.util.List;
 public class leetcode {
 
     public static void main(String[] args) {
-        List<String> ans = new leetcode().generateParenthesis(3);
-        System.out.println();
+        System.out.println(new leetcode().lengthOfLongestSubstring("abba"));
     }
 
+    public int lengthOfLongestSubstring(String s) {
+        int[] map = new int[1024];
+        char[] item = s.toCharArray();
+        int length =0,start=0;
+        for (int a=0;a<item.length;a++){
+            if(map[item[a]]!=0){
+                start = Math.max(start,map[item[a]]);
+            }
+            length = Math.max(a-start+1,length);
+            map[item[a]] = a+1;
+        }
+        return length;
+    }
+    class Solution {
+    }
     public List<String> generateParenthesis(int n) {
         char[] item = new char[n*2];
         List<String> ans = new ArrayList<>();
