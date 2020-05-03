@@ -19,37 +19,33 @@ public class code33_搜索旋转排序数组 {
         if(nums.length==0){
             return -1;
         }
-        return find(nums,0,nums.length-1,target);
+        return findItem(nums,0,nums.length-1,target);
     }
 
-    public int find(int[] nums, int left, int right, int target) {
-        int midle = (left + right) / 2;
-        if (nums[midle] == target) {
-            return midle;
+    private int findItem(int[] nums, int start, int end, int target) {
+        if(start==end){
+            return  nums[start]==target?start:-1;
         }
-        if (left > right) {
-            return -1;
+        int middle = (start+end)>>1;
+        if(target==nums[middle]){
+            return middle;
         }
-        if (nums[midle] < target) {
-            if (nums[midle] < nums[right]) {//截断线在中点的左侧
-                int a = find(nums, midle + 1, right, target);
-                if (a == -1) {
-                    a = find(nums, left, midle - 1, target);
+        // 中点在后面
+        if(nums[middle]>=nums[start]){
+            if(nums[middle]>target){
+                int index = findItem(nums,start,middle,target);
+                if(index!=-1){
+                    return index;
                 }
-                return a;
-            } else {//截断线在中点的右侧
-                return find(nums, midle + 1, right, target);
             }
-        } else {
-            if (nums[midle] < nums[right]) {//截断线在中点的左侧
-                return find(nums, left, midle - 1, target);
-            } else {//截断线在中点的右侧
-                int a = find(nums, left, midle - 1, target);
-                if (a == -1) {
-                    a = find(nums, midle + 1, right, target);
+            return findItem(nums,middle+1,end,target);
+        }else{
+            if(nums[middle]<target){
+                int index = findItem(nums,middle+1,end,target);
+                if(index!=-1){
+                    return index;
                 }
-                return a;
-            }
+            } return findItem(nums,start,middle,target);
         }
     }
 }

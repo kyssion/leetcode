@@ -1,39 +1,42 @@
 package code_test;
 
-import leetcode.util.TreeNode;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class leetcode {
-    public List<Integer> rightSideView(TreeNode root) {
-        List<Integer> ans = new ArrayList<>();
-        find(root,1);
-        return ans;
+    public int search(int[] nums, int target) {
+        if(nums.length==0){
+            return -1;
+        }
+        return findItem(nums,0,nums.length-1,target);
     }
 
-    private void find(TreeNode root, int i) {
-        if(root==null){
-            return;
+    private int findItem(int[] nums, int start, int end, int target) {
+        if(start==end){
+            if(target==nums[start]){
+                return start;
+            }
+            return  -1;
         }
-        find(root.left,i+1);
-        find(root.right,i+1);
+        int middle = (start+end)>>1;
+        if(target==nums[middle]){
+            return middle;
+        }
+        // 中点在后面
+        if(nums[middle]>=nums[start]){
+            if(nums[middle]>target){
+                int index = findItem(nums,start,middle,target);
+                if(index!=-1){
+                    return index;
+                }
+            }
+            return findItem(nums,middle+1,end,target);
+        }else{
+            if(nums[middle]<target){
+                int index = findItem(nums,middle+1,end,target);
+                if(index!=-1){
+                    return index;
+                }
+            } return findItem(nums,start,middle,target);
+        }
+    }
 
-    }
-    public List<Integer> rightSideView2(TreeNode root) {
-        List<Integer> ans = new ArrayList<>();
-        find(root,0,ans);
-        return ans;
-    }
-
-    private void find(TreeNode root, int i, List<Integer> ans) {
-        if(root==null){
-            return;
-        }
-        if(i>=ans.size()){
-            ans.add(root.val);
-        }
-        find(root.right,i+1,ans);
-        find(root.left,i+1,ans);
-    }
 }
