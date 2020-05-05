@@ -5,7 +5,7 @@ public class code456_132模式 {
     public static void main(String[] args) {
         System.out.println(new code456_132模式().find132pattern(
                 new int[]{
-                        3,5,0,3,4
+                        -2,1,2,-2,1,2
                 }
         ));
     }
@@ -21,7 +21,7 @@ public class code456_132模式 {
             if(nums[a]>min[l-1]&&nums[a]<max[l-1]){
                 return true;
             }
-            if(nums[a]<min[l-1]){
+            if(nums[a]<=min[l-1]){
                 max[l] = nums[a];
                 min[l] = nums[a];
                 l++;
