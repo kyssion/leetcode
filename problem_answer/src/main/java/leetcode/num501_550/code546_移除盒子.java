@@ -13,14 +13,6 @@ public class code546_移除盒子 {
     /**
      * k = 0-num
      */
-    int[][] dp;
-
-    public int removeBoxes(int[] boxes) {
-        dp = new int[boxes.length][boxes.length];
-        int ans = find(boxes, 0, boxes.length - 1, -1, 0);
-        return ans;
-    }
-
 
     int[][] dp;
     public int removeBoxes(int[] boxes) {
