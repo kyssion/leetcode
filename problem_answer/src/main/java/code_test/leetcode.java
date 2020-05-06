@@ -21,4 +21,7 @@ public class leetcode {
         return (root.left==null||root.left.val<root.val)&&
                 (root.right==null||root.right.val>root.val)&&isValidBst(root.left,min,root.val)&&isValidBst(root.right,root.val,max);
     }
+    public int mincostTickets(int[] days, int[] costs) {
+        return 0;
+    }
 }
