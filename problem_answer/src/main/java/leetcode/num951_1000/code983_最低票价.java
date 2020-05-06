@@ -9,9 +9,9 @@ public class code983_最低票价 {
 
     public static void main(String[] args) {
         System.out.println(new code983_最低票价().mincostTickets(
-                new int[]{
+                new int[] {
                         1,4,6,7,8,20
-                }, new int[]{
+                }, new int[] {
                         15,7,2
                 }
         ));
