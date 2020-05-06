@@ -10,7 +10,6 @@ public class code765_拆散情侣 {
                 }
         ));
     }
-
     /**
      * 这个其实是一种树型结合的思考方法 ->
      * k 组相互不满足的数据最少需要k-1步才能复原
@@ -22,6 +21,8 @@ public class code765_拆散情侣 {
     public int minSwapsCouples(int[] row){
         return row.length;
     }
+
+
 
     /**
      * 思路有点问题 ， 其实很接近问题的答案了 ， 这种组合 ACDB很神奇一步就解决了 ， 其实这个只是一个小前提
