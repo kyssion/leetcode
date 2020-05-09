@@ -14,20 +14,15 @@ public class code1024_视频拼接 {
 
     //贪心算法
     public int videoStitching(int[][] clips, int T){
-        Arrays.sort(clips, Comparator.comparingInt(i -> i[0]));
-        int speed = 1,before = 0,now=0;
-        for (int a=1;a<clips.length;a++){
-            if(clips[now][1]>=T){
-                break;
-            }
-            if(clips[a][0]>=clips[before][1]){
-                speed++;before = now;now = a;
-            }else{
-                if(clips[a][1]>clips[now][1]){
-                    now=a;
-                }
-            }
+        Arrays.sort(clips, (i,j)->i[0]!=j[0]?i[0]-j[0]:j[1]-i[1]);
+        if(clips[0][0]!=0){
+            return -1;
         }
-        return before!=now?speed+1:speed;
+        int start = 1,before = 0;
+        int speed = 1;
+        while(start<clips.length&&clips[start][1]<T){
+
+        }
+        return -1;
     }
 }
