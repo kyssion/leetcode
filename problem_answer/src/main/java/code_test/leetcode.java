@@ -3,6 +3,9 @@ package code_test;
 
 import leetcode.util.TreeNode;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class leetcode {
     public boolean isValidBST(TreeNode root) {
         if(root==null){
@@ -23,5 +26,40 @@ public class leetcode {
     }
     public int mincostTickets(int[] days, int[] costs) {
         return 0;
+    }
+
+
+    public static void main(String[] args) {
+        System.out.println(new leetcode().majorityElement(
+                new int[]{
+                        1,1,1,2,2,2,3,3,3,3
+                }
+        ));
+    }
+
+    public List<Integer> majorityElement(int[] nums) {
+        List<Integer> ansList = new ArrayList<>();
+        if(nums.length==0){
+            return ansList;
+        }
+        if(nums.length==1){
+            ansList.add(nums[0]);
+            return ansList;
+        }
+        int[] ans = new int[2];
+        int[] speed = new int[2];
+        for (int a=0;a<nums.length;a++){
+            if(speed[0]==0){
+                ans[0] = nums[a];
+                speed[0] = 2;
+                continue;
+            }
+            if(ans[0]!=nums[a]){
+                speed[0]--;
+            }else{
+                speed[0]+=2;
+            }
+        }
+        return ansList;
     }
 }
