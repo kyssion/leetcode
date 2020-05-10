@@ -24,7 +24,7 @@ public class code202_快乐数 {
 
     /**
      * 方法2 因为知道了是会产生循环节的原因，我们只需要通过使用 1 2 进步法就可以处理循环节的问题了
-     * @param n
+     * @param n 58
      * @return
      */
     private int calc(int n){

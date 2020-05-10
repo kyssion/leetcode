@@ -1,42 +1,27 @@
 package code_test;
 
 
+import leetcode.util.TreeNode;
+
 public class leetcode {
-    public int search(int[] nums, int target) {
-        if(nums.length==0){
-            return -1;
+    public boolean isValidBST(TreeNode root) {
+        if(root==null){
+            return true;
         }
-        return findItem(nums,0,nums.length-1,target);
+        return isValidBst(root.left,Integer.MIN_VALUE,root.val)&&isValidBst(root.right,root.val,Integer.MAX_VALUE)&&(root.left==null||root.left.val<root.val)&&
+                (root.right==null||root.right.val>root.val);
     }
-
-    private int findItem(int[] nums, int start, int end, int target) {
-        if(start==end){
-            if(target==nums[start]){
-                return start;
-            }
-            return  -1;
+    public boolean isValidBst(TreeNode root,int min,int max){
+        if(root==null){
+            return true;
         }
-        int middle = (start+end)>>1;
-        if(target==nums[middle]){
-            return middle;
+        if(root.val<min|| root.val>max){
+            return false;
         }
-        // 中点在后面
-        if(nums[middle]>=nums[start]){
-            if(nums[middle]>target){
-                int index = findItem(nums,start,middle,target);
-                if(index!=-1){
-                    return index;
-                }
-            }
-            return findItem(nums,middle+1,end,target);
-        }else{
-            if(nums[middle]<target){
-                int index = findItem(nums,middle+1,end,target);
-                if(index!=-1){
-                    return index;
-                }
-            } return findItem(nums,start,middle,target);
-        }
+        return (root.left==null||root.left.val<root.val)&&
+                (root.right==null||root.right.val>root.val)&&isValidBst(root.left,min,root.val)&&isValidBst(root.right,root.val,max);
     }
-
+    public int mincostTickets(int[] days, int[] costs) {
+        return 0;
+    }
 }

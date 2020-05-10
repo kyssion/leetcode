@@ -3,7 +3,7 @@ package leetcode.num201_250;
 public class code211_最大正方形 {
 
     public static void main(String[] args) {
-        System.out.println(new code211_最大正方形().maximalSquare2(
+        System.out.println(new code211_最大正方形().maximalSquare(
                 new char[][]{
                         {'1', '1', '1', '0', '1'},
                         {'1', '1', '1', '1', '1'},
@@ -11,6 +11,33 @@ public class code211_最大正方形 {
                         {'1', '0', '1', '1', '1'}
                 }
         ));
+    }
+
+        /**
+         * 动态规划可解决
+         * 如果 xy 是一个边长为k的正方形 那么必然有 x-1 y x y-1 是一个边长为 k-1 的正方形
+         * 反过来 想就是递推公式了
+         */
+        public int maximalSquare(char[][] matrix) {
+            if (matrix.length == 0) {
+                return 0;
+            }
+            int[][] dp = new int[matrix.length][matrix[0].length];
+            int maxR = 0;
+            for (int a=0;a<matrix.length;a++){
+                for(int b=0;b<matrix[a].length;b++){
+                    if (a==0||b==0||matrix[a][b]=='0'){
+                        dp[a][b] = matrix[a][b]-'0';
+                    }else{
+                        int min = Math.min(dp[a-1][b],dp[a][b-1]);
+                        dp[a][b] = matrix[a-min][b-min]=='0'?min:min+1;
+                    }
+                    maxR = Math.max(dp[a][b],maxR);
+                }
+            }
+            return maxR*maxR;
+        }
+
 //        System.out.println(new code211_最大正方形().maximalSquare2(
 //                new char[][]{
 //                        {'1', '0'},
@@ -21,13 +48,13 @@ public class code211_最大正方形 {
 //                        {'0', '0'},
 //                        {'0', '1'}}
 //        ));
-    }
 
     /**
+     * 这个写的是个啥.........
      * @param matrix
      * @return
      */
-    public int maximalSquare2(char[][] matrix) {
+    public int maximalSquare2_error(char[][] matrix) {
         if (matrix.length == 0) {
             return 0;
         }
@@ -45,11 +72,8 @@ public class code211_最大正方形 {
                 if (matrix[a][b] == '0' || dpL[b - 1] == 0 || dpR[b - 1] == 0) {
                     dpX[b] = 0;
                 }
-                if (dpX[b - 1] + 1 >= Math.min(dpL[b], dpR[b])) {
-                    dpX[b] = Math.min(dpL[b], dpR[b]);
-                } else {
-                    dpX[b] = dpX[b - 1] + 1;
-                }
+                int min = Math.min(dpL[b], dpR[b]);
+                dpX[b] = Math.min(dpX[b - 1] + 1, min);
                 maxArr = Math.max(dpX[b], maxArr);
             }
             dpX[0] = matrix[a][0] == '0' ? 0 : 1;
@@ -64,7 +88,7 @@ public class code211_最大正方形 {
      * @param matrix
      * @return
      */
-    public int maximalSquare(char[][] matrix) {
+    public int maximalSquare2(char[][] matrix) {
         if (matrix.length == 0) {
             return 0;
         }
