@@ -28,15 +28,6 @@ public class leetcode {
         return 0;
     }
 
-
-    public static void main(String[] args) {
-        System.out.println(new leetcode().majorityElement(
-                new int[]{
-                        1,1,1,2,2,2,3,3,3,3
-                }
-        ));
-    }
-
     public List<Integer> majorityElement(int[] nums) {
         List<Integer> ansList = new ArrayList<>();
         if(nums.length==0){
@@ -61,5 +52,30 @@ public class leetcode {
             }
         }
         return ansList;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new leetcode().numWays(3,2));
+    }
+
+    // p = (k-1)*before + (k-1)* before 的before;
+    public int numWays(int n, int k) {
+        if (n == 0 || k == 0) {
+            return 0;
+        }
+        if (n == 1) {
+            return k;
+        }
+        if (n == 2) {
+            return k * k;
+        }
+        int pre = k;
+        int cur = k * k;
+        for (int i = 2; i < n; i++) {
+            int next = pre * (k - 1) + cur * (k - 1);
+            pre = cur;
+            cur = next;
+        }
+        return cur;
     }
 }
