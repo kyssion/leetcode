@@ -2,7 +2,7 @@ package leetcode.num1_50;
 
 public class code50_pow_x_y_实现powxy函数 {
     public static void main(String[] args) {
-        System.out.println(new code50_pow_x_y_实现powxy函数().myPow2(2, 5000));
+        System.out.println(new code50_pow_x_y_实现powxy函数().myPow(2, 5000));
     }
 
     /**
@@ -51,19 +51,21 @@ public class code50_pow_x_y_实现powxy函数 {
      *   - - - 1 | 1
      *   其实得到10的方法就是 计算过程中的每一个1都记录求和就行了
      *   转化成乘法就是 快速幂
-     * @param x
-     * @param n
      * @return
      */
-    public double myPow2(double x, int n) {
-        double res = 0;
-        x = 1;
-        for (int i = n; i != 0; i /= 2) {
-            if (i % 2 != 0) {
-                res += x;//补正
+
+    class Solution {
+        public double quickMul(double x, long N) {
+            if (N == 0) {
+                return 1.0;
             }
-            x += x;
+            double y = quickMul(x, N / 2);
+            return N % 2 == 0 ? y * y : y * y * x;
         }
-        return n < 0 ? 1 / res : res;
+
+        public double myPow(double x, int n) {
+            long N = n;
+            return N >= 0 ? quickMul(x, N) : 1.0 / quickMul(x, -N);
+        }
     }
 }
