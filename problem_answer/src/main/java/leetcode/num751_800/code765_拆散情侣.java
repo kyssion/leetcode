@@ -1,12 +1,14 @@
 package leetcode.num751_800;
 
+import java.util.IllegalFormatCodePointException;
+
 public class code765_拆散情侣 {
 
 
     public static void main(String[] args) {
-        System.out.println(new code765_拆散情侣().minSwapsCouples_error(
+        System.out.println(new code765_拆散情侣().minSwapsCouples(
                 new int[]{
-                        4,9,0,3,1,8,5,7,2,6
+                      4,9,0,3,1,8,5,7,2,6
                 }
         ));
     }
@@ -19,7 +21,43 @@ public class code765_拆散情侣 {
      * @return
      */
     public int minSwapsCouples(int[] row){
-        return row.length;
+        //表示情侣的作为编号
+        boolean[] findIndex=new boolean[row.length/2];
+        int speed = 0;//表示多少步
+        int m=row.length/2;//表示还有多少座位没有分配
+        int[] wNow = new int[row.length];
+        for(int a=0;a<row.length;a++){
+            wNow[row[a]] = a;
+        }
+        while(m>0){
+            //找到第一个还没有分配的位置
+            int startIndex=0;
+            while(findIndex[startIndex]){
+                startIndex++;
+            }
+            int startUser = row[startIndex*2];
+            while(!findIndex[startIndex]){
+                //当前用户的伴侣
+                int pUser=(startUser&1)==0?startUser+1:startUser-1;
+                //找到当前用户对应的伴侣的位置
+                int pIndex = wNow[pUser];
+                //当前伴侣的对位置
+                int dpIndex =pIndex>>1;
+                findIndex[startIndex] = true;
+                m--;
+                if(dpIndex!=startIndex){
+                    if(findIndex[dpIndex]){
+                        break;
+                    }
+                    startIndex = dpIndex;
+                    startUser = (pIndex&1)==0?row[pIndex+1]:row[pIndex-1];
+                    speed++;
+                }else{
+                    break;
+                }
+            }
+        }
+        return  speed;
     }
 
 
