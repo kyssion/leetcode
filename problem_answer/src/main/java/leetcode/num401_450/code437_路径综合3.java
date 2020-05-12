@@ -24,7 +24,7 @@ public class code437_路径综合3 {
         if(need==0){
             ans++;
         }
-        if(set.contains(need)){
+        if(set.contains(need)) {
             ans++;
         }
         set.add(now);
