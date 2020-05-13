@@ -1,85 +1,81 @@
 package code_test;
 
-import java.util.HashMap;
-import java.util.Map;
+import leetcode.util.TreeNode;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class leetcode {
 
     public static void main(String[] args) {
-        System.out.println(new leetcode().fractionToDecimal(-1
-                ,-2147483648));
+        System.out.println(new leetcode().jump(new int[]{
+                2,1
+        }));
     }
 
-    /**
-     * [5,4,8,11,null,13,4,7,2,null,null,5,1]
-     *                       5
-     *              4                8
-     *          11       p        13          4
-     *     7      2    跑  跑    5     1
-     */
+    public List<Integer> rightSideView(TreeNode root) {
+        List<Integer> item = new ArrayList<>();
+        ans(root,item,0);
+        return item;
+    }
+
+    private void ans(TreeNode root, List<Integer> item, int length) {
+        if(root==null){
+            return;
+        }
+        length++;
+        if(length>item.size()){
+            item.add(root.val);
+        }
+        ans(root.right,item,length);
+        ans(root.left,item,length);
+    }
 
 
-    public boolean canConstruct(String ransomNote, String magazine) {
-        int[] map = new int[1000];
-        for(int a=0;a<magazine.length();a++){
-            map[magazine.charAt(a)]++;
-        }
-        int[] map2 = new int[1000];
-        for (int a=0;a<ransomNote.length();a++){
-            map2[ransomNote.charAt(a)]++;
-        }
-        for (int a=0;a<map2.length;a++){
-            if(map2[a]!=0){
-                int i2 = map2[a];
-                int i1 = map[a];
-                if(i2>i1){
-                    return false;
+    class NumMatrix {
+        int[][] find;
+        public NumMatrix(int[][] matrix) {
+            if(matrix.length==0){
+                find = new int[0][0];
+                return;
+            }
+            find = new int[matrix.length][matrix[0].length];
+            for(int a=0;a<matrix.length;a++){
+                for(int b=0;b<matrix[a].length;b++){
+                    if(a==0){
+                        find[a][b] = b==0?matrix[a][b]:find[a][b-1]+matrix[a][b];
+                    }else{
+                        find[a][b] = b==0?find[a-1][b]+matrix[a][b]:
+                                find[a-1][b]+find[a][b-1]+matrix[a][b]-find[a-1][b-1];
+                    }
                 }
             }
         }
-        return true;
+
+        public int sumRegion(int row1, int col1, int row2, int col2) {
+            int delete1 = row1==0?0: find[row1-1][col2];
+            int delete2 = col1==0?0 : find[row2][col1-1];
+            int add = (row1==0||col1==0)?0:find[row1-1][col1-1];
+            return find[row2][col2] - delete1-delete2+add;
+        }
     }
 
-
-
-    public String fractionToDecimal(int numerator, int denominator) {
-        String f = "";
-        long one = numerator;
-        long two = denominator;
-        if(one<0&&two>0||one>0&&two<0){
-            f="-";
-            one = Math.abs(one);
-            two = Math.abs(two);
-        }
-        if(one==0){
-            return "0";
-        }
-        StringBuilder before = new StringBuilder();
-        Map<Long,Integer> map = new HashMap<>();
-        long title = one/two;
-        long start = one%two;
-        int ru = -1;
-        while(start!=0){
-            long next = start*10;
-            if(map.containsKey(next)){
-                ru = map.get(next);
-                break;
+    public int jump(int[] nums) {
+        int speed = 0;
+        int start = 0;
+        int end = 0;
+        int nextEnd =  nums[start];
+        while (start<nums.length&&end < nums.length - 1){
+            speed++;
+            end =nextEnd;
+            int i = start+1;
+            while(i<nums.length&&i<=end){
+                nextEnd= Math.max(nextEnd,i+nums[i]);
+                i++;
             }
-            map.put(next,before.length());
-            before.append(next/two);
-            start = next%two;
+            start = i;
         }
-        String ans = ""+title;
-        if(ru!=-1){
-            String b = before.substring(0,ru);
-            String next = before.substring(ru);
-            ans=ans+'.'+b+"("+next+")";
-        }else{
-            if(before.length()>0){
-                ans= ans+"."+before.toString();
-            }
-        }
-        return f+ans;
+        return speed;
     }
 
 }
