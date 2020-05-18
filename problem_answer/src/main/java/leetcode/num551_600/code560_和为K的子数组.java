@@ -11,5 +11,7 @@ public class code560_和为K的子数组 {
         for(int a=1;a<beforeNm.length;a++){
             beforeNm[a] = nums[a]+beforeNm[a-1];
         }
+
+        return 0;
     }
 }
