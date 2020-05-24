@@ -3,7 +3,9 @@ package leetcode.num351_400;
 public class code351_安卓的手势解锁 {
 
     public static void main(String[] args) {
-        System.out.println(new code351_安卓的手势解锁().numberOfPatterns(4,9));
+        for(int a=0;a<Integer.MAX_VALUE;a++) {
+            System.out.println(new code351_安卓的手势解锁().numberOfPatterns(4, 9));
+        }
 //        System.out.println(new code351_安卓的手势解锁.Solution().numberOfPatterns(3,3));
     }
 

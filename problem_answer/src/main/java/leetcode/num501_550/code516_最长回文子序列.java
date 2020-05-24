@@ -1,6 +1,12 @@
 package leetcode.num501_550;
 
 public class code516_最长回文子序列 {
+
+    public static void main(String[] args) {
+        for(int a=0;a<Integer.MAX_VALUE;a++){
+            new code516_最长回文子序列().longestPalindromeSubseq("sfdsdfa迷城fesfdsdfa迷城fefwefawefawefagrwefawefsfdsdfa迷城fefwefawefawefagrwefawefsfdsdfa迷城fefwefawefawefagrwefawefsfdsdfa迷城fefwefawefawefagrwefawefsfdsdfa迷城fefwefawefawefagrwefaweffwefawefawefagrwefawef");
+        }
+    }
     public int  longestPalindromeSubseq(String s){
         int[][] dp = new int[s.length()][s.length()];
         for(int a=0;a<s.length();a++){
