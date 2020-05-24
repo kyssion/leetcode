@@ -53,4 +53,46 @@ public class code410_分割数组最大值 {
         findDp[end][m] = max==Long.MAX_VALUE?0: (int) max;
         return findDp[end][m];
     }
+
+
+    /**
+     * 怎么说呢 ， 数字规划 -》 使用数字来寻找区间
+     * @param nums
+     * @param m
+     * @return
+     */
+    public int splitArray(int[] nums, int m) {
+        long l = 0;
+        long r = 0;
+        int n = nums.length;
+        for (int i = 0; i < n; i++) {
+            r += nums[i];
+            if (l < nums[i]) {
+                l = nums[i];
+            }
+        }
+        long ans = r;
+        while (l <= r) {
+            long mid = (l + r) >> 1;
+            long sum = 0;
+            int cnt = 1;
+            for (int i = 0; i < n; i++) {
+                if (sum + nums[i] > mid) {
+                    cnt ++;
+                    sum = nums[i];
+                } else {
+                    sum += nums[i];
+                }
+            }
+            if (cnt <= m) {
+                r = mid - 1;
+                if(cnt==m){
+                    ans = Math.min(ans, mid);
+                }
+            } else {
+                l = mid + 1;
+            }
+        }
+        return (int)ans;
+    }
 }
