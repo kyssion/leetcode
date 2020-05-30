@@ -6,6 +6,7 @@ import java.util.PriorityQueue;
 public class code871_最低加油次数 {
 
     public static void main(String[] args) {
+        while(true)
         System.out.println(new code871_最低加油次数().minRefuelStops2(
                 100,50,  new int[][]{{25,25},{50,50}}
         ));
