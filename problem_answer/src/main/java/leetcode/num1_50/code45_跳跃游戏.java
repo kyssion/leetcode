@@ -1,13 +1,6 @@
 package leetcode.num1_50;
 
 public class code45_跳跃游戏 {
-    public static void main(String[] args) {
-        System.out.println(new code45_跳跃游戏().jump(
-                new int[]{
-                       2,3,1,1,4
-                }
-        ));
-    }
 
     /**
      * 这个是从跳数的维度来思考问题的
@@ -58,5 +51,4 @@ public class code45_跳跃游戏 {
         }
         return step;
     }
-
 }

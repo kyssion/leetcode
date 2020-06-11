@@ -15,6 +15,9 @@ public class code236_二叉树的最近公共祖先 {
         );
     }
 
+    /**
+     * 使用栈合并数组
+     */
     Deque<TreeNode> ps;
     Deque<TreeNode> qs;
     boolean findp;
@@ -67,42 +70,10 @@ public class code236_二叉树的最近公共祖先 {
         }
     }
 
-    TreeNode parent;
-
-    public TreeNode lowestCommonAncestor2(TreeNode root, TreeNode p, TreeNode q) {
-        parent = null;
-        abs(root, p, q);
-        return parent;
-    }
-
-    private TreeNode abs(TreeNode root, TreeNode p, TreeNode q) {
-        if (root == null || parent != null) {
-            return null;
-        }
-
-        if (root == p || root == q) {
-            TreeNode left = abs(root.left, p, q);
-            TreeNode right = abs(root.right, p, q);
-            if (left != null || right != null) {
-                parent = root;
-                return null;
-            } else {
-                return root == p ? p : q;
-            }
-        } else {
-            TreeNode left = abs(root.left, p, q);
-            TreeNode right = abs(root.right, p, q);
-            if (left != null && right != null) {
-                parent = root;
-                return null;
-            }
-            return left == null ? right : left;
-        }
-    }
 
 
     /**
-     * 玄学，不过是一直中思想，使用数字加速
+     * 递归的核心思想 , 装填的转义
      */
     TreeNode result;
 

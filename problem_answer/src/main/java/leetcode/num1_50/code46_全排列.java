@@ -9,6 +9,7 @@ public class code46_全排列 {
     public static void main(String[] args) {
         System.out.println(new code46_全排列().permute2(
                 new int[]{
+                        1,2,3
                 }
         ));
     }

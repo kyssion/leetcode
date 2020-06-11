@@ -5,13 +5,10 @@ import java.util.Stack;
 public class code155_最小栈 {
     public static void main(String[] args) {
         MinStack minStack = new MinStack();
-        minStack.push(1);
+        minStack.push(-1);
         minStack.push(2);
         minStack.push(3);
-        System.out.println(minStack.getMin());
-        System.out.println(minStack.top());
-        minStack.push(-3);
-        System.out.println(minStack.getMin());
+        System.out.println();
         minStack.pop();
         System.out.println(minStack.getMin());
     }
