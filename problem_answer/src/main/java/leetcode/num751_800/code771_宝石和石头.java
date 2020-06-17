@@ -1,4 +1,4 @@
-package leetcode.num750_800;
+package leetcode.num700_750;
 
 public class code771_宝石和石头 {
     public int numJewelsInStones(String J, String S) {
