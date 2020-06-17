@@ -12,17 +12,16 @@ public class code837_新31点 {
      * 概率dp -> 我们其实可以知道一个情况就是当我有 k-1张牌的时候
      */
     public double new21Game(int n, int k, int w) {
-        if(k>=n){
-            return 0.0;
+        if(k==0){
+            return 1.0;
         }
         double[] dp = new double[w+k+1];
-        double ans = 1.0/w;
         // 手上有p张牌的时候 , 下次抽取满足的概率
         for(int a=k;a>=0;a--){
             //todo 这里其实可以进行优化的每次进一个出一个 , 做个优化就行了
             for(int b=1;b<=w;b++){
                 int all = a+b;
-                dp[a] +=((all>=k&&all<=n)?1.0/w:(dp[all]*ans));
+                dp[a] +=((all>=k&&all<=n)?1.0/w:(dp[all]/w));
             }
         }
         return dp[0];
