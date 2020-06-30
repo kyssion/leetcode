@@ -1,7 +1,6 @@
 package leetcode.num1001_1100;
 
 import leetcode.util.TreeNode;
-import sun.reflect.generics.tree.Tree;
 
 import java.util.LinkedList;
 import java.util.Queue;
