@@ -1,0 +1,16 @@
+package 面试题;
+
+public class code16_11_跳水坂 {
+    public int[] divingBoard(int shorter, int longer, int k) {
+        if(k==0){
+            return new int[0];
+        }
+        int min = shorter*k;
+        int max = longer*k;
+        int[] ans = new int[max-min+1];
+        for (int a=0;a<ans.length;a++){
+            ans[a] = min++;
+        }
+        return ans;
+    }
+}

@@ -1,6 +1,6 @@
-package leetcode.other;
+package 面试题;
 
-public class 面试题40_最小K个数字 {
+public class code40_最小K个数字 {
     public int[] getLeastNumbers(int[] arr, int k) {
         int[] start = new int[k];
         int length = 0;

@@ -1,9 +1,9 @@
-package leetcode.other;
+package 面试题;
 
-public class 面试题_17_16_按摩师 {
+public class code17_16_按摩师 {
 
     public static void main(String[] args) {
-        System.out.println(new 面试题_17_16_按摩师().massage(
+        System.out.println(new code17_16_按摩师().massage(
                 new int[]{
                         2,1,1,2
                 }

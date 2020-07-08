@@ -1,11 +1,11 @@
-package leetcode.other;
+package 面试题;
 
-public class 面试题13_机器人的运动范围 {
+public class code13_机器人的运动范围 {
 
     public static void main(String[] args) {
         int m = 20;
         int n = 15;
-        int[][] iii = new 面试题13_机器人的运动范围().test(m,n,9);
+        int[][] iii = new code13_机器人的运动范围().test(m,n,9);
         for (int a=0;a<m;a++){
             for(int b=0;b<n;b++){
                 System.out.print(iii[a][b]+" ");
@@ -14,7 +14,7 @@ public class 面试题13_机器人的运动范围 {
         }
         m = 50;
         n = 50;
-        iii = new 面试题13_机器人的运动范围().test(m,n,15);
+        iii = new code13_机器人的运动范围().test(m,n,15);
         for (int a=0;a<m;a++){
             for(int b=0;b<n;b++){
                 System.out.print(iii[a][b]+" ");

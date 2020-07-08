@@ -1,6 +1,6 @@
-package leetcode.other;
+package 面试题;
 
-public class 面试题16_03_直线相交 {
+public class code16_03_直线相交 {
     class Solution {
         public double[] intersection(int[] start1, int[] end1, int[] start2, int[] end2) {
             int x1 = start1[0];

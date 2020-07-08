@@ -1,9 +1,9 @@
-package leetcode.other;
+package 面试题;
 
-public class 面试题51_数组中的逆序对 {
+public class code51_数组中的逆序对 {
 
     public static void main(String[] args) {
-        System.out.println(new 面试题51_数组中的逆序对().reversePairs(
+        System.out.println(new code51_数组中的逆序对().reversePairs(
                 new int[]{
                         7,5,6,4
                 }

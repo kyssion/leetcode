@@ -1,9 +1,9 @@
-package leetcode.other;
+package 面试题;
 
-public class 面试题_01_06_字符串压缩 {
+public class code01_06_字符串压缩 {
 
     public static void main(String[] args) {
-        System.out.println(new 面试题_01_06_字符串压缩().compressString("aabcccccaaa"));
+        System.out.println(new code01_06_字符串压缩().compressString("aabcccccaaa"));
     }
 
     public String compressString(String s) {

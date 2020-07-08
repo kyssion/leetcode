@@ -1,6 +1,6 @@
-package leetcode.other;
+package 面试题;
 
-public class 面试题_01_07_旋转矩阵 {
+public class code01_07_旋转矩阵 {
     public void rotate(int[][] matrix) {
         int n = matrix.length;
         //1. 沿着对角线旋转

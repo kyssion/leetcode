@@ -1,9 +1,9 @@
-package leetcode.other;
+package 面试题;
 
-public class 面试题08_11_硬币 {
+public class code08_11_硬币 {
 
     public static void main(String[] args) {
-        System.out.println(new 面试题08_11_硬币().waysToChange(61));
+        System.out.println(new code08_11_硬币().waysToChange(61));
     }
 
     /**
