@@ -100,4 +100,6 @@ class Trie {
         }
         curPos.isEnd = true;
     }
+
+
 }
