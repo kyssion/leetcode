@@ -1,31 +1,31 @@
 package code_test;
 
 
-import leetcode.util.TreeNode;
 
 public class leetcode {
-    int ans = -1;
-    boolean findItem =false;
-    public int findSucc(TreeNode root, int p) {
-        findNext(root,p);
-        return ans;
+
+    public static void main(String[] args) {
+        System.out.println(new leetcode().maxProfit(
+                new int[]{
+                        6,1,6,4,3,0,2
+                }
+        ));
     }
 
-    private void findNext(TreeNode root, int p) {
-        if(root==null){
-            return;
+    public int maxProfit(int[] prices) {
+        if (prices.length == 0) {
+            return 0;
         }
-        findNext(root.left,p);
-        if(findItem&&ans==-1){
-            ans = root.val;
-            return;
+        int[] dp = new int[prices.length];
+        for (int a = 1; a < prices.length; a++) {
+            dp[a] = dp[a-1];
+            for (int b = a-1; b >= 0; b--) {
+                if(prices[b]<prices[a]){
+                    int before = b<2?0:dp[b-2];
+                    dp[a] = Math.max(dp[a],before+prices[a]-prices[b]);
+                }
+            }
         }
-        if(root.val==p){
-            findItem = true;
-        }
-        if(ans!=-1){
-            return;
-        }
-        findNext(root.right,p);
+        return dp[prices.length-1];
     }
 }
