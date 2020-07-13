@@ -4,28 +4,35 @@ package code_test;
 import leetcode.util.TreeNode;
 
 public class leetcode {
-    int ans = -1;
-    boolean findItem =false;
-    public int findSucc(TreeNode root, int p) {
-        findNext(root,p);
-        return ans;
+
+    public static void main(String[] args) {
+        System.out.println(new leetcode().maxProfit(
+                new int[]{
+                        6,1,3,2,4,7
+                }
+        ));
     }
 
-    private void findNext(TreeNode root, int p) {
-        if(root==null){
-            return;
+    public int maxProfit(int[] prices) {
+        int max = 0;
+        int before = 0;
+        boolean isZ = false;
+        for (int a = 1; a < prices.length; a++) {
+            if (prices[a] >= prices[a - 1]) {
+                int up = prices[a]-prices[a-1];
+                if (!isZ) {
+                    before += prices[a] - prices[a - 1];
+                }else {
+                    int beforeUp = prices[a-2]-(a>=3?prices[a-3]:prices[a-2]);
+                    if(beforeUp<=up){
+                        isZ = false;
+                        before = before-(Math.max(beforeUp, 0))+up;
+                    }
+                }
+            }else{
+                isZ = true;
+            }
         }
-        findNext(root.left,p);
-        if(findItem&&ans==-1){
-            ans = root.val;
-            return;
-        }
-        if(root.val==p){
-            findItem = true;
-        }
-        if(ans!=-1){
-            return;
-        }
-        findNext(root.right,p);
+        return before;
     }
 }
