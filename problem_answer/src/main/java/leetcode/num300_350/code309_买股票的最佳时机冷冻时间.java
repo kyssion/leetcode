@@ -32,31 +32,31 @@ public class code309_买股票的最佳时机冷冻时间 {
     }
 
     /**
-     * 贪心算法
+     *  一开始想到了三种状态买入,卖出, 冷冻
+     *  但是实际上是两种状态 ,持有和 不持有
+     *
+     *  想错了
      *
      * @param prices
      * @return
      */
     public int maxProfit2(int[] prices) {
-        if(prices == null || prices.length < 2) return 0;
-        int[] hold = new int[prices.length];
-        int[] notHold = new int[prices.length];
-        // 首先将前两个处理
-        hold[0] = -prices[0];
-        notHold[0] = 0;
-        hold[1] = Math.max(hold[0],-prices[1]);
-        notHold[1] = Math.max(notHold[0],hold[0]+prices[1]);
-
-        for(int i=2;i<prices.length;i++) {
-            // hold[i-1] 之前买入未卖出，
-            // notHold[i-2]-prices[i]：今天买入,今天买入意味着昨天是冷冻期，前天已经卖出，
-            hold[i] = Math.max(hold[i-1],notHold[i-2]-prices[i]);
-            // notHold[i-1] 之前未买入
-            // hold[i-1] +prices[i] 今天卖出， 就用前一天持有时的利润+上今天价格
-            notHold[i] = Math.max(notHold[i-1],hold[i-1]+prices[i]);
+        if(prices.length==0){
+            return 0;
         }
-        //其实最后只需要返回notHold[n]，因为如果最后一天仍然持有，就亏了，因为卖不出去了
-        int n = prices.length-1;
-        return Math.max(hold[n],notHold[n]);
+        int[] hold = new int[prices.length];
+        int[] noHold= new int[prices.length];
+        for(int a=1;a<prices.length;a++){
+            hold[a] = prices[a]>prices[a-1]?hold[a-1]+prices[a]-prices[a-1]:
+                    Math.max(hold[a-1]-prices[a]+prices[a-1],noHold[a-1]);
+            if(prices[a]>prices[a-1]){
+                hold[a] = Math.max(hold[a-1]+prices[a]-prices[a-1],noHold[a-1]);
+            }else{
+                hold[a] = Math.max(hold[a-1]-prices[a-1]+prices[a],noHold[a-1]);
+            }
+
+            noHold[a] = Math.max(hold[a-1],noHold[a-1]);
+        }
+        return Math.max(hold[prices.length-1],noHold[prices.length-1]);
     }
 }
