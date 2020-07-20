@@ -31,6 +31,21 @@ public class code309_买股票的最佳时机冷冻时间 {
         return allMax;
     }
 
+    public int maxProfit3(int[] prices) {
+        if(prices.length==0){
+            return 0;
+        }
+        int[] dp = new int[prices.length];
+        for (int a = 1; a < prices.length; a++) {
+            dp[a] = dp[a - 1];
+            for (int b = a - 1; b >= 0; b--) {
+                int before = b < 2 ? 0 : dp[b - 2];
+                dp[a] = Math.max(dp[a], before + prices[a] - prices[b]);
+            }
+        }
+        return dp[prices.length - 1];
+    }
+
     /**
      *  一开始想到了三种状态买入,卖出, 冷冻
      *  但是实际上是两种状态 ,持有和 不持有
