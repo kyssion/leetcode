@@ -1,67 +1,51 @@
 package code_test;
 
-
-import leetcode.util.TreeNode;
-
 public class leetcode {
 
+    /**
+     * "LX"替换一个"XL"，或者用一个"XR"替换一个"RX"
+     * @param args
+     */
     public static void main(String[] args) {
-        System.out.println(new leetcode().maxProfit(
-                new int[]{
-                        6,1,3,2,4,7
-                }
-        ));
-        System.out.println(new leetcode().maxProfit(
-                new int[]{
-                        1,2,3,0,2
-                }
-        ));
-
-        System.out.println(new leetcode().maxProfit(
-                new int[]{
-                        6,1,6,4,3,0,2
-                }
-        ));
+        System.out.println(new leetcode().canTransform( "XXXXXLXXXX",
+                                                        "LXXXXXXXXX"));
     }
-    public int maxProfit(int[] prices) {
-        if(prices.length==0){
-            return 0;
+
+    public boolean canTransform(String start, String end) {
+        if(start.length()!=end.length()){
+            return false;
         }
-        int[] hold = new int[prices.length];
-        int[] noHold= new int[prices.length];
-        for(int a=1;a<prices.length;a++){
-            hold[a] = prices[a]>prices[a-1]?hold[a-1]+prices[a]-prices[a-1]:
-                    Math.max(hold[a-1]-prices[a]+prices[a-1],noHold[a-1]);
-            if(prices[a]>prices[a-1]){
-                hold[a] = Math.max(hold[a-1]+prices[a]-prices[a-1],noHold[a-1]);
-            }else{
-                hold[a] = Math.max(hold[a-1]-prices[a-1]+prices[a],noHold[a-1]);
+        return getAns(start,end)||getAns(end,start);
+    }
+
+    private boolean getAns(String end, String start) {
+        for(int a=0;a<start.length();a++){
+            char i = start.charAt(a);
+            char j = end.charAt(a);
+            if(i==j){
+                continue;
             }
-
-            noHold[a] = Math.max(hold[a-1],noHold[a-1]);
-        }
-        return Math.max(hold[prices.length-1],noHold[prices.length-1]);
-    }
-        public int maxProfit2(int[] prices) {
-        int max = 0;
-        int before = 0;
-        boolean isZ = false;
-        for (int a = 1; a < prices.length; a++) {
-            if (prices[a] >= prices[a - 1]) {
-                int up = prices[a]-prices[a-1];
-                if (!isZ) {
-                    before += prices[a] - prices[a - 1];
-                }else {
-                    int beforeUp = prices[a-2]-(a>=3?prices[a-3]:prices[a-2]);
-                    if(beforeUp<=up){
-                        isZ = false;
-                        before = before-(Math.max(beforeUp, 0))+up;
-                    }
+            if(a==start.length()-1){
+                return false;
+            }
+            char jNext = end.charAt(a+1);
+            char iNext = start.charAt(a+1);
+            if(i=='L'){//XL
+                if(iNext=='X'&&j=='X'&&jNext=='L'){
+                    a++;
+                }else{
+                    return false;
+                }
+            }else if (i=='X'){//RX
+                if(iNext=='R'&&j=='R'&&jNext=='X'){
+                    a++;
+                }else{
+                    return false;
                 }
             }else{
-                isZ = true;
+                return false;
             }
         }
-        return before;
+        return true;
     }
 }
