@@ -1,51 +1,62 @@
 package code_test;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class leetcode {
 
-    /**
-     * "LX"替换一个"XL"，或者用一个"XR"替换一个"RX"
-     * @param args
-     */
     public static void main(String[] args) {
-        System.out.println(new leetcode().canTransform( "XXXXXLXXXX",
-                                                        "LXXXXXXXXX"));
+        List<List<Integer>> item = new leetcode().combinationSum3(3,9);
+        System.out.println();
     }
 
-    public boolean canTransform(String start, String end) {
-        if(start.length()!=end.length()){
-            return false;
-        }
-        return getAns(start,end)||getAns(end,start);
+    public List<List<Integer>> combinationSum3(int n, int k) {
+        List<List<Integer>> ans = new ArrayList<>();
+        getAns(1,n,k,ans,new ArrayList<>());
+        return ans;
     }
 
-    private boolean getAns(String end, String start) {
-        for(int a=0;a<start.length();a++){
-            char i = start.charAt(a);
-            char j = end.charAt(a);
-            if(i==j){
-                continue;
+    private void getAns(int i, int n, int k,List<List<Integer>> ans,List<Integer> item) {
+        if(n==1){
+            if(k>=i&&k<=9){
+                item.add(k);
+                ans.add(new ArrayList<>(item));
+                item.remove(item.size()-1);
+                return;
             }
-            if(a==start.length()-1){
-                return false;
-            }
-            char jNext = end.charAt(a+1);
-            char iNext = start.charAt(a+1);
-            if(i=='L'){//XL
-                if(iNext=='X'&&j=='X'&&jNext=='L'){
-                    a++;
-                }else{
-                    return false;
-                }
-            }else if (i=='X'){//RX
-                if(iNext=='R'&&j=='R'&&jNext=='X'){
-                    a++;
-                }else{
-                    return false;
-                }
-            }else{
-                return false;
-            }
+            return;
         }
-        return true;
+        int min = (i+i+n-1)*n/2;
+        int max = (9+9-n+1)*n/2;
+        if(k<min||k>max){
+            return;
+        }
+
+        if(k==min){
+            List<Integer> integers = new ArrayList<>(item);
+            for(int a=0;a<n;a++){
+                integers.add(i);
+                i++;
+            }
+            ans.add(integers);
+            return;
+        }
+        if(k==max){
+            List<Integer> integers = new ArrayList<>(item);
+            int start = 9-n+1;
+            for(int a=0;a<n;a++){
+                integers.add(start);
+                start++;
+            }
+            ans.add(integers);
+            return;
+        }
+        int indexNow = item.size();
+        while(i<=9){
+            item.add(i);
+            getAns(i+1,n-1,k-i,ans,item);
+            item.remove(indexNow);
+            i++;
+        }
     }
 }
