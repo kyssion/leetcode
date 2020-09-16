@@ -44,7 +44,7 @@ public class leetcode {
         if(k==max){
             List<Integer> integers = new ArrayList<>(item);
             int start = 9-n+1;
-            for(int a=0;a<n;a++){
+            for(int a=0;a<n;a++) {
                 integers.add(start);
                 start++;
             }
