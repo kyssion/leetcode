@@ -1,7 +1,6 @@
 package leetcode.num501_550;
 
 import leetcode.util.TreeNode;
-import sun.reflect.generics.tree.Tree;
 
 import java.util.*;
 
