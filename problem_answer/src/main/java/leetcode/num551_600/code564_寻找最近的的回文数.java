@@ -1,54 +1,64 @@
 package leetcode.num551_600;
 
+import java.util.Arrays;
+
 public class code564_寻找最近的的回文数 {
 
     public static void main(String[] args) {
 
     }
-
-    static long[] maxItem = new long[]{
-            -1,
-            9L,
-            99L,
-            999L,
-            9999L,
-            99999L,
-            999999L,
-            9999999L,
-            99999999L,
-            999999999L,
-            9999999999L,
-            99999999999L,
-            999999999999L,
-            9999999999999L,
-            99999999999999L,
-            999999999999999L,
-            9999999999999999L,
-            99999999999999999L,
-            999999999999999999L,
-    };
-
-    /**
-     * 信息有一部分命中不到
-     * @param n
-     * @return
-     */
     public String nearestPalindromic(String n) {
         char[] item = n.toCharArray();
-        long now = Long.parseLong(n);
-        long min = getMin(item);
-        long max = getMax(item);
-        if(now-min<=max-now){
-            return String.valueOf(min);
-        }else{
-            return String .valueOf(max);
+        int start = 0;
+        int end = item.length-1;
+
+        if(isZero(item)){
+            item = new char[end];
+            Arrays.fill(item, '9');
+            return new String(item);
         }
+        boolean isSame = true;
+        while(start<end){
+            if(item[start]!=item[end]){
+                item[end] = item[start];
+                isSame = false;
+            }
+            start++;
+            end--;
+        }
+
+        if(isSame){
+            if(start==end){
+                if(item[start]=='0'){
+                    item[start]='1';
+                }else{
+                    item[start] = (char) ('0'+(item[start]-'0'-1));
+                }
+            }else{
+                if(item[start]=='0'){
+                    item[start]='1';
+                }else{
+                    item[start] = (char) ('0'+(item[start]-'0'-1));
+                }
+                item[end] = item[start];
+            }
+        }
+
+        return new String(item);
     }
 
-    private long getMin(char[] item) {
-        
-    }
-
-    private long getMax(char[] item) {
+    public boolean isZero(char[] item){
+        if(item.length==1){
+            return false;
+        }
+        if(item[0]!='1'){
+            return false;
+        }
+        for(int a=1;a<item.length;a++){
+            if(item[a]!='0'){
+                return false;
+            }
+        }
+        return true;
     }
 }
