@@ -46,9 +46,10 @@ public class code564_寻找最近的的回文数 {
     }
 
     private long getMin(char[] item) {
-        
+        return 100000L;
     }
 
     private long getMax(char[] item) {
+        return 10000L;
     }
 }
