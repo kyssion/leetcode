@@ -5,7 +5,14 @@ import java.util.Arrays;
 public class code564_寻找最近的的回文数 {
 
     public static void main(String[] args) {
+        String str = "sssssss";
+        addString(str);
+        System.out.printf(str);
+    }
 
+
+    public static void addString(String str){
+        str=str+"sdfsdf";
     }
     public String nearestPalindromic(String n) {
         char[] item = n.toCharArray();
