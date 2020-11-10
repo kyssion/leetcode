@@ -2,24 +2,28 @@ package leetcode.num551_600;
 
 import java.util.Arrays;
 
-public class code564_test {
+public class code564_寻找最近的的回文数 {
 
     public static void main(String[] args) {
-        System.out.println(new code564_test().nearestPalindromic("999"));
+        String str = "sssssss";
+        addString(str);
+        System.out.printf(str);
+    }
+
+
+    public static void addString(String str){
+        str=str+"sdfsdf";
     }
     public String nearestPalindromic(String n) {
         char[] item = n.toCharArray();
-        if(item.length==1){
-            if(item[0]=='0'){
-                return "1";
-            }
-            return String.valueOf((char) (item[0] - 1));
-        }
-        if(isB(item)){
-
-        }
         int start = 0;
         int end = item.length-1;
+
+        if(isZero(item)){
+            item = new char[end];
+            Arrays.fill(item, '9');
+            return new String(item);
+        }
         boolean isSame = true;
         while(start<end){
             if(item[start]!=item[end]){
@@ -50,7 +54,18 @@ public class code564_test {
         return new String(item);
     }
 
-    private boolean isB(char[] item) {
-        return false;
+    public boolean isZero(char[] item){
+        if(item.length==1){
+            return false;
+        }
+        if(item[0]!='1'){
+            return false;
+        }
+        for(int a=1;a<item.length;a++){
+            if(item[a]!='0'){
+                return false;
+            }
+        }
+        return true;
     }
 }
