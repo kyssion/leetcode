@@ -1,7 +1,5 @@
 package leetcode.num1001_1100;
 
-import leetcode.util.ListNode;
-
 public class code1004_最大连续1的个数3 {
 
     public static void main(String[] args) {
