@@ -11,7 +11,7 @@ public class code995_K连续位的最小翻转次数 {
     }
 
     //超时 -  用一个队列可以解决超时的问题
-    public int minKBitFlips(int[] A, int K) {
+    public int minKBitFlips2(int[] A, int K) {
         int times = 0;
         int[] st = new int[A.length];
         int end = 0;
@@ -33,4 +33,28 @@ public class code995_K连续位的最小翻转次数 {
             return -1;
         }
     }
+
+    //利用滑动窗口优化
+    public int minKBitFlips(int[] A, int K) {
+        int[] st = new int[A.length];
+        int start = 0;
+        int end = 0;
+        int times = 0;
+        for (int a=0;a<A.length;a++){
+            int length = end-start;
+            boolean usT = (length%2)==0;
+            if(!((usT)&&A[a]==1||(!usT)&&A[a]==0)){
+                if(a+K>A.length){
+                    return -1;
+                }
+                st[end++] = a+K-1;
+            }
+            if(length!=0&&st[start] <=a){
+                start++;
+                times++;
+            }
+        }
+        return times;
+    }
+
 }
