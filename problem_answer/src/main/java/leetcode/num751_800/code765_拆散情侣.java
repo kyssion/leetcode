@@ -58,47 +58,36 @@ public class code765_拆散情侣 {
         return  speed;
     }
 
-
-
-    /**
-     * 思路有点问题 ， 其实很接近问题的答案了 ， 这种组合 ACDB很神奇一步就解决了 ， 其实这个只是一个小前提
-     * @param row
-     * @return
-     */
-    public int minSwapsCouples_error(int[] row) {
+    //把问题转化成路径问题
+    public int minSwapsCouples2(int[] row) {
+        // 构建一个map映射全新
         int[] map = new int[row.length];
-        for (int a = 0; a < row.length; a++) {
+        for(int a=0;a<row.length;a++){
             map[row[a]] = a;
         }
-        int rowNum = 0;
-        int k = 0;
-        boolean[] deleteOne = new boolean[row.length/2];
-        for (int a = 0; a < row.length; a += 2) {
-            if(Math.abs(row[a]-row[a+1])==1){
-                k++;
+        int times = 0;
+        for(int a=0;a<row.length;a+=2){
+            if(row[a]==-1){
                 continue;
             }
-            int rightNowIndex = getNeedOneIndex(a+1,row,map);
-            int rightNow = (row[a]&1)==0?row[a]+1:row[a]-1;
-            int rightIndex =map[rightNow];//情侣2号位置
-            if(rightIndex==rightNowIndex){
-                int speedOne = (row[a]&1) == 0?row[a]:row[a]-1;
-                int speedTwo = (row[rightIndex]&1)==0?row[rightIndex]:row[rightIndex]-1;
-                if(!deleteOne[speedOne>>1]&&!deleteOne[speedTwo>>1]){
-                    rowNum++;
-                    deleteOne[speedOne>>1]=deleteOne[speedTwo>>1]=true;
+            if(Math.abs(row[a]-row[a+1])==1&&Math.min(row[a],row[a+1])%2==0){
+                row[a] = -1;
+                row[a+1] = -1;
+            }else{
+                int startIndex = a;
+                int startValue = row[a];
+                while(startValue!=-1){
+                    int nextValue = row[startIndex]%2==0?row[startIndex]+1:row[startIndex]-1;
+                    int nextIndex = map[nextValue];
+                    row[startIndex] = -1;
+                    row[nextIndex] = -1;
+                    times++;
+                    startIndex = nextIndex%2==0?nextIndex+1:nextIndex-1;
+                    startValue = row[startIndex];
                 }
+                times--;
             }
-
         }
-        return row.length/2-(rowNum==0?1:rowNum);
+        return times;
     }
-
-    public int getNeedOneIndex(int needRightIndex,int[] row,int[] map){
-        int rightNow = row[needRightIndex];//当前2号被谁占据
-        int rightLeftNow = (rightNow&1)==0?rightNow+1:rightNow-1;//被用的2号情侣的伴侣的值
-        int rightLeftNowIndex = map[rightLeftNow];//被占用的2号情侣伴侣的位置
-        return (rightLeftNowIndex&1)==0?rightLeftNowIndex+1:rightLeftNowIndex-1;
-    }
-
 }
