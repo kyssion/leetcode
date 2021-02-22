@@ -1,18 +1,21 @@
 package leetcode.num201_250;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class code247_中心对称数2 {
 
     public static void main(String[] args) {
-        System.out.println(new code247_中心对称数2().findStrobogrammatic(1));
+        System.out.println(
+                new code247_中心对称数2().findStrobogrammatic2(4)
+        );
     }
 
     char[] canAdd = new char[]{
             '0','1','8'
     };
-    public List<String> findStrobogrammatic(int n) {
+    public List<String> findStrobogrammatic2(int n) {
         boolean hasCenter = n%2==0;
         char[] item = new char[n];
         List<String> ans = new ArrayList<>();
@@ -32,6 +35,7 @@ public class code247_中心对称数2 {
                 }
             }
         }
+        ans.sort(String::compareTo);
         return ans;
     }
     public void create(int index,List<String> ans,char[] item){
