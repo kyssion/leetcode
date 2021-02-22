@@ -76,7 +76,7 @@ public class code765_拆散情侣 {
             }else{
                 int startIndex = a;
                 int startValue = row[a];
-                while(startValue!=-1){
+                while(startValue!=-1) {
                     int nextValue = row[startIndex]%2==0?row[startIndex]+1:row[startIndex]-1;
                     int nextIndex = map[nextValue];
                     row[startIndex] = -1;
