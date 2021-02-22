@@ -36,8 +36,9 @@ public class code1438_绝对差不超过限制的最长连续子数组 {
             }
             minSt[minL++] = nums[a];
             if(maxSt[0]-minSt[minL-1]>limit){
-                if(maxSt)
+
             }
         }
+        return 0;
     }
 }
