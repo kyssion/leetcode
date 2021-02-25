@@ -25,5 +25,22 @@ public class code832_翻转图像 {
         }
         return A;
     }
+    //写法更加优秀
+    public int[][] flipAndInvertImagew(int[][] A) {
+        int C = A[0].length;
+        for (int [] row : A) {
+            int l = 0, r = C - 1;
+            while (l <= r) {
+                // swap(r, l, r);
+                int t = 1 - row[l];
+                row[l] = 1 - row[r];
+                row[r] = t;
+                ++l;
+                --r;
+            }
+        }
+
+        return A;
+    }
 
 }
