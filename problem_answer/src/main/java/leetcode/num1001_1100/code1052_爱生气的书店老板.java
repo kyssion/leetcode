@@ -1,8 +1,43 @@
 package leetcode.num1001_1100;
 
 public class code1052_爱生气的书店老板 {
-    //?? 复杂度有点慢
+
+    public static void main(String[] args) {
+        System.out.println(new code1052_爱生气的书店老板().maxSatisfied(
+               new int[] {1,0,1,2,1,1,7,5},
+new int[]{0,1,0,1,0,1,0,1},
+        3
+        ));
+    }
+
     public int maxSatisfied(int[] customers, int[] grumpy, int X) {
+        int max = 0,length=customers.length;
+        for(int a=0;a<length;a++){
+            max += grumpy[a]==0?customers[a]:0;
+        }
+        if(X==0){
+            return max;
+        }
+
+        int newMax  = max;
+        for(int a=0;a<length;a++){
+            if(a<X){
+                newMax+=(grumpy[a]==1)?customers[a]:0;
+            }else{
+                if(grumpy[a]==1){
+                    newMax+=customers[a];
+                }
+                if(grumpy[a-X]==1){
+                    newMax-=customers[a-X];
+                }
+            }
+            max = Math.max(newMax,max);
+        }
+        return max;
+    }
+
+    //?? 复杂度有点慢
+    public int maxSatisfied2(int[] customers, int[] grumpy, int X) {
         int length = customers.length;
         int[] noS = new int[length];
         int[] hasS = new int[length];
