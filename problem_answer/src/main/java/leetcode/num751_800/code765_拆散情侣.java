@@ -62,7 +62,7 @@ public class code765_拆散情侣 {
     public int minSwapsCouples2(int[] row) {
         // 构建一个map映射全新
         int[] map = new int[row.length];
-        for(int a=0;a<row.length;a++){
+        for(int a=0;a<row.length;a++) {
             map[row[a]] = a;
         }
         int times = 0;
@@ -76,7 +76,7 @@ public class code765_拆散情侣 {
             }else{
                 int startIndex = a;
                 int startValue = row[a];
-                while(startValue!=-1){
+                while(startValue!=-1) {
                     int nextValue = row[startIndex]%2==0?row[startIndex]+1:row[startIndex]-1;
                     int nextIndex = map[nextValue];
                     row[startIndex] = -1;
