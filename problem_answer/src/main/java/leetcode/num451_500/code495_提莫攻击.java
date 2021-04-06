@@ -1,6 +1,5 @@
 package leetcode.num451_500;
 
-import leetcode.num1100_1150.code1143_最长公共子序列;
 
 public class code495_提莫攻击 {
     public static void main(String[] args) {
