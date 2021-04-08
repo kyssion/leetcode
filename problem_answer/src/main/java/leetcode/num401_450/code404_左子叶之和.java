@@ -2,7 +2,7 @@ package leetcode.num401_450;
 
 import leetcode.util.TreeNode;
 
-public class code403_左子叶之和 {
+public class code404_左子叶之和 {
     public int sumOfLeftLeaves(TreeNode root) {
         if(root==null){
             return 0;
