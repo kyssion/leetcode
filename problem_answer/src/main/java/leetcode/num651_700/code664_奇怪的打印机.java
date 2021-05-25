@@ -1,10 +1,12 @@
 package leetcode.num651_700;
 
+//todo 没有过
 public class code664_奇怪的打印机 {
     public static void main(String[] args) {
+        System.out.println(new code664_奇怪的打印机().strangePrinter("aa"));
         System.out.println(new code664_奇怪的打印机().strangePrinter("ababc"));
-        System.out.println(new code664_奇怪的打印机().strangePrinter("aaabbb"));
-
+        System.out.println(new code664_奇怪的打印机().strangePrinter("aba"));
+        System.out.println(new code664_奇怪的打印机().strangePrinter("aaabb"));
     }
     public int strangePrinter(String s) {
         int[][] dp = new int[s.length()][s.length()];
@@ -14,11 +16,22 @@ public class code664_奇怪的打印机 {
                 if (a==0){
                     dp[b][b] = 1;
                 }else{
-                   if(item[b]==item[b+a]){
-                       dp[b][b+a] = 1+dp[b+1][b+a-1];
+                    int start = b;
+                    int end = b+a;
+                    while(start<end&&item[start]==item[start+1]){
+                        start++;
+                    }
+                    while(start<end&&item[end]==item[end-1]){
+                        end--;
+                    }
+                    if (start==end){
+                        dp[b][b+a] = 1;
+                        continue;
+                    }
+                   if(item[start]==item[end]){
+                       dp[b][b+a] = 1+dp[start+1][end -1];
                    }else{
-                       //todo 重新更新一下为两个数字的艰巨
-                       dp[b][b+a] = 1+Math.min(dp[b][b+a-1],dp[b+1][b+a]);
+                       dp[b][b+a] = 1+Math.min(dp[start+1][b+a],dp[b][end-1]);
                    }
                 }
             }
