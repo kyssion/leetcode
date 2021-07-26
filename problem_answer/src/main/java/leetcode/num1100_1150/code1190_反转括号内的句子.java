@@ -1,6 +1,6 @@
 package leetcode.num1100_1150;
 
-//这里有一个坑啊， 这里应该使用入栈出栈的方法处理才行
+//todo 这里有一个坑啊， 这里应该使用入栈出栈的方法处理才行
 public class code1190_反转括号内的句子 {
     public static void main(String[] args) {
         System.out.println(new code1190_反转括号内的句子().reverseParentheses("a(bcdefghijkl(mno)p)q"));
