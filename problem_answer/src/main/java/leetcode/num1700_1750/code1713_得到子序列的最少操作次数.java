@@ -37,6 +37,6 @@ public class code1713_得到子序列的最少操作次数 {
 
     }
     public int minOperations(int[] target, int[] arr) {
-
+        return 1;
     }
 }
