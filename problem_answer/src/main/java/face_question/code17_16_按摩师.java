@@ -1,4 +1,4 @@
-package 面试题;
+package face_question;
 
 public class code17_16_按摩师 {
 

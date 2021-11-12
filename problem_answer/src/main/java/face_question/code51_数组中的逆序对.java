@@ -1,4 +1,4 @@
-package 面试题;
+package face_question;
 
 public class code51_数组中的逆序对 {
 

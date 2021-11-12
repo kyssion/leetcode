@@ -1,4 +1,4 @@
-package 面试题;
+package face_question;
 
 public class code16_11_跳水坂 {
     public int[] divingBoard_other(int shorter, int longer, int k) {

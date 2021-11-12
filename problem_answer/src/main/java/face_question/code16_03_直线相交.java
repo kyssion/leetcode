@@ -1,4 +1,4 @@
-package 面试题;
+package face_question;
 
 public class code16_03_直线相交 {
     class Solution {

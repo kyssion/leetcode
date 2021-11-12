@@ -1,7 +1,4 @@
-package 面试题;
-
-import java.util.HashSet;
-import java.util.Set;
+package face_question;
 
 public class code56_01_数组中数字出现的次数 {
     public int[] singleNumbers(int[] nums) {

@@ -1,4 +1,4 @@
-package 面试题;
+package face_question;
 
 public class code01_06_字符串压缩 {
 

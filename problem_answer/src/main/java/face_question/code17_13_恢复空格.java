@@ -1,4 +1,4 @@
-package 面试题;
+package face_question;
 
 import java.util.Arrays;
 import java.util.Collections;
