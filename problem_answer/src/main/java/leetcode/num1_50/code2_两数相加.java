@@ -35,12 +35,8 @@ public class code2_两数相加 {
             item.val %= 10;
             index.next = item;
             index = item;
-            if (l1 != null) {
-                l1 = l1.next;
-            }
-            if (l2 != null) {
-                l2 = l2.next;
-            }
+            l1 = l1 == null ? null : l1.next;
+            l2 = l2 == null ? null : l2.next;
         }
         if (before != 0) {
             index.next = new ListNode(before);
@@ -60,18 +56,19 @@ public class code2_两数相加 {
     }
 
     public ListNode createListNode(ListNode l1, ListNode l2, int before) {
-        ListNode head=null;
+        ListNode head = null;
         if (l1 != null || l2 != null || before != 0) {
             int value1 = l1 == null ? 0 : l1.val;
             int value2 = l2 == null ? 0 : l2.val;
             int carry = value1 + value2 + before;
-            head = new ListNode(carry%10);
+            head = new ListNode(carry % 10);
             head.val = carry % 10;
             before = carry / 10;
             ListNode l1Next = l1 != null ? l1.next : null;
             ListNode l2Next = l2 != null ? l2.next : null;
-            head.next = createListNode(l1Next,l2Next,before);
+            head.next = createListNode(l1Next, l2Next, before);
         }
         return head;
     }
+
 }

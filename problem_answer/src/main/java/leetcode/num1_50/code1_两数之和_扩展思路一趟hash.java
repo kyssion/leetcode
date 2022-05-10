@@ -2,6 +2,7 @@ package leetcode.num1_50;
 
 
 import java.util.HashMap;
+import java.util.Map;
 
 /**
  * 给定一个整数数组 nums 和一个目标值 target，请你在该数组中找出和为目标值的那 两个 整数，并返回他们的数组下标。
@@ -93,6 +94,25 @@ public class code1_两数之和_扩展思路一趟hash {
                 int index = target - nums[a];
                 map.put(index, a);
             }
+        }
+        throw new IllegalArgumentException("No two sum solution");
+    }
+
+    /**
+     * todo hash 的key 可以支持的方法
+     * @param nums
+     * @param target
+     * @return
+     */
+    public int[] twoSumV1(int[] nums, int target) {
+        Map<Integer,Integer> mapItem = new HashMap<>();
+        for (int i=0;i<nums.length;i++){
+            if (mapItem.containsKey(target-nums[i])){
+                return new int[]{
+                        mapItem.get(target-nums[i]),i
+                };
+            }
+            mapItem.put(nums[i],i);
         }
         throw new IllegalArgumentException("No two sum solution");
     }
