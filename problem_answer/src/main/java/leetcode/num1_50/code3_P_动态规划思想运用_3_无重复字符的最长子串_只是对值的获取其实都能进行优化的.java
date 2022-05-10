@@ -26,8 +26,9 @@ import java.util.Arrays;
 //TODO 考虑到关键点,重复的位置
 public class code3_P_动态规划思想运用_3_无重复字符的最长子串_只是对值的获取其实都能进行优化的 {
     public static void main(String[] args) {
-        System.out.println(new code3_P_动态规划思想运用_3_无重复字符的最长子串_只是对值的获取其实都能进行优化的().lengthOfLongestSubstring2(" "));
+        System.out.println(new code3_P_动态规划思想运用_3_无重复字符的最长子串_只是对值的获取其实都能进行优化的().lengthOfLongestSubstringV3("abba"));
     }
+
     /**
      * 简单暴力方法----
      * 本质上其实是双指针 ,  维护一个可变的双变量来维护左右
@@ -38,17 +39,17 @@ public class code3_P_动态规划思想运用_3_无重复字符的最长子串_�
     public int lengthOfLongestSubstring(String s) {
         char[] chars = s.toCharArray();
         int[] map = new int[26];
-        int length =0;
-        int iLength=0;
-        for (int a=0;a<chars.length;a++){
+        int length = 0;
+        int iLength = 0;
+        for (int a = 0; a < chars.length; a++) {
             initArr(map);
-            for (int b=a;b<chars.length;b++){
-                if(map[chars[a]-'a']!=0){
-                    length = Math.max(length,iLength);
-                    iLength=0;
+            for (int b = a; b < chars.length; b++) {
+                if (map[chars[a] - 'a'] != 0) {
+                    length = Math.max(length, iLength);
+                    iLength = 0;
                     break;
-                }else{
-                    map[chars[a]-'0']=1;
+                } else {
+                    map[chars[a] - '0'] = 1;
                     iLength++;
                 }
             }
@@ -64,27 +65,29 @@ public class code3_P_动态规划思想运用_3_无重复字符的最长子串_�
 
     /**
      * 优化思路, 这道题目其实限制了只有一个数字,所以只需要知道之前重复数字的位置就行了
+     *
      * @param s
      * @return
      */
-    public int lengthOfLongestSubstring2(String s){
+    public int lengthOfLongestSubstring2(String s) {
         int[] res = new int[256];
         int max = 0;
         int flag = -1;
         Arrays.fill(res, -1);
-        for(int i = 0; i < s.length(); i++){
+        for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
-            if(res[c] != -1){
+            if (res[c] != -1) {
                 flag = Math.max(flag, res[c]);
             }
             res[c] = i;
-            max = Math.max(max, i-flag);
+            max = Math.max(max, i - flag);
         }
         return max;
     }
 
     /**
      * 动态规划
+     *
      * @param s
      * @return
      */
@@ -102,6 +105,7 @@ public class code3_P_动态规划思想运用_3_无重复字符的最长子串_�
 
     /**
      * 双指针
+     *
      * @param s
      * @return
      */
@@ -111,16 +115,28 @@ public class code3_P_动态规划思想运用_3_无重复字符的最长子串_�
         int start = 0;
         int end = 0;
         char[] item = s.toCharArray();
-        while(end<item.length){
-            if(map[item[end]]==0){
+        while (end < item.length) {
+            if (map[item[end]] == 0) {
                 map[item[end]]++;
                 end++;
-                length = Math.max(end-start,length);
-            }else{
+                length = Math.max(end - start, length);
+            } else {
                 map[item[start]]--;
                 start++;
             }
         }
-        return Math.max(end-start,length);
+        return Math.max(end - start, length);
+    }
+
+
+    public int lengthOfLongestSubstringV3(String s) {
+        int[] indexArr = new int[256];
+        int maxlength = 0;
+        for (int i = 0, j = -1; i < s.length(); i++) {
+            j = Math.max(indexArr[s.charAt(i)] - 1, j);
+            indexArr[s.charAt(i)] = i + 1;
+            maxlength = Math.max(maxlength, i - j);
+        }
+        return maxlength;
     }
 }
