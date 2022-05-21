@@ -71,4 +71,22 @@ public class code2_两数相加 {
         return head;
     }
 
+
+    // 构建参数
+    public ListNode addTwoNumbersV3(ListNode l1, ListNode l2) {
+        ListNode base = new ListNode(0);
+        ListNode ans = base;
+        int speed = 0;
+        while (l1 != null || l2 != null || speed != 0) {
+            int num = (l1 == null ? 0 : l1.val) + (l2 == null ? 0 : l2.val) + speed;
+            speed = num >= 10 ? 1 : 0;
+            num = num % 10;
+            ans.next = new ListNode(num);
+            ans = ans.next;
+            l1 = l1 == null ? null : l1.next;
+            l2 = l2 == null ? null : l2.next;
+        }
+        return base.next;
+    }
+
 }

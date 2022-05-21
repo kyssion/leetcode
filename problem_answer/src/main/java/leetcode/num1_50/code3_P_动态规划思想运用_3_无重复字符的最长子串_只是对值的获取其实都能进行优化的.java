@@ -26,7 +26,7 @@ import java.util.Arrays;
 //TODO 考虑到关键点,重复的位置
 public class code3_P_动态规划思想运用_3_无重复字符的最长子串_只是对值的获取其实都能进行优化的 {
     public static void main(String[] args) {
-        System.out.println(new code3_P_动态规划思想运用_3_无重复字符的最长子串_只是对值的获取其实都能进行优化的().lengthOfLongestSubstringV3("abba"));
+        System.out.println(new code3_P_动态规划思想运用_3_无重复字符的最长子串_只是对值的获取其实都能进行优化的().lengthOfLongestSubstringV4("abcabcbb"));
     }
 
     /**
@@ -138,5 +138,18 @@ public class code3_P_动态规划思想运用_3_无重复字符的最长子串_�
             maxlength = Math.max(maxlength, i - j);
         }
         return maxlength;
+    }
+
+
+    public int lengthOfLongestSubstringV4(String s) {
+        int[] charMap = new int[255];
+        int start = 0, length = 0;
+        for (int a = 0; a < s.length(); a++) {
+            int beforeIndex = charMap[s.charAt(a)] - 1;
+            start = beforeIndex >= start ? beforeIndex + 1 : start;
+            charMap[s.charAt(a)] = a + 1;
+            length = Math.max(a - start + 1, length);
+        }
+        return length;
     }
 }

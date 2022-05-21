@@ -15,7 +15,7 @@ import java.util.Map;
  * <p>
  * 因为 nums[0] + nums[1] = 2 + 7 = 9
  * 所以返回 [0, 1]
- *
+ * <p>
  * 思路很简单 指定的值为X 一个数为a 那么 我们需要的数 肯定就是X-a 考虑到数组的遍历结构,我们只需要使用map记录是否出现过x-a就行了
  */
 
@@ -23,7 +23,7 @@ import java.util.Map;
 public class code1_两数之和_扩展思路一趟hash {
 
     public static void main(String[] args) {
-        int[] sss = new code1_两数之和_扩展思路一趟hash().twoSum3(new int[]{1, 4, 1,4}, 5);
+        int[] sss = new code1_两数之和_扩展思路一趟hash().twoSum3(new int[]{1, 4, 1, 4}, 5);
         System.out.println(sss);
     }
 
@@ -100,20 +100,35 @@ public class code1_两数之和_扩展思路一趟hash {
 
     /**
      * todo hash 的key 可以支持的方法
+     *
      * @param nums
      * @param target
      * @return
      */
     public int[] twoSumV1(int[] nums, int target) {
-        Map<Integer,Integer> mapItem = new HashMap<>();
-        for (int i=0;i<nums.length;i++){
-            if (mapItem.containsKey(target-nums[i])){
+        Map<Integer, Integer> mapItem = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) {
+            if (mapItem.containsKey(target - nums[i])) {
                 return new int[]{
-                        mapItem.get(target-nums[i]),i
+                        mapItem.get(target - nums[i]), i
                 };
             }
-            mapItem.put(nums[i],i);
+            mapItem.put(nums[i], i);
         }
         throw new IllegalArgumentException("No two sum solution");
     }
+
+    public int[] twoSum(int[] nums, int target) {
+        HashMap<Integer, Integer> toNum = new HashMap<>();
+        for (int a = 0; a < nums.length; a++) {
+            if (toNum.containsKey(target - nums[a])) {
+                return new int[]{
+                        toNum.get(target - nums[a]), a
+                };
+            }
+            toNum.put(nums[a], a);
+        }
+        return null;
+    }
+
 }
