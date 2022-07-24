@@ -20,6 +20,18 @@ import java.util.ArrayList;
 //TODO malache算法 , 利用了回文串的性质
 public class code5_回文子串 {
 
+    public String longestPalindrome(String s) {
+        char[] item = s.toCharArray();
+        int[] dp = new int[item.length*2+1];
+        int index = 0;
+        int start = 0, end = item.length-1;
+        while(index < end){
+
+        }
+        return "";
+    }
+
+
     public static void main(String[] args) {
         System.out.println(new code5_回文子串().longestPalindrome3("abccbssaassbzo"));
     }
@@ -30,7 +42,7 @@ public class code5_回文子串 {
      * @param s
      * @return
      */
-    public String longestPalindrome(String s) {
+    public String longestPalindrome4(String s) {
         if(s.length()==0){
             return s;
         }
