@@ -62,6 +62,7 @@ public class code5_回文子串 {
             }else{
                 center = a;
                 dp[a] = 0;
+
             }
             while(dp[a]<=a&&a+dp[a]<item.length&&item[a-dp[a]]==item[a+dp[a]]){
                 dp[a]++;
