@@ -1,6 +1,8 @@
 package leetcode.num1_50;
 
 
+import leetcode.util.ShowUtil;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -24,7 +26,7 @@ public class code1_两数之和_扩展思路一趟hash {
 
     public static void main(String[] args) {
         int[] sss = new code1_两数之和_扩展思路一趟hash().twoSum3(new int[]{1, 4, 1, 4}, 5);
-        System.out.println(sss);
+        ShowUtil.showArr(sss);
     }
 
     /**
