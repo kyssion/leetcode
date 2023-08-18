@@ -30,7 +30,7 @@ public class code_1143_最长公共自序列 {
         return getWay(pizzaChat,k,dp,0, 0,iLength, jLength);
     }
     public int getWay(char[][] pizzaArr , int k , int[][] dp , int iStart , int jStart, int iLength , int jLength){
-
+        return 0;
     }
     public static void main(String[] args) {
         System.out.println(new code_1143_最长公共自序列().longestCommonSubsequence("ezupkr","ubmrapg"));
