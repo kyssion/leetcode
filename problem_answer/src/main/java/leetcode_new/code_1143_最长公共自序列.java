@@ -13,7 +13,27 @@ public class code_1143_最长公共自序列 {
        }
        return ans[ans.length-1];
     }
+
+
+    // 1444 切披萨的方块数
+    public int ways(String[] pizza, int k) {
+        if (pizza.length == 0 || pizza[0].length()==0){
+            return 0;
+        }
+        int iLength = pizza.length;
+        int jLength = pizza[0].length();
+        int[][] dp = new int[iLength][jLength];
+        char[][] pizzaChat = new char[iLength][jLength];
+        for (int a=0;a<pizza.length;a++){
+            pizzaChat[a] = pizza[0].toCharArray();
+        }
+        return getWay(pizzaChat,k,dp,0, 0,iLength, jLength);
+    }
+    public int getWay(char[][] pizzaArr , int k , int[][] dp , int iStart , int jStart, int iLength , int jLength){
+
+    }
     public static void main(String[] args) {
         System.out.println(new code_1143_最长公共自序列().longestCommonSubsequence("ezupkr","ubmrapg"));
     }
 }
+
