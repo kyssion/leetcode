@@ -3,12 +3,68 @@ package leetcode.num2001_2500;
 public class code2337_移动片段得到字符串 {
     public static void main(String[] args) {
         System.out.println(new code2337_移动片段得到字符串().canChange("_L__R__R_", "L______RR"));
+        System.out.println(new code2337_移动片段得到字符串().canChange("RRL", "RRL"));
+        System.out.println(new code2337_移动片段得到字符串().canChange("_R", "RRL"));
+
     }
 
 
     // 想复杂了 ， 先 从左到右动 L , 在从右想左动R ，就OK
     public boolean canChange(String start, String target){
-        return false;
+        if (start.length() != target.length()){
+            return false;
+        }
+        char[] startChars = start.toCharArray();
+        char[] targetChars = target.toCharArray();
+        // 先调整L
+        for (int a=0,b=0;a<targetChars.length;a++){
+            if (targetChars[a]=='L'){
+                while(b< startChars.length){
+                    if (startChars[b]=='R'){
+                        return false;
+                    }
+                    if (startChars[b]=='L'){
+                        break;
+                    }
+                    b++;
+                }
+                if (b<a){
+                    return false;
+                }
+                startChars[a] = 'L';
+                startChars[b] = '_';
+                b= a+1;
+            }
+            if (targetChars[a]=='R'){
+                // R的处理首将下标移动到ab相等
+                int nextOne = b+1;
+                while(b<a&& nextOne < targetChars.length){
+                    if (startChars[b]=='_'){
+                        b++;
+                        nextOne++;
+                        continue;
+                    }
+                    if (startChars[b]=='L'){
+                        return false;
+                    }
+                    while(nextOne<targetChars.length&&startChars[nextOne]=='R'){
+                        nextOne++;
+                    }
+                    if (startChars[nextOne]=='L'){
+                        return false;
+                    }
+                    startChars[b] = '_';
+                    startChars[nextOne] = 'R';
+                    b++;
+                    nextOne++;
+                }
+                if (a!=b || startChars[a]!=startChars[b]){
+                        return false;
+                }
+                b++;
+            }
+        }
+        return true;
     }
 
     // 失败的条件 只有一种 ， target的L 做前缀> target , targe R 的右前缀> start , 不过这个有个特殊的点就是前面会影响后面，我们可以用双指针双向逼近来处理
