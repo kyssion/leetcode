@@ -4,7 +4,9 @@ public class code2337_移动片段得到字符串 {
     public static void main(String[] args) {
         System.out.println(new code2337_移动片段得到字符串().canChange("_L__R__R_", "L______RR"));
         System.out.println(new code2337_移动片段得到字符串().canChange("RRL", "RRL"));
-        System.out.println(new code2337_移动片段得到字符串().canChange("_R", "RRL"));
+        System.out.println(new code2337_移动片段得到字符串().canChange("_R", "R_"));
+        System.out.println(new code2337_移动片段得到字符串().canChange("_L__R__R_L", "L______RR_"));
+
 
     }
 
@@ -18,6 +20,18 @@ public class code2337_移动片段得到字符串 {
         char[] targetChars = target.toCharArray();
         // 先调整L
         for (int a=0,b=0;a<targetChars.length;a++){
+            if (targetChars[a]=='_'){
+                if (startChars[b]=='_'){
+                    continue;
+                }
+                if (startChars[b]=='R'&&(b+1<targetChars.length) && targetChars[b+1]=='_'){
+                    startChars[b]='_';
+                    startChars[b+1]='R';
+                    b++;
+                    continue;
+                }
+                return false;
+            }
             if (targetChars[a]=='L'){
                 while(b< startChars.length){
                     if (startChars[b]=='R'){
@@ -39,26 +53,28 @@ public class code2337_移动片段得到字符串 {
                 // R的处理首将下标移动到ab相等
                 int nextOne = b+1;
                 while(b<a&& nextOne < targetChars.length){
-                    if (startChars[b]=='_'){
-                        b++;
-                        nextOne++;
-                        continue;
-                    }
                     if (startChars[b]=='L'){
                         return false;
                     }
-                    while(nextOne<targetChars.length&&startChars[nextOne]=='R'){
+                    if (startChars[b]=='_'){
+                        b++;nextOne++;
+                        continue;
+                    }
+                    while(nextOne<startChars.length){
+                        if (startChars[nextOne]=='L'){
+                            return false;
+                        }
+                        if (startChars[nextOne]=='_'){
+                            break;
+                        }
                         nextOne++;
                     }
-                    if (startChars[nextOne]=='L'){
-                        return false;
-                    }
-                    startChars[b] = '_';
+                    startChars[b]='_';
                     startChars[nextOne] = 'R';
                     b++;
                     nextOne++;
                 }
-                if (a!=b || startChars[a]!=startChars[b]){
+                if (a!=b || startChars[a]!=targetChars[b]){
                         return false;
                 }
                 b++;
