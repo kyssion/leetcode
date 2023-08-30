@@ -6,9 +6,9 @@ import java.util.List;
 public class code228_汇总区间 {
     public static void main(String[] args) {
         List<String> ll
-                = new code228_汇总区间().summaryRanges(
+                = new code228_汇总区间().summaryRangesV2(
                 new int[]{
-                        0,2,3,4,6,8,9
+                        -2147483648,-2147483647,2147483647
                 }
         );
         System.out.println();
@@ -42,6 +42,29 @@ public class code228_汇总区间 {
             list.add("" + nums[start] + "->" + nums[end-1]);
         }
         return list;
+    }
+
+
+
+    // 2023-
+    public List<String> summaryRangesV2(int[] nums) {
+        List<String> ans = new ArrayList<>();
+        if (nums.length == 0){
+            return ans;
+        }
+        int before = 0;
+        for (int a=1;a<nums.length;a++){
+            if(nums[a]>1+nums[a-1]){
+                if (before>=a-1){
+                    ans.add(String.valueOf(nums[before]));
+                }else{
+                    ans.add(nums[before]+"->"+nums[a-1]);
+                }
+                before = a;
+            }
+        }
+        ans.add(before==nums.length-1?String.valueOf(nums[before]):nums[before]+"->"+nums[nums.length-1]);
+        return ans;
     }
 
 }
