@@ -1,5 +1,10 @@
 package leetcode_new;
 
+import java.util.ArrayDeque;
+import java.util.HashSet;
+import java.util.Queue;
+import java.util.Set;
+
 public class code_1143_最长公共自序列 {
     public int longestCommonSubsequence(String text1, String text2) {
        int[] ans = new int[text2.length()];
@@ -34,6 +39,10 @@ public class code_1143_最长公共自序列 {
     }
     public static void main(String[] args) {
         System.out.println(new code_1143_最长公共自序列().longestCommonSubsequence("ezupkr","ubmrapg"));
+    }
+
+    public int minimumJumps(int[] forbidden, int a, int b, int x) {
+
     }
 }
 
