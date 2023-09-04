@@ -39,4 +39,15 @@ public class code169_求众数 {
         }
         return mj;
     }
+
+    public void rotate(int[] nums, int k) {
+        int[] ans = new int[k];
+        for (int a=nums.length-k,b=0;a<nums.length;a++,b++){
+            ans[b] = nums[a];
+        }
+        for (int a= nums.length-k-1,b=nums.length-1;a>=0;a--,b--){
+            nums[b] = nums[a];
+        }
+        System.arraycopy(ans, 0, nums, 0, k);
+    }
 }
