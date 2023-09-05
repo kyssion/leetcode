@@ -41,8 +41,5 @@ public class code_1143_最长公共自序列 {
         System.out.println(new code_1143_最长公共自序列().longestCommonSubsequence("ezupkr","ubmrapg"));
     }
 
-    public int minimumJumps(int[] forbidden, int a, int b, int x) {
-
-    }
 }
 
