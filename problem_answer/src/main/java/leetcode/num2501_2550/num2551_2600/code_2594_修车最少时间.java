@@ -8,7 +8,7 @@ public class code_2594_修车最少时间 {
     //请你返回修理所有汽车 最少 需要多少时间。
     //
     //注意：所有机械工可以同时修理汽车。
-    public long repairCars(int[] ranks, int cars) {
+    public int[] repairCars(int[] ranks, int cars) {
         int[][] dp = new int[101][cars]; // touX个个人 ， 修 cars 量车需要的时间
         dp[0][0] = Integer.MAX_VALUE;
         int[] rMap = new int[101]; // 功耗x 一次可以修

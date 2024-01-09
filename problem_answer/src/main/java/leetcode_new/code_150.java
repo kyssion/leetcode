@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 public class code_150 {
+
     public static void main(String[] args) {
         System.out.println(new code_150().removeElement(new int[]{0,1,2,2,3,0,4,2},2));
     }
