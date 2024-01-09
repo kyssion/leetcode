@@ -1,5 +1,10 @@
 package leetcode_new;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 public class code_150 {
     public static void main(String[] args) {
         System.out.println(new code_150().removeElement(new int[]{0,1,2,2,3,0,4,2},2));
@@ -39,5 +44,45 @@ public class code_150 {
             }
         }
         return start;
+    }
+    class RandomizedSet{
+        int[] info ;
+        int len ;
+        Map<Integer,Integer> map;
+        public RandomizedSet() {
+            info = new int[300000];
+            len = 0;
+            map = new HashMap<>();
+        }
+
+        public boolean insert(int val) {
+            if (map.containsKey(val)){
+                return false;
+            }
+            info[len] = val;
+            map.put(val, len);
+            len++;
+            return true;
+        }
+
+        public boolean remove(int val) {
+            if(!map.containsKey(val)){
+                return false;
+            }
+            int last = info[len-1];
+            int index = map.remove(val);
+            info[index] = info[len-1];
+            if (index != len -1){
+                map.put(last,index);
+            }
+            len--;
+            return true;
+        }
+
+
+        public int getRandom() {
+            int i = (int) (Math.random()*len);
+            return info[i%len];
+        }
     }
 }
