@@ -40,10 +40,10 @@ public class code683_K个关闭的灯泡 {
                     if (right-1==left){
                         minDay = Integer.MAX_VALUE;
                     }else{
-                        minDay = dataInfo[right-1][0];
-                    }
-                    for(int a=left+1;a<right;a++){
-                        minDay = Math.min(minDay,dataInfo[a][0]);
+                        minDay = dataInfo[right][0];
+                        for(int a=left+1;a<right;a++){
+                            minDay = Math.min(minDay,dataInfo[a][0]);
+                        }
                     }
                 }
             }
