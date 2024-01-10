@@ -36,6 +36,7 @@ public class code683_K个关闭的灯泡 {
                     while(dataInfo[left][0]!=minDay){
                         left++;
                     }
+                    // todo right - 1 , 这个地方需要特殊处理一下 .
                     if (right-1==left){
                         minDay = Integer.MAX_VALUE;
                     }else{
