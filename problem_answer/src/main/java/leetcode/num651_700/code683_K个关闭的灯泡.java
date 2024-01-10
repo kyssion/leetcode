@@ -7,6 +7,7 @@ import java.util.Comparator;
 
 public class code683_K个关闭的灯泡 {
 
+    // 方法1 : 排序加区间匹配 -> 有点笨 效果太差 .
     public int kEmptySlots(int[] bulbs, int k) {
         int[][] dataInfo = new int[bulbs.length][2];
         for(int a=0;a<bulbs.length;a++){
@@ -35,7 +36,11 @@ public class code683_K个关闭的灯泡 {
                     while(dataInfo[left][0]!=minDay){
                         left++;
                     }
-                    minDay = dataInfo[right][0];
+                    if (right-1==left){
+                        minDay = Integer.MAX_VALUE;
+                    }else{
+                        minDay = dataInfo[right-1][0];
+                    }
                     for(int a=left+1;a<right;a++){
                         minDay = Math.min(minDay,dataInfo[a][0]);
                     }
@@ -47,9 +52,7 @@ public class code683_K个关闭的灯泡 {
 
     public static void main(String[] args) {
         System.out.println( new code683_K个关闭的灯泡().kEmptySlots(
-                new int[]{90,38,67,70,99,63,71,55,96,7,97,15,73,4,77,35,52,66,89,57,42,19,37,85,21,8,1,49,64,44,88,16,72,53,45,41,22,
-                        75,76,48,83,79,12,25,47,93,46,84,95,82,27,2,39,69,100,24,91,17,6,58,18,32,34,31,3,29,30,11,50,86,5,23,68,61,51,
-                        36,33,87,74,43,28,26,9,98,65,20,40,59,56,62,13,10,14,94,60,78,92,54,81,80}, 9
+                new int[]{1,2,3,4,5,7,6}, 1
         ));
     }
 }
