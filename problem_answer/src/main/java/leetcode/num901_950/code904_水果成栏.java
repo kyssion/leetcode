@@ -3,9 +3,50 @@ package leetcode.num901_950;
 import leetcode_new.code_2707;
 
 public class code904_水果成栏 {
-
-
-    // 这种写法 边界判断有问题 , 需要重新梳理一下思路 ..
+    public int totalFruitV2(int[] fruits) {
+        int j=0;
+        int length=1;
+        int maxLength=0;
+        int[] classes={0,0};
+        if(fruits.length==1) return 1;
+        classes[0]=fruits[0];
+        classes[1]=fruits[0];
+        for(int i=1;i<fruits.length;i++){
+            if(fruits[i]==classes[0]||fruits[i]==classes[1]){
+                length++;
+                if(maxLength<length) maxLength=length;
+            }else if(classes[0]==classes[1]){
+                classes[1]=fruits[i];
+                length++;
+                if(maxLength<length) maxLength=length;
+            }else{
+                classes[0]=fruits[i-1];
+                classes[1]=fruits[i];
+                j=i-1;
+                length=1;
+                while(fruits[j]==classes[0]){
+                    j--;
+                    length++;
+                }
+                if(maxLength<length) maxLength=length;
+            }
+        }
+        return maxLength;
+    }
+    // todo    滑动窗口
+    public int totalFruit(int[] fruits){
+        int[] window = new int[fruits.length+1];
+        int l = 0, r = 0,ans = 0,same = 0;
+        while(r< fruits.length) {
+            if (window[fruits[r++]]++==0) same++;
+            while(same>2){
+                if (--window[fruits[l++]]==0)same--;
+            }
+            ans = Math.max(ans, r-l);
+        }
+        return ans;
+    }
+    // 这种写法 其实水果满了 , 本质上就是最后两个果子
     public int totalFruit_error(int[] fruits) {
         if (fruits.length <= 2) {
             return fruits.length;
@@ -49,13 +90,13 @@ public class code904_水果成栏 {
 //        ));
         System.out.println(new code904_水果成栏().totalFruit(
                 new int[]{
-                        0,1,1,4,3
+                       1,2,1
                 }
         ));
     }
 
     // todo 双指针  这个代码太丑了, 优化下
-    public int totalFruit(int[] fruits) {
+    public int totalFruitV3(int[] fruits) {
         int[] basket = new int[2];
         int total = 0;
         int numNow = 0;int maxNum = 0;
