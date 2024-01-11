@@ -3,15 +3,15 @@ package leetcode.num2601_2650;
 public class code2645_构造有效字符串的最少插入数 {
 
 
-    // 动态规划
+    // 动态规划 其实还能假设 如果只有a位置成功 , 那么
     public int addMinimumV5(String word){
         int[] dp = new int[word.length()];
         dp[0] = 2;
         for (int a=1;a<word.length();a++){
-            if (word.charAt(a)-word.charAt(a-1)==1){
+            if (word.charAt(a)-word.charAt(a-1)>0){
                 dp[a] = dp[a-1]-1;
             }else{
-                dp[a] = dp[a]+2;
+                dp[a] = dp[a-1]+2;
             }
         }
         return dp[word.length()-1];
