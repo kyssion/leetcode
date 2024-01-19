@@ -9,7 +9,7 @@ public class code2809_使数组和小于等于x的最少时间 {
     }
 
     public int minimumTime(List<Integer> nums1, List<Integer> nums2, int x) {
-
+        return 1;
     }
 
 }
