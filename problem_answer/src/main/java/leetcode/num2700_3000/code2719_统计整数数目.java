@@ -1,4 +1,4 @@
-package leetcode.num2700_2800;
+package leetcode.num2700_3000;
 
 public class code2719_统计整数数目 {
     public int count(String num1, String num2, int min_sum, int max_sum) {

@@ -1,4 +1,4 @@
-package leetcode.num2700_2800;
+package leetcode.num2700_3000;
 
 import java.util.List;
 
