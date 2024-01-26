@@ -11,13 +11,28 @@ import java.util.List;
 public class code2865_美丽塔1 {
 
     public static void main(String[] args) {
-        System.out.println(new code2865_美丽塔1().maximumSumOfHeights(
-                BuildUtil.createIntegerList(
-                        new int[]{
-                                1000000000,1000000000,1000000000
-                        }
-                )
+        System.out.println(new code2865_美丽塔1().sumIndicesWithKSetBits(
+                BuildUtil.createIntegerList(new int[]{5,10,1,5,2,1}),1
         ));
+    }
+
+    public int sumIndicesWithKSetBits(List<Integer> nums, int k) {
+        int ans = 0;
+        for(int a=0;a<nums.size();a++){
+            if(BitCount2(a)==k){
+                ans+= nums.get(a);
+            }
+        }
+        return ans;
+    }
+
+    public int BitCount2( int n) {
+         int c =0 ;
+        for (c =0; n!=0; ++c)
+        {
+            n &= (n -1) ; // 清除最低位的1
+        }
+        return c ;
     }
 
     // 没啥就是单调数组
