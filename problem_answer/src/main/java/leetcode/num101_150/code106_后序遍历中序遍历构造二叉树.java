@@ -42,4 +42,28 @@ public class code106_后序遍历中序遍历构造二叉树 {
         treeNode.left = ans(postorder,inorder,start,index-1);
         return treeNode;
     }
+
+
+    // todo code 2907. 价格递增的最大利润三元组 I
+    public int maxProfit(int[] prices, int[] profits) {
+        for (int a=profits.length-1;a>=0;a--){
+            int profitsNow = profits[a];
+            for (int b=0;b<a;b++){
+                if (prices[b]<=profits[b]&&profits[b]+prices[a]>profitsNow){
+                    profitsNow = profits[b]+prices[a];
+                }
+            }
+        }
+        int max = 0;
+        for (int a=profits.length-1;a>=0;a--){
+            int profitsNow = profits[a];
+            for (int b=0;b<a;b++){
+                if (prices[b]<=profits[b]&&profits[b]+prices[a]>profitsNow){
+                    profitsNow = profits[b]+prices[a];
+                }
+            }
+            max = Math.max(profitsNow,max);
+        }
+        return max;
+    }
 }

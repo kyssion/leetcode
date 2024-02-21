@@ -1,6 +1,9 @@
 package leetcode.util;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
 
 public class ShowUtil {
     public static <T> void showList(List<T> list,boolean n) {
@@ -55,5 +58,27 @@ public class ShowUtil {
             listNode = listNode.next;
         }
         System.out.println();
+    }
+
+    public static void showTreeNode(TreeNode treeNode){
+        if (treeNode==null){
+            return;
+        }
+        Queue<TreeNode> itemArr = new LinkedList<>();
+        itemArr.add(treeNode);
+        while(itemArr.size()!=0){
+            TreeNode node = itemArr.poll();
+            System.out.print(node.val+" ");
+            if (node.left==null){
+                System.out.print("null ");
+            }else{
+                itemArr.add(node.left);
+            }
+            if (node.right==null){
+                System.out.print("null ");
+            }else{
+                itemArr.add(node.right);
+            }
+        }
     }
 }
