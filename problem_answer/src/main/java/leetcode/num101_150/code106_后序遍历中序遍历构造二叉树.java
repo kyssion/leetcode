@@ -44,26 +44,24 @@ public class code106_后序遍历中序遍历构造二叉树 {
     }
 
 
-    // todo code 2907. 价格递增的最大利润三元组 I
-    public int maxProfit(int[] prices, int[] profits) {
-        for (int a=profits.length-1;a>=0;a--){
-            int profitsNow = profits[a];
-            for (int b=0;b<a;b++){
-                if (prices[b]<=profits[b]&&profits[b]+prices[a]>profitsNow){
-                    profitsNow = profits[b]+prices[a];
-                }
-            }
-        }
-        int max = 0;
-        for (int a=profits.length-1;a>=0;a--){
-            int profitsNow = profits[a];
-            for (int b=0;b<a;b++){
-                if (prices[b]<=profits[b]&&profits[b]+prices[a]>profitsNow){
-                    profitsNow = profits[b]+prices[a];
-                }
-            }
-            max = Math.max(profitsNow,max);
-        }
-        return max;
+    int index = 0;
+    // 前序加后续生成二叉树 .   前序+后续 , 不能生成唯一的二叉树
+    public TreeNode constructFromPrePost(int[] preorder, int[] postorder) {
+        index = 0;
+        return constructFromPrePostTree(preorder, postorder , 0, preorder.length-1);
     }
+
+    private TreeNode constructFromPrePostTree(int[] preorder, int[] postorder, int start, int end) {
+        TreeNode now = new TreeNode(preorder[index]);
+        int nextIndex = end;
+        for (int a=start;a<=end;a++){
+            if(postorder[a] == preorder[index]){
+                nextIndex = a;
+                break;
+            }
+        }
+        return now;
+    }
+
 }
+
