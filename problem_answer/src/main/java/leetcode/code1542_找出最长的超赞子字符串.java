@@ -24,4 +24,5 @@ public class code1542_找出最长的超赞子字符串 {
         }
         return baseLenght;
     }
+
 }
