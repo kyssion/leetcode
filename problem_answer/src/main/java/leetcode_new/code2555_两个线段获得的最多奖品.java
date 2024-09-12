@@ -19,6 +19,9 @@ public class code2555_两个线段获得的最多奖品 {
                 }
             }
         }
-        return 0;
+        for(int i=1; i<dp.length;i++){
+            dp[i] = Math.max(dp[i-1],dp[i]+dp[beforeIndex[i]-1]);
+        }
+        return dp[prizePositions.length-1];
     }
 }
