@@ -1,8 +1,4 @@
-package leetcode.num3000_3050;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Random;
+package leetcode.num3000;
 
 public class code3138_同位字符串连接的最小长度 {
     public static void main(String[] args) {

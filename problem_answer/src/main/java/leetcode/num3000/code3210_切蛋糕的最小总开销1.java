@@ -1,6 +1,5 @@
-package leetcode.num3200_3250;
+package leetcode.num3000;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.stream.IntStream;
 

@@ -1,4 +1,4 @@
-package leetcode.num3050_3100;
+package leetcode.num3000;
 
 public class code3083_字符串及其反转中是否存在同一子字符串 {
     public boolean isSubstringPresent(String s) {
