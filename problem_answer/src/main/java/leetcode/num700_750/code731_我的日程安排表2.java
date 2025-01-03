@@ -29,34 +29,32 @@ public class code731_我的日程安排表2 {
         public boolean book(int startTime, int endTime) {
             Item item = header.next;
             Item before = header;
-            int beforeNum = 0;
             while(item != null){
-                if (item.end>=startTime&&item.start<=startTime){
-                    beforeNum++;
+                if(item.end<=startTime||item.start>=endTime){
+                    item =item.next;
+                    before = before.next;
+                    continue;
                 }
-                if (beforeNum>=2){
-                    return false;
-                }
-                if(item.start >startTime){
-                    int beforeNext = 0;
-                    Item checkItem = item;
-                    while(checkItem != null&& item.start<endTime){
-                        beforeNext++;
-                        if (beforeNum+beforeNext>=2){
-                            return false;
-                        }
-                        checkItem = checkItem.next;
+                Item start = item;
+                Item itemNext = item.next;
+                while(itemNext != null&&itemNext.start<endTime){
+                    if (itemNext.start<item.end){
+                        return false;
                     }
-                    break;
+                    itemNext = itemNext.next;
+                    item = item.next;
                 }
-                item= item.next;
-                before= before.next;
+                Item newOne = new Item();
+                newOne.start= startTime;
+                newOne.end = endTime;
+                newOne.next = start.next;
+                start.next = newOne;
+                return true;
             }
-            Item newItem = new Item();
-            newItem.start=startTime;
-            newItem.end=endTime;
-            newItem.next=item;
-            before.next = newItem;
+            Item newOne = new Item();
+            newOne.start= startTime;
+            newOne.end = endTime;
+            before.next = newOne;
             return true;
         }
     }
