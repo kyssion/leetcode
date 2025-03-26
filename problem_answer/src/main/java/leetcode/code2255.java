@@ -7,19 +7,7 @@ public class code2255 {
     public static void main(String[] args) {
 
     }
-    public int countPrefixes(String[] words, String s) {
-
-        int sum = 0;
-        for (String word : words) {
-
-            if (s.startsWith(word)) {
-                sum++;
-            }
-        }
-        return sum;
-    }
     public int countPrefixesV3(String[] words, String s) {
-
         int sum = 0;
         for (String word : words) {
 
