@@ -22,6 +22,7 @@ public class code2873_有序三元组中的最大值 {
         }
         return res;
     }
+
     public long maximumTripletValue(int[] nums) {
         long ans = 0;int index = 1,nextMax = 0,sub =0;
         while(index<nums.length-1){
