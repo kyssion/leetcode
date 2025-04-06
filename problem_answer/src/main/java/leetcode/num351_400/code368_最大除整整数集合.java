@@ -1,9 +1,6 @@
 package leetcode.num351_400;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 
 public class code368_最大除整整数集合 {
 
@@ -13,6 +10,52 @@ public class code368_最大除整整数集合 {
 
                 }
         );
+    }
+
+
+    // todo 这道题 .... 结果其实并不需要排序 只要输出就可以了
+    public List<Integer> largestDivisibleSubsetV3(int[] nums) {
+        int[][] index = new int[nums.length][2];
+        for (int i = 0; i < nums.length; i++) {
+            index[i][0] = nums[i];
+            index[i][1] = i;
+        }
+        Arrays.sort(index, Comparator.comparingInt(a -> a[0]));
+        int maxIndex = 0;
+        int[][] dp = new int[nums.length][2];
+        for (int i = 0; i < index.length; i++) {
+            int numNow =index[i][0];
+            int nowLength = 1;
+            int nowBefore = i;
+            for(int j=0;j<i;j++){
+                int tryNow = index[j][0];
+                if(numNow%tryNow==0 && nowLength<dp[j][1]+1){
+                    nowBefore = j;
+                    nowLength = dp[j][1]+1;
+                }
+            }
+            dp[i][0] = nowBefore;
+            dp[i][1] = nowLength;
+            if(dp[maxIndex][1]<nowLength){
+                maxIndex = i;
+            }
+        }
+        int[][] ans = new int[dp[maxIndex][1]][2];
+        int i = 0;
+        while(maxIndex!=dp[maxIndex][0]){
+            ans[i][0] = index[maxIndex][0];
+            ans[i][1] = index[maxIndex][1];
+            maxIndex=dp[maxIndex][0];
+            i++;
+        }
+        ans[i][0] = index[maxIndex][0];
+        ans[i][1] = index[maxIndex][1];
+        Arrays.sort(ans, Comparator.comparingInt(a -> a[1]));
+        List<Integer> ansList = new ArrayList<>();
+        for (int[] an : ans) {
+            ansList.add(an[0]);
+        }
+        return ansList;
     }
 
     /**
