@@ -4,7 +4,36 @@ public class code416_分割等和子集{
     public static void main(String[] args) {
         System.out.println(new code416_分割等和子集().canPartition(new int[]{1,5,11,5}));
     }
-    public boolean canPartition(int[] nums) {
+    // todo 这个dp在反思一下啊, dp这个能正就能负换个角度想就行了
+
+    public boolean canPartition(int[] nums){
+        int all = 0;
+        for(int item:nums){
+            all+=item;
+        }
+        if (all%2!=0){
+            return false;
+        }
+        int mu = all/2;
+        boolean[] dp = new boolean[mu+1];
+        for(int a:nums){
+            for (int b=mu;b>=0;b--){
+                if(b == a){
+                    dp[b] = true;
+                    continue;
+                }
+                if(b-a>=0&&dp[b-a]){
+                    dp[b] = true;
+                }
+            }
+            if(dp[mu]){
+                return true;
+            }
+        }
+        return dp[mu];
+    }
+
+    public boolean canPartitionV2(int[] nums) {
         int all = 0;
         for(int item:nums){
             all+=item;
