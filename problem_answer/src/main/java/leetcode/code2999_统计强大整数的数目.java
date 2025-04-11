@@ -1,11 +1,26 @@
 package leetcode;
 
+import leetcode.util.ShowUtil;
+
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class code2999_统计强大整数的数目 {
 
     // todo 一个思路 区间可以用大范围减小范围
     public static void main(String[] args) {
+
+        int[] nIs1 = new int[]{11,22,33,44,55,66,77,88,99};
+        List<Integer> ans = new ArrayList<>();
+        for(int a=10;a<=99;a++){
+            for(int b=0;b<=99;b++){
+                if(a/10+a%10==b/10+b%10){
+                    ans.add(a*100+b);
+                }
+            }
+        }
+        ShowUtil.showList2(ans,false);
 
         code2999_统计强大整数的数目 c = new code2999_统计强大整数的数目();
 //        System.out.println(c.numberOfPowerfulInt(1,6000,4, "124")); // 5
