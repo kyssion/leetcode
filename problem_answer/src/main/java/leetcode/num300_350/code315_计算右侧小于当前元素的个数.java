@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 类似 逆序对这道经典的题目
+ * 类似 逆序对这道经典的题目  用的归并排序
  */
 public class code315_计算右侧小于当前元素的个数 {
 
