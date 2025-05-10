@@ -41,4 +41,33 @@ public class code2918_数组的最小相等和 {
         }
         return n2;
     }
+
+
+
+    public boolean threeConsecutiveOdds(int[] arr) {
+        if(arr.length<3){
+            return false;
+        }
+        int num =0;
+        int index = 0;
+        while(index<3){
+            if(arr[index]%2!=0){
+                num++;
+            }
+            index++;
+        }
+        while(index<arr.length){
+            if(arr[index]%2!=0){
+                num++;
+            }
+            if(arr[index-2]%2!=0){
+                num--;
+            }
+            if(num==3){
+                return true;
+            }
+            index++;
+        }
+        return num==3;
+    }
 }
