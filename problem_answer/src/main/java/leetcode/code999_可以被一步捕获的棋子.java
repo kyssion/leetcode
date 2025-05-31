@@ -1,4 +1,4 @@
-package new_leetcode;
+package leetcode;
 
 public class code999_可以被一步捕获的棋子 {
     public int numRookCaptures(char[][] board) {
