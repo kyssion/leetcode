@@ -5,11 +5,7 @@ import java.util.*;
 
 public class code1857 {
     public static void main(String[] args) {
-        System.out.println(
-                new Main().snakesAndLadders(
-                        new int[][] {{-1,-1,-1,-1,-1,-1},{-1,-1,-1,-1,-1,-1},{-1,-1,-1,-1,-1,-1},{-1,35,-1,-1,13,-1},{-1,-1,-1,-1,-1,-1},{-1,15,-1,-1,-1,-1}}
-                )
-        );
+
     }
 
     public int snakesAndLadders(int[][] board) {

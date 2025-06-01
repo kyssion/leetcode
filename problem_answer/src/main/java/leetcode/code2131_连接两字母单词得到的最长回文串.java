@@ -10,7 +10,7 @@ public class code2131_连接两字母单词得到的最长回文串 {
     }
     public int longestPalindrome(String[] words) {
         int length = 0;
-        Map<String,Integer> map = new HashMap<>();``        `    ``    N
+        Map<String,Integer> map = new HashMap<>();
         for(int a=0;a< words.length;a++){
             String key = words[a];
             if(map.containsKey(key)){
