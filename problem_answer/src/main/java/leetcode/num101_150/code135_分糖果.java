@@ -10,6 +10,36 @@ public class code135_分糖果 {
         }));
     }
 
+    // todo 这一题想写的优美 ， 我的卡点是就是转角不知道怎么处理好，其实吧 ， 用假设原则就行了， 位置的地方就直接假设值为x然后循环就行了
+    public int candy2(int[] ratings) {
+        int i = 1;
+        int tryNum = 1;
+        int ans= 0;
+        while(i<ratings.length){
+            if(ratings[i]>ratings[i-1]){
+                ans = ans + tryNum;
+                tryNum++;
+                i++;
+                continue;
+            }
+            if(ratings[i]==ratings[i-1]){
+                ans = ans+tryNum;
+                tryNum = 1;
+                i++;
+                continue;
+            }
+            int left = i-1;
+            while(i<ratings.length && ratings[i]<ratings[i-1]){
+                i++;
+            }
+            int right = i-1;
+            ans = ans + (1+right-left)*(right-left)/2-1+Math.max(tryNum,right-left+1);
+            tryNum=1;
+        }
+        return ans+tryNum;
+    }
+
+    // 思路混乱
     public int candy(int[] ratings) {
         if(ratings.length==0){
             return 0;
