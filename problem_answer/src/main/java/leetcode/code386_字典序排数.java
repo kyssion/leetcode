@@ -7,8 +7,8 @@ import java.util.List;
 
 public class code386_字典序排数 {
     public static void main(String[] args) {
-        List<Integer> ans = new code386_字典序排数().lexicalOrder(100);
-        ShowUtil.showList(ans,false);
+        List<Integer> ans = new code386_字典序排数().lexicalOrder(13);
+        ShowUtil.showList(ans,true);
     }
     public List<Integer> lexicalOrder(int n) {
         List<Integer> res = new ArrayList<>();
