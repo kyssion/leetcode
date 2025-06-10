@@ -6,9 +6,30 @@ import java.util.Collections;
 import java.util.List;
 
 public class code440_字典序的第K小数字 {
+
+    public int maxDifference(String s) {
+        int[] map = new int[26];
+        for(int a=0;a<s.length();a++){
+            map[s.charAt(a)-'a']++;
+        }
+        int j = 0;
+        int o = Integer.MAX_VALUE;
+        for(int a=0;a<26;a++){
+            if(map[a]==0){
+                continue;
+            }
+            if(map[a]%2==0){
+                o=Math.min(map[a],o);
+            }else{
+                j=Math.max(map[a],j);
+            }
+        }
+        return j-o;
+    }
     public static void main(String[] args) {
         int item = new code440_字典序的第K小数字().findKthNumber(1000, 99);
         System.out.println(item);
+        System.out.println(new code440_字典序的第K小数字().maxDifference("tzt"));
     }
 
     // todo 这个其实可以通过字典树ac掉， 我也是真的牛逼，我用了自己的方法解决了。
