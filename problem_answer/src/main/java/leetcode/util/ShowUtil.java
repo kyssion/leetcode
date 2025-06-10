@@ -23,7 +23,7 @@ public class ShowUtil {
     public static <T> void showList(List<T> list,boolean n) {
         for (int a=0;a<list.size();a++) {
             if(n){
-                System.out.println(list.get(a));
+                System.out.println("index:"+(a+1)+" - " +list.get(a));
             }else{
                 if(a==0){
                     System.out.print(list.get(a));
