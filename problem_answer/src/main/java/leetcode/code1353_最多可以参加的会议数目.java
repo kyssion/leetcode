@@ -1,19 +1,17 @@
 package leetcode;
 
-import java.util.Arrays;
-import java.util.PriorityQueue;
-import java.util.Queue;
+import java.util.*;
 
 public class code1353_最多可以参加的会议数目 {
-    public static void main(String[] args) {
-        System.out.println(new code1353_最多可以参加的会议数目().maxValue(
-                new int[][]{
-                        {1,2,4},
-                        {3,4,3},
-                        {2,3,1},
-                },3
-        ));
-    }
+//    public static void main(String[] args) {
+//        System.out.println(new code1353_最多可以参加的会议数目().maxValue(
+//                new int[][]{
+//                        {1,2,4},
+//                        {3,4,3},
+//                        {2,3,1},
+//                },3
+//        ));
+//    }
 
     // todo 这题还可以用并查集
     public int maxEvents(int[][] events){
@@ -104,5 +102,86 @@ public class code1353_最多可以参加的会议数目 {
             start--;
         }
         return start;
+    }
+    public int maxFreeTime(int eventTime, int k, int[] startTime, int[] endTime) {
+        int length = startTime.length;
+        if(startTime[0]==0){
+            length--;
+        }
+        if(endTime[endTime.length-1]!=eventTime){
+            length++;
+        }
+        int[] mapData = new int[length];
+        int before = 0;
+        int index = 0;
+        if(startTime[0]==0){
+            before = endTime[0];
+            index++;
+        }
+        int mapIndex = 0;
+        while(index<startTime.length){
+            mapData[mapIndex++] = startTime[index]-before;
+            before = endTime[index];
+            index++;
+        }
+        if(endTime[endTime.length-1]!=eventTime){
+            mapData[mapIndex] = eventTime-endTime[endTime.length-1];
+        }
+        int left = 0;
+        int right = 0;
+        int now =0;
+        int ans = 0;
+        while(right<mapData.length){
+            if(right-left<=k){
+                now = now+mapData[right];
+            }else{
+                left++;
+                now = now-mapData[left]+mapData[right];
+            }
+            ans = Math.max(ans,now);
+            right++;
+        }
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new code1353_最多可以参加的会议数目().maxFreeTime(5,new int[]{1,3},new int[]{2,5}));
+    }
+
+    public int maxFreeTime(int eventTime, int[] startTime, int[] endTime) {
+        // 保留三位最大最小的
+        int[][] maxArr = new int[3][2];
+        for (int i=0,before = 0;i<=startTime.length;i++){
+            int tryIndex = 0;
+            int nowNum =i==startTime.length?eventTime-before: startTime[i]-before;
+            int nowIndex = i;
+            while(tryIndex<3){
+                if(nowNum>maxArr[tryIndex][0]){
+                    int nextNum = maxArr[tryIndex][0];
+                    int nextIndex = maxArr[tryIndex][1];
+                    maxArr[tryIndex][0] = nowNum;
+                    maxArr[tryIndex][1] = nowIndex;
+                    nowNum = nextNum;
+                    nowIndex = nextIndex;
+                }
+                tryIndex++;
+            }
+            before = i==startTime.length?0:endTime[i];
+        }
+
+        int ans = 0;
+        for(int i=0;i<endTime.length;i++){
+            int z= endTime[i]-startTime[i];
+            int leftZ = i==0? startTime[i]:startTime[i]-endTime[i-1];
+            int rightZ = i==endTime.length-1?eventTime-endTime[i]:startTime[i+1]-endTime[i];
+            ans = Math.max(ans,leftZ+rightZ);
+            for(int j=0;j<3;j++){
+                if(maxArr[j][1]==i || maxArr[j][1]==i+1 || maxArr[j][0]<z){
+                    continue;
+                }
+                ans = Math.max(ans,z+leftZ+rightZ);
+            }
+        }
+        return ans;
     }
 }
