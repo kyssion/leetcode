@@ -1,5 +1,8 @@
 package leetcode;
 
+import leetcode.util.TreeNode;
+
+import java.sql.Array;
 import java.util.*;
 
 public class code1353_最多可以参加的会议数目 {
@@ -144,9 +147,6 @@ public class code1353_最多可以参加的会议数目 {
         return ans;
     }
 
-    public static void main(String[] args) {
-        System.out.println(new code1353_最多可以参加的会议数目().maxFreeTime(5,new int[]{1,3},new int[]{2,5}));
-    }
 
     public int maxFreeTime(int eventTime, int[] startTime, int[] endTime) {
         // 保留三位最大最小的
@@ -215,5 +215,109 @@ public class code1353_最多可以参加的会议数目 {
             }
             return res;
         }
+    }
+
+
+    public int countDays(int days, int[][] meetings) {
+        int ans = 0;
+        Arrays.sort(meetings, (a,b)->a[0]==b[0]?a[1]-b[1]:a[0]-b[0]);
+        int right = 0;
+        for(int i=0;i<meetings.length;i++){
+            if(meetings[i][0]>right){
+                ans =ans + meetings[i][0]-right-1;
+                right = meetings[i][1];
+            }else{
+                right = Math.max(right,meetings[i][1]);
+            }
+        }
+        ans = ans + days-right;
+        return ans;
+    }
+    public static void main(String[] args) {
+        System.out.println(new code1353_最多可以参加的会议数目().countDays(8,new int[][]{
+                {3,4},{4,8},{2,5},{3,8}
+        }));
+    }
+
+
+    public List<List<Integer>> verticalOrder(TreeNode root) {
+        List<Integer> zero = new LinkedList<>();
+        List<List<Integer>> leftArr = new LinkedList<>();
+        List<List<Integer>> rightArr = new LinkedList<>();
+        fill(leftArr,rightArr,-1);
+        fill(rightArr,rightArr,1);
+        leftArr = leftArr.reversed();
+        leftArr.add(zero);
+        leftArr.addAll(rightArr);
+        return leftArr;
+    }
+
+    private void fill(List<List<Integer>> leftArr, List<List<Integer>> rightArr, int i) {
+
+    }
+    public int matchPlayersAndTrainers(int[] players, int[] trainers) {
+        Arrays.sort(players);
+        Arrays.sort(trainers);
+        int ans = 0;
+        for(int i=trainers.length-1,j=players.length-1;i>=0;i++){
+            while(j>=0&&players[j]>trainers[i]){
+                j--;
+            }
+            if(j>=0){
+                ans++;
+                j--;
+            }
+        }
+        return ans;
+    }
+    public boolean isValid(String word) {
+        if(word.length()<3){
+            return false;
+        }
+        int y = 0;
+        int f = 0;
+        for(char i : word.toCharArray()){
+            if(!(i<='9'&&i>='0'||i<='Z'&&i>='A'||i<='z'&&i>='a')){
+                return false;
+            }
+            if(i=='a'||i=='e'||i=='i'||i=='o'||i=='u'||i=='A'||i=='E'||i=='I'||i=='O'||i=='U'){
+                y++;
+            }else{
+                f++;
+            }
+        }
+        return y>0&&f>0;
+    }
+
+
+    public int maximumLength2(int[] nums, int k) {
+        int[][] yBefore = new int[nums.length][k];
+        int ans =0;
+        for (int i=0;i<nums.length;i++){
+            for(int j=0;j<k;j++){
+                yBefore[i][j] = 1;
+            }
+            for(int j = 0;j<i;j++){
+                int y = (nums[i]+nums[j])%k;
+                yBefore[i][y] = Math.max(yBefore[i][y],yBefore[j][y]+1);
+                ans = Math.max(ans,yBefore[i][y]);
+            }
+        }
+        return ans;
+    }
+
+    // 可以通过同于方法来解决
+    public int maximumLength(int[] nums, int k) {
+        int[][] kItem = new int[k][k]; // 第一维 表示 这个数值和k的摸 ， 第二维 表示 序列的长度
+        int ans =0;
+        for(int i=0;i<nums.length;i++){
+            int mod = nums[i]%k;
+            for(int j=0;j<k;j++){
+                int index = j>mod?j-mod:k-mod+j;
+                kItem[mod][j] = Math.max(kItem[mod][j],kItem[index][j]+1);
+                ans = Math.max(ans,kItem[mod][j]);
+            }
+        }
+        return ans;
     }
 }
