@@ -1,8 +1,8 @@
 package leetcode;
 
+import leetcode.util.ListNode;
 import leetcode.util.TreeNode;
 
-import java.sql.Array;
 import java.util.*;
 
 public class code1353_最多可以参加的会议数目 {
@@ -233,24 +233,7 @@ public class code1353_最多可以参加的会议数目 {
         ans = ans + days-right;
         return ans;
     }
-    public static void main(String[] args) {
-        System.out.println(new code1353_最多可以参加的会议数目().countDays(8,new int[][]{
-                {3,4},{4,8},{2,5},{3,8}
-        }));
-    }
 
-
-    public List<List<Integer>> verticalOrder(TreeNode root) {
-        List<Integer> zero = new LinkedList<>();
-        List<List<Integer>> leftArr = new LinkedList<>();
-        List<List<Integer>> rightArr = new LinkedList<>();
-        fill(leftArr,rightArr,-1);
-        fill(rightArr,rightArr,1);
-        leftArr = leftArr.reversed();
-        leftArr.add(zero);
-        leftArr.addAll(rightArr);
-        return leftArr;
-    }
 
     private void fill(List<List<Integer>> leftArr, List<List<Integer>> rightArr, int i) {
 
@@ -319,5 +302,30 @@ public class code1353_最多可以参加的会议数目 {
             }
         }
         return ans;
+    }
+    public static void main(String[] args) {
+        System.out.println(new code1353_最多可以参加的会议数目().lengthOfLongestSubsequence(ListNode.toArr(new Integer[]{1,2,3,4,5}),9));
+    }
+
+    public int lengthOfLongestSubsequence(List<Integer> nums, int target) {
+        int[] ans = new int[target+1];
+        for(int i=0;i<nums.size();i++){
+            int[] newAns = new int[target+1];
+            int num = nums.get(i);
+            for(int j=0;j<=target;j++){
+                if(num>j){
+                    newAns[j] = ans[j];
+                    continue;
+                }
+                if(j==num){
+                    newAns[j] =Math.max(ans[j],1);
+                    continue;
+                }
+                int find = j-num;
+                newAns[j] = Math.max(ans[j],ans[find]==0?0:ans[find]+1);
+            }
+            ans = newAns;
+        }
+        return ans[target]==0?-1:ans[target];
     }
 }

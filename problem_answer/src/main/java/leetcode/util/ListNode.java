@@ -50,4 +50,11 @@ public class ListNode {
         Arrays.sort(a);
         return a;
     }
+    public static  <T> List<T> toArr(T[] arr){
+        List<T> list = new ArrayList<>();
+        for (T t : arr){
+            list.add(t);
+        }
+        return list;
+    }
 }
