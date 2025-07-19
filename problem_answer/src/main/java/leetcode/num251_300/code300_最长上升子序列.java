@@ -1,8 +1,6 @@
 package leetcode.num251_300;
 
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.PriorityQueue;
+import java.util.*;
 
 import static java.util.Arrays.binarySearch;
 
@@ -70,13 +68,6 @@ public class code300_最长上升子序列 {
         }
     }
 
-    public static void main(String[] args) {
-        System.out.println(new code300_最长上升子序列() .minimumDifference(
-                new int[]{
-                        7,9,5,3,1,8
-                }
-        ));
-    }
 
     public long minimumDifference(int[] nums) {
         long leftNum = 0;
@@ -132,5 +123,62 @@ public class code300_最长上升子序列 {
             ans = Math.min(ans,leftNum-rightNum);
         }
         return ans;
+    }
+
+    class Tree{
+        String path;
+        Map<String,Tree> children;
+        boolean isEnd;
+        public Tree(String path, Map<String,Tree> children, boolean isEnd){
+            this.path = path;
+            this.children = children;
+            this.isEnd = isEnd;
+        }
+    }
+
+    // 排序循环
+    public List<String> removeSubfoldersV2(String[] folder) {
+        Arrays.sort(folder);
+        Set<String> before = new HashSet<>();
+        List<String> ans = new ArrayList<>();
+        for(String path:folder){
+            String[] pathArray = path.split("/");
+            StringBuilder builder = new StringBuilder();
+            boolean check = false;
+            for(int i=1;i<pathArray.length;i++){
+                builder.append("/").append(pathArray[i]);
+                if(ans.contains(builder.toString())){
+                    check = true;
+                    break;
+                }
+            }
+            if(!check){
+                ans.add(path);
+            }
+        }
+        return ans;
+    }
+
+    // 排序特殊化处理一下
+    public List<String> removeSubfolders(String[] folder) {
+        Arrays.sort(folder);
+        List<String> ans = new ArrayList<>();
+        String before = folder[0];
+        ans.add(folder[0]);
+        for(int i = 1;i<folder.length;i++){
+            if(folder[i].startsWith(before)&&folder[i].length()>before.length()&&folder[i].charAt(before.length())=='/'){
+                continue;
+            }else{
+                before = folder[i];
+                ans.add(before);
+            }
+        }
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new code300_最长上升子序列() .removeSubfolders(
+                new String[]{"/a","/a/b","/c/d","/c/d/e","/c/f","/c/d/e/f/g"}
+        ));
     }
 }
