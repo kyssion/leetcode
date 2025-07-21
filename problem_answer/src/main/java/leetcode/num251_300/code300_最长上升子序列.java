@@ -177,8 +177,26 @@ public class code300_最长上升子序列 {
     }
 
     public static void main(String[] args) {
-        System.out.println(new code300_最长上升子序列() .removeSubfolders(
-                new String[]{"/a","/a/b","/c/d","/c/d/e","/c/f","/c/d/e/f/g"}
+        System.out.println(new code300_最长上升子序列() .makeFancyString(
+                "leeetcode"
         ));
+    }
+    public String makeFancyString(String s) {
+        char[] item = s.toCharArray();
+        StringBuilder build = new StringBuilder();
+        char lastOne = '0';
+        for(int i=0,same=0;i<item.length;i++){
+            if(lastOne != item[i]){
+                build.append(item[i]);
+                same=1;
+                lastOne = item[i];
+            }else{
+                if(same<2){
+                    same++;
+                    build.append(item[i]);
+                }
+            }
+        }
+        return build.toString();
     }
 }
