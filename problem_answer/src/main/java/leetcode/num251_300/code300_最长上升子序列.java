@@ -199,4 +199,20 @@ public class code300_最长上升子序列 {
         }
         return build.toString();
     }
+    public int maximumUniqueSubarray(int[] nums) {
+        int[] map = new int[2000];
+        int sum = 0;int left = 0;int right = 0;int ans = 0;
+        while(right<nums.length){
+            map[nums[right]]++;
+            while (map[nums[right]]>1&&left<right) {
+                map[nums[left]]--;
+                sum -= nums[left];
+                left++;
+            }
+            sum += nums[right];
+            ans = Math.max(ans,sum);
+            right++;
+        }
+        return ans;
+    }
 }
