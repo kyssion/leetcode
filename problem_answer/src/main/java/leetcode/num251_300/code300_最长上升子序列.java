@@ -215,4 +215,36 @@ public class code300_最长上升子序列 {
         }
         return ans;
     }
+
+    public int maximumGain(String s, int x, int y) {
+        char[] item = s.toCharArray();
+        char[] stack = new char[item.length];
+        int left = 0;
+        int right=0;
+        int ans = 0;
+        for(int i=0;i<item.length;i++){
+            if(item[i]!='a'&&item[i]!='b'){
+                ans = ans+Math.min(x,y);
+                right++;
+                left = right;
+            }else{
+                stack[right++] = item[i];
+                if (right - left >=2) {
+                    if(x>y){
+                        if(stack[right-2]=='a'&&stack[right-1]=='b'){
+                            ans = ans+x;
+                        }
+                        right = right-2;
+                    }else{
+                        if(stack[right-2]=='b'&&stack[right-1]=='a'){
+                            ans = ans+y;
+                        }
+                        right=right-2;
+                    }
+                }
+            }
+        }
+
+        return ans;
+    }
 }
