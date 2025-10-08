@@ -1,6 +1,7 @@
 package leetcode.num951_1000;
 
 import java.util.Arrays;
+import java.util.WeakHashMap;
 
 public class code976_三角形的最大周长 {
     // todo 这里比较神奇 - 可以在排序的过程中就处理掉
@@ -30,5 +31,21 @@ public class code976_三角形的最大周长 {
             }
         }
         return 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new code976_三角形的最大周长().maxBottlesDrunk(
+                10,3
+        ));
+    }
+    public int maxBottlesDrunk(int numBottles, int numExchange) {
+        int ans = numBottles;
+        int shenNum = numBottles;
+        while(shenNum>=numExchange){
+            ans++;
+            shenNum = shenNum-numExchange+1;
+            numExchange++;
+        }
+        return ans;
     }
 }
