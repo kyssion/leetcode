@@ -1,6 +1,8 @@
 package leetcode;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class code3186_施咒的最大总伤害 {
     public static void main(String[] args) {
@@ -37,9 +39,10 @@ public class code3186_施咒的最大总伤害 {
             index++;
             i=j;
         }
+
         return ans[index-1][1];
     }
-    // todo 明天研究下
+    // todo 思路一样写法不一样核心就是这里
     public long maximumTotalDamageV2(int[] power) {
         int n = power.length;
         if (n == 0) return 0;
@@ -52,10 +55,53 @@ public class code3186_施咒的最大总伤害 {
             int j = i;
             while (j < n && power[j] == current) j++;
             long sumSame = (long) (j - i) * current;
-            while (left < i && power[left] < current - 2) left++;
+            while (left < i && power[left] < current - 2) left++; //通过遍历来处理if
             dp[j] = Math.max(dp[i], sumSame + dp[left]);
             i = j;
         }
         return dp[n];
     }
+
+// todo 这题就是纯编码能力
+    public int maxTotalFruits(int[][] fruits, int startPos, int k) {
+        int left = 0;
+        int right = 0;
+        int sum = 0;
+        int ans = 0;
+        // 每次固定住窗口右边界
+        while(right < fruits.length){
+            sum += fruits[right][1];
+            // 移动左边界
+            while (left <= right && step(fruits, startPos, left, right) > k) {
+                sum -= fruits[left][1];
+                left++;
+            }
+            ans = Math.max(ans, sum);
+            right++;
+        }
+        return ans;
+    }
+
+    public int step(int[][] fruits, int startPos, int left, int right) {
+        return Math.min(Math.abs(startPos - fruits[right][0]), Math.abs(startPos - fruits[left][0])) + fruits[right][0] - fruits[left][0];
+    }
+
+
+    public List<String> removeAnagrams(String[] words) {
+        List<String> ans = new ArrayList<>();
+        if(words.length==0) return ans;
+        ans.add(words[0]);
+        char[] arr = words[0].toCharArray();
+        Arrays.sort(arr);
+        for (int i= 1;i<words.length;i++){
+            char[] word = words[i].toCharArray();
+            Arrays.sort(word);
+            if(!new String(word).equals(new String(arr))){
+                arr = word;
+                ans.add(words[i]);
+            }
+        }
+        return ans;
+    }
+
 }
