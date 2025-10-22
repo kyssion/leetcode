@@ -10,6 +10,21 @@ public class code3346_执行操作后元素的最高频率1 {
                 new int[]{8,94,71},50,2
         ));
     }
+    public boolean hasSameDigits(String s) {
+        if(s.length()<2){
+            return false;
+        }
+        int[] item = new int[s.length()];
+        for(int i = 0; i < item.length; i++){
+            item[i] = s.charAt(i) - '0';
+        }
+        for(int i = 0; i< item.length-2;i++){
+            for (int j = item.length-1;j>i;j--){
+                item[j] = (item[j-1]+item[j])%10;
+            }
+        }
+        return item[s.length()-1]==item[s.length()-2];
+    }
 
     public int maxFrequencyV2(int[] nums, int k, int numOperations) {
             Map<Integer, Integer> cnt = new HashMap<>();
