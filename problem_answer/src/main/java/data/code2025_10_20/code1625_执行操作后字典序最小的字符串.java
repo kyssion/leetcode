@@ -1,10 +1,16 @@
 package data.code2025_10_20;
 
 
+import leetcode.num51_100.Code78_子集;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.atomic.AtomicStampedReference;
+
 public class code1625_执行操作后字典序最小的字符串 {
-    public static void main(String[] args) {
-        System.out.println(new code1625_执行操作后字典序最小的字符串().findLexSmallestStringV2("74",5,1));
-    }
 
     // 循环暴力 ， 4层 todo
     public String findLexSmallestStringV2(String s, int a, int b) {
@@ -71,8 +77,8 @@ public class code1625_执行操作后字典序最小的字符串 {
         StringBuffer sb = new StringBuffer();
         int minOIndex = 0;
         int oStartIndex = startIndex%2==0?startIndex:(startIndex+1)%length;
-        for(int i = 0;i<oIndex;i++){
-            if(numMap[i][oStartIndex]<numMap[minOIndex][oStartIndex]){
+        for(int i = 0;i<oIndex;i++) {
+            if (numMap[i][oStartIndex] < numMap[minOIndex][oStartIndex]) {
                 minOIndex = i;
             }
         }
@@ -108,5 +114,83 @@ public class code1625_执行操作后字典序最小的字符串 {
             step = step + a;
         } while (numMap[index - 1][startIndex] != numMap[0][startIndex]&&index<10);
         return index;
+    }
+
+    class Item {
+        String name="";
+        int number=0;
+        public Item() {}
+        public Item(int number){
+            this.number=number;
+        }
+    }
+
+    public int maxFrequency(int[] nums, int k, int numOperations) {
+        int[] map = new int[10001];
+        int max = 0;
+        for (int i = 0; i < nums.length; i++) {
+            map[nums[i]]++;
+            max = Math.max(max, nums[i]);
+        }
+        int left = 0;
+        int right =0;
+        int allNum =0;
+        int ans = 0;
+        for(int i=0;i<=max;i++){
+            while(left>=0&&left<i-k){
+                allNum = allNum-map[left];
+                left++;
+            }
+            while(right<nums.length&&right<=i+k){
+                if(map[right]!=0){
+                    allNum += map[right];
+                }
+                right++;
+            }
+            ans = Math.max(ans,map[i]+Math.min(allNum,numOperations));
+        }
+        return ans;
+    }
+
+    public void Test(){
+        AtomicInteger i = new AtomicInteger();
+        i.set(new Integer(1));
+        System.out.println(i.get());
+        i.compareAndSet(new Integer(1),new Integer(2));
+        System.out.println(i.get());
+        i.compareAndSet(new Integer(2),new Integer(3));
+        System.out.println(i.get());
+        i.compareAndSet(new Integer(3),new Integer(1));
+        System.out.println(i.get());
+        i.compareAndSet(new Integer(1),new Integer(2));
+        System.out.println(i.get());
+
+        AtomicReference<Integer> j = new AtomicReference<>();
+        j.set(new Integer(1));
+        System.out.println(j.get());
+        j.compareAndSet(new Integer(1),new Integer(2));
+        System.out.println(j.get());
+        j.compareAndSet(new Integer(2),new Integer(3));
+        System.out.println(j.get());
+        j.compareAndSet(new Integer(3),new Integer(1));
+        System.out.println(j.get());
+        j.compareAndSet(new Integer(1),new Integer(2));
+        System.out.println(j.get());
+
+        AtomicReference<Item> z  = new AtomicReference<>();
+        z.set(new Item(1));
+        System.out.println(z.get().number);
+        z.compareAndSet(new Item(1),new Item(2));
+        System.out.println(z.get().number);
+        z.compareAndSet(new Item(2),new Item(3));
+        System.out.println(z.get().number);
+        z.compareAndSet(new Item(3),new Item(4));
+        System.out.println(z.get().number);
+        z.compareAndSet(new Item(1),new Item(2));
+        System.out.println(z.get().number);
+    }
+
+    public static void main(String[] args) {
+        new code1625_执行操作后字典序最小的字符串().Test();
     }
 }
