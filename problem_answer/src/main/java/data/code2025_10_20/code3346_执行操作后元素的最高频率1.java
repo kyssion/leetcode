@@ -49,6 +49,10 @@ public class code3346_执行操作后元素的最高频率1 {
 
     public int maxFrequency(int[] nums, int k, int numOperations) {
         Arrays.sort(nums);
+        TreeMap<Integer,Integer> map = new TreeMap<>();
+        map.firstEntry();
+        map.lastEntry();
+        map.entrySet();
         int l = 1;
         int r = nums.length;
         int ans = 1;
