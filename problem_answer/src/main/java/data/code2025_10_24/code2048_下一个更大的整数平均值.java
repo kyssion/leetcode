@@ -1,12 +1,13 @@
 package data.code2025_10_24;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class code2048_下一个更大的整数平均值 {
     public static void main(String[] args) {
-        System.out.println(new code2048_下一个更大的整数平均值().nextBeautifulNumber(22));
+//        System.out.println(new code2048_下一个更大的整数平均值().minMeetingRooms(new int[][]{
+//                {0,30},{5,10},{15,20}
+//        }));
+        System.out.println(new code2048_下一个更大的整数平均值().totalMoney(20));
     }
     public int nextBeautifulNumber(int n) {
         List<Integer> num = getPNum();
@@ -16,6 +17,28 @@ public class code2048_下一个更大的整数平均值 {
             }
         }
         return 1;
+    }
+
+    public int totalMoney(int n) {
+        int time = n/7;
+        int end = n%7;
+        return time*28+7*(time)*(time-1)/2+(time+1+time+end)*(end)/2;
+    }
+
+    public int minMeetingRooms(int[][] intervals) {
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        int ans = 0;
+        Arrays.sort(intervals, (a,b)->a[0]-b[0]);
+        for (int i = 0; i < intervals.length; i++) {
+            if(pq.isEmpty() ||pq.peek()>intervals[i][0]) {
+                pq.add(intervals[i][1]);
+                ans++;
+            }else{
+                pq.poll();
+                pq.add(intervals[i][1]);
+            }
+        }
+        return ans;
     }
 
     private List<Integer> getPNum() {
