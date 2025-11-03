@@ -26,4 +26,21 @@ public class code1578_使绳子变成彩色的最短时间 {
         }
         return ans;
     }
+
+
+    public int countUnguarded(int m, int n, int[][] guards, int[][] walls) {
+        int[][] status = new int[m][n];
+        for (int[] guard : guards) {
+            status[guard[0]][guard[1]] = status[guard[0]][guard[1]] & 1;
+        }
+        for (int[] wall : walls) {
+            status[wall[0]][wall[1]] = status[wall[0]][wall[1]] & 2;
+        }
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+
+            }
+        }
+        return 0;
+    }
 }
