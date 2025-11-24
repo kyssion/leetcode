@@ -10,4 +10,20 @@ public class Test {
             System.out.println(Integer.toBinaryString(s));
         }
     }
+
+    public int countOperations(int num1, int num2) {
+        int ans = 0;
+        if(num1<num2){
+            int i = num1;
+            num1= num2;
+            num2 = i;
+        }
+        while(num1!=0){
+            ans = ans + num1/num2;
+            int newNum2 = num1%num2;
+            num1 = num2;
+            num2 = newNum2;
+        }
+        return ans;
+    }
 }
