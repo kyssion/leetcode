@@ -1,12 +1,33 @@
 package data.code2025_11_23;
 
+import java.util.Arrays;
+
 public class code1262_可被三整除的最大和 {
     public static void main(String[] args) {
         System.out.println(new code1262_可被三整除的最大和().maxSumDivThree(
                 new int[]{5,2,2,2}
         ));
     }
+
+    // 使用动态规划
     public int maxSumDivThree(int[] nums) {
+        int[] maxAll = new int[3]; // 余 0 最大和 余1 余2
+        Arrays.fill(maxAll,-1);
+        int maxAns = 0;
+        for(int i =0;i<nums.length;i++){
+            int[] newMaxAll = new int[3]; // 余 0 最大和 余1 余2
+            Arrays.fill(newMaxAll,-1);
+            int y = nums[i]%3;
+            newMaxAll[y] = Math.max(maxAll[y], maxAll[0]==-1?nums[i]:maxAll[0]+nums[i]);
+            newMaxAll[(y+1)%3] = Math.max(maxAll[(y+1)%3],maxAll[1]==-1?Integer.MIN_VALUE:maxAll[1]+nums[i]);
+            newMaxAll[(y+2)%3] = Math.max(maxAll[(y+2)%3],maxAll[2]==-1?Integer.MIN_VALUE:maxAll[2]+nums[i]);
+            maxAll = newMaxAll;
+            maxAns = Math.max(maxAns, maxAll[0]);
+        }
+        return maxAns;
+    }
+
+    public int maxSumDivThreeV1(int[] nums) {
         int all = 0;
         int one = 0; // 余1
         int two = 0; // 余2
